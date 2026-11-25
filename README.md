@@ -3,29 +3,11 @@
 ![Static Web App](https://img.shields.io/badge/App-Single--File%20HTML5-5E8C4A?style=flat-square)
 ![Languages](https://img.shields.io/badge/Languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20RTL-33582E?style=flat-square)
 ![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Storage-453B38?style=flat-square)
-![Hosting](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-7B77E8?style=flat-square)
+![Deploy](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel)
 
 **Cook what you have. Love what you make.**
 
 **Sage** is a zero-dependency, offline-first kitchen companion that tracks pantry freshness, imports **Go Green** electronic receipts, matches your ingredients against curated chef & healthy (`صحي`) recipes with live calorie and macro calculation, plans your 7-day menu, and builds a smart gap-only shopping list — in both **English** and **Arabic (RTL)**.
-
----
-
-## Live App & QR Code
-
-Open Sage directly in any browser on desktop or mobile:
-
-> **Live Link:** [https://jolie780.github.io/sage/](https://jolie780.github.io/sage/)
-
-Scan the QR code below with your phone camera to launch Sage instantly:
-
-<p align="center">
-  <a href="https://jolie780.github.io/sage/">
-    <img src="./Sage-QR.png" alt="Scan to open Sage on GitHub Pages" width="320">
-  </a>
-</p>
-
-You can also view or download the standalone vector QR code at [`./Sage-QR.svg`](./Sage-QR.svg) or from inside the app under **Get the app file**.
 
 ---
 
@@ -66,26 +48,19 @@ You can also view or download the standalone vector QR code at [`./Sage-QR.svg`]
 1. Download or clone this repository.
 2. Double-click [`index.html`](./index.html) (or [`Sage.html`](./Sage.html)) to open Sage in any modern browser — no build step, server, or `npm install` required.
 
-### Publish to GitHub Pages via PowerShell
-Run these commands in **PowerShell** inside the `sage` project folder:
-
+### Push Updates from PowerShell
 ```powershell
-# 1. Navigate to the project folder
 cd "C:\Users\jojo9\.gemini\antigravity\scratch\sage"
-
-# 2. Check repository status and remote (already configured for jolie780/sage)
-git status
-git remote -v
-
-# 3. Push to GitHub (after creating an empty repo named "sage" at https://github.com/new)
-git push -u origin main
+git add -A
+git commit -m "Update Sage"
+git push
 ```
 
-Then enable GitHub Pages in your repository on GitHub:
-1. Open **Settings** > **Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
-4. Within 1–2 minutes, Sage will be live at **`https://jolie780.github.io/sage/`** and scannable with `Sage-QR.png` / `Sage-QR.svg`.
+### Deploy on Vercel
+1. Go to [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+2. Import your **`jolie780/Sage`** repository.
+3. Leave **Framework Preset** as **Other** (static site, no build command needed) and click **Deploy**.
+4. Vercel automatically deploys [`index.html`](./index.html) to a live `https://*.vercel.app` URL and updates on every `git push`.
 
 ---
 
@@ -93,12 +68,9 @@ Then enable GitHub Pages in your repository on GitHub:
 
 | File | Description |
 | :--- | :--- |
-| [`index.html`](./index.html) | GitHub Pages entry point (identical standalone Sage app) |
+| [`index.html`](./index.html) | Web entry point for Vercel (identical standalone Sage app) |
 | [`Sage.html`](./Sage.html) | Standalone single-file Sage application |
-| [`Sage-QR.png`](./Sage-QR.png) | High-resolution Sage-branded QR code card for sharing/printing |
-| [`Sage-QR.svg`](./Sage-QR.svg) | Crisp vector QR code (ISO/IEC 18004 Version 3-M) |
-| [`.nojekyll`](./.nojekyll) | Bypasses Jekyll processing on GitHub Pages |
-| [`README.md`](./README.md) | Project documentation and publishing guide |
+| [`README.md`](./README.md) | Project documentation and deployment guide |
 
 ---
 
