@@ -296,6 +296,130 @@ export function calcKitchenImpact(clientState = {}) {
   };
 }
 
+const USE_BY_KEYS = new Set([
+  'chicken', 'beef', 'lamb', 'salmon', 'shrimp', 'milk', 'cream', 'yogurt', 'tofu', 'mascarpone', 'mozzarella'
+]);
+
+const FREEZER_180_KEYS = new Set([
+  'chicken', 'beef', 'lamb', 'salmon', 'shrimp', 'spinach', 'broccoli', 'berries', 'banana', 'mango', 'carrot', 'pepper', 'coriander', 'mint', 'ginger'
+]);
+
+const FREEZER_90_KEYS = new Set([
+  'pita', 'tortilla', 'kataifi', 'milk', 'butter', 'halloumi', 'mozzarella', 'parmesan', 'feta'
+]);
+
+const OPENED_CAN_KEYS = new Set([
+  'chickpea', 'black-beans', 'tomato-can', 'coconut-milk', 'tuna', 'vine-leaves'
+]);
+
+const OPENED_DAIRY_7_KEYS = new Set([
+  'yogurt', 'cream', 'feta', 'mozzarella', 'halloumi', 'mascarpone', 'tofu'
+]);
+
+const OPENED_PANTRY_180_KEYS = new Set([
+  'rice', 'pasta', 'lentil', 'oats', 'flour', 'sugar', 'spice', 'chia', 'quinoa', 'bulgur', 'couscous', 'cocoa', 'coffee', 'dates', 'nuts', 'walnuts', 'olive-oil', 'soy-sauce', 'pomegranate', 'tahini', 'honey'
+]);
+
+export function defaultExpType(key, cat) {
+  if (USE_BY_KEYS.has(key) || cat === 'Protein') return 'use-by';
+  return 'best-before';
+}
+
+export function shelfDaysFor(key, loc = 'Fridge', opened = false, nutritionMapOverride) {
+  const { nutritionMap } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride } : loadDatasets();
+  const base = Number(nutritionMap[key]?.shelfDays) || 14;
+
+  if (loc === 'Freezer') {
+    if (key === 'peas') return 240;
+    if (FREEZER_180_KEYS.has(key)) return 180;
+    if (FREEZER_90_KEYS.has(key)) return 90;
+    return Math.max(base, 90);
+  }
+
+  if (opened) {
+    if (OPENED_CAN_KEYS.has(key)) return 4;
+    if (key === 'milk' || key === 'almond-milk') return 5;
+    if (OPENED_DAIRY_7_KEYS.has(key)) return 7;
+    if (OPENED_PANTRY_180_KEYS.has(key)) return Math.min(base, 180);
+    return Math.min(base, 5);
+  }
+
+  if (loc === 'Pantry') {
+    if (USE_BY_KEYS.has(key)) return 1;
+    if (key === 'lemon') return 7;
+    if (key === 'pita') return 4;
+  } else if (loc === 'Fridge') {
+    if (key === 'lemon') return 21;
+    if (key === 'pita') return 7;
+  }
+
+  return base;
+}
+
+function gs1DateToISO(yymmdd) {
+  if (!/^\d{6}$/.test(yymmdd)) return '';
+  const year = 2000 + Number(yymmdd.slice(0, 2));
+  const month = Number(yymmdd.slice(2, 4));
+  let day = Number(yymmdd.slice(4, 6));
+  if (month < 1 || month > 12) return '';
+  const maxDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  if (day === 0) day = maxDay;
+  if (day < 1 || day > maxDay) return '';
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+export function parseGS1Barcode(rawInput) {
+  const s = String(rawInput || '').trim();
+  if (!s) return null;
+
+  let gtin = '';
+  let ai = '';
+  let rawDate = '';
+
+  const pGtin = s.match(/\(01\)(\d{8,14})/);
+  const p17 = s.match(/\(17\)(\d{6})/);
+  const p15 = s.match(/\(15\)(\d{6})/);
+  if (pGtin) gtin = pGtin[1];
+  if (p17) { ai = '17'; rawDate = p17[1]; }
+  else if (p15) { ai = '15'; rawDate = p15[1]; }
+
+  if (!gtin) {
+    const uGtin = s.match(/\/01\/(\d{8,14})/);
+    const uDate = s.match(/(?:\/(17|15)\/|[\?&](17|15)=)(\d{6})/);
+    if (uGtin) gtin = uGtin[1];
+    if (uDate) { ai = uDate[1] || uDate[2]; rawDate = uDate[3]; }
+  }
+
+  if (!gtin) {
+    const cleaned = s.replace(/\u001d/g, '|');
+    const rMatch = cleaned.match(/^\|?01(\d{14})(?:\|?(17|15)(\d{6}))?/);
+    if (rMatch) {
+      gtin = rMatch[1];
+      if (rMatch[2] && rMatch[3]) {
+        ai = rMatch[2];
+        rawDate = rMatch[3];
+      } else {
+        const dMatch = cleaned.slice(16).match(/(?:^|\|)(17|15)(\d{6})/);
+        if (dMatch) { ai = dMatch[1]; rawDate = dMatch[2]; }
+      }
+    }
+  }
+
+  if (!gtin && !rawDate) return null;
+
+  const expires = rawDate ? gs1DateToISO(rawDate) : '';
+  const normalizedGtin = gtin.padStart(14, '0');
+  const ean = normalizedGtin.startsWith('0') ? normalizedGtin.slice(1) : normalizedGtin;
+  return {
+    isGS1: true,
+    gtin: normalizedGtin,
+    ean,
+    expires,
+    expType: ai === '17' ? 'use-by' : 'best-before',
+    rawDate
+  };
+}
+
 function parseMeasure(measureStr, ingName) {
   const m = String(measureStr || '').trim();
   const numMatch = m.match(/^([\d./]+)\s*(.*)$/);

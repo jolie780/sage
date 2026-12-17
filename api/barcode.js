@@ -3,7 +3,10 @@ import {
   getQuery,
   sendJson,
   matchKey,
-  isoFromOffset
+  isoFromOffset,
+  daysUntilISO,
+  defaultExpType,
+  parseGS1Barcode
 } from './_lib/dataset.js';
 
 function inferKeyFromProduct(product) {
@@ -18,7 +21,10 @@ export default async function handler(req, res) {
   }
 
   const query = getQuery(req);
-  const code = String(query.get('code') || '').replace(/\D/g, '');
+  const rawCode = String(query.get('code') || '').trim();
+  const gs1 = parseGS1Barcode(rawCode);
+  const code = (gs1?.ean || rawCode.replace(/\D/g, '')).trim();
+
   if (!code || code.length < 4) {
     return sendJson(res, 400, { ok: false, error: 'Please pass a valid numeric barcode (4+ digits).' });
   }
@@ -33,7 +39,7 @@ export default async function handler(req, res) {
     });
 
     if (!resp.ok) {
-      return sendJson(res, 200, { ok: false, code, error: `Open Food Facts HTTP ${resp.status}` });
+      return sendJson(res, 200, { ok: false, code, gs1: gs1 || undefined, error: `Open Food Facts HTTP ${resp.status}` });
     }
 
     const data = await resp.json();
@@ -41,6 +47,7 @@ export default async function handler(req, res) {
       return sendJson(res, 200, {
         ok: false,
         code,
+        gs1: gs1 || undefined,
         error: 'Product barcode not found in Open Food Facts. You can add it manually below.'
       });
     }
@@ -51,11 +58,17 @@ export default async function handler(req, res) {
     const info = nutritionMap[key] || { cat: 'Pantry Staples', loc: 'Pantry', emoji: '📦', shelfDays: 90, co2PerKg: 2.0, waterLPerKg: 1200 };
     const nutriments = p.nutriments || {};
     const name = p.product_name_en || p.product_name || `Product ${code}`;
+    const hasExactExp = Boolean(gs1?.expires);
+    const shelfDays = hasExactExp ? Math.max(0, daysUntilISO(gs1.expires)) : (info.shelfDays || 90);
+    const expires = hasExactExp ? gs1.expires : isoFromOffset(shelfDays);
+    const expType = gs1?.expType || defaultExpType(key, info.cat);
+    const expConf = hasExactExp ? 'exact' : 'estimated';
 
     return sendJson(res, 200, {
       ok: true,
-      source: 'Open Food Facts API v2',
+      source: hasExactExp ? 'Open Food Facts + GS1 2D' : 'Open Food Facts API v2',
       code,
+      gs1: gs1 || undefined,
       item: {
         name,
         brand: p.brands || '',
@@ -66,8 +79,11 @@ export default async function handler(req, res) {
         quantityLabel: p.quantity || '',
         cat: info.cat || 'Pantry Staples',
         loc: info.loc || 'Pantry',
-        shelfDays: info.shelfDays || 90,
-        expires: isoFromOffset(info.shelfDays || 90),
+        shelfDays,
+        expires,
+        expType,
+        expConf,
+        opened: false,
         co2PerKg: info.co2PerKg || 2.0,
         waterLPerKg: info.waterLPerKg || 1200,
         nutriscore: p.nutriscore_grade ? String(p.nutriscore_grade).toUpperCase() : '',
@@ -84,6 +100,7 @@ export default async function handler(req, res) {
     return sendJson(res, 200, {
       ok: false,
       code,
+      gs1: gs1 || undefined,
       error: `Open Food Facts lookup failed: ${err.message}`
     });
   }

@@ -850,6 +850,17 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 .ai-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .ai-trace{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
 .ai-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(123,119,232,.14);color:#5A55D6}
+.exp-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.exp-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.exp-pill.exact{background:rgba(94,140,74,.16);color:var(--leaf-deep)}
+.exp-pill.visual{background:rgba(123,119,232,.14);color:var(--peri-deep)}
+.exp-pill.est{background:var(--paper-2);color:var(--ink-soft)}
+.exp-pill.useby{background:rgba(222,91,103,.14);color:var(--rose-deep)}
+.exp-quick{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.exp-quick .btn{min-height:38px;padding:7px 11px;font-size:12px}
+.rev-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.rev-chip{padding:4px 9px;border-radius:99px;border:1px solid var(--line-strong);background:var(--paper);font-size:11px;font-weight:700;color:var(--ink-soft);min-height:28px}
+.rev-chip:active,.rev-chip.on{background:var(--mint-soft);border-color:var(--leaf);color:var(--leaf-deep)}
 </style>
 </head>
 <body>
@@ -929,6 +940,7 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 <input type="file" id="ereceipt-file" accept=".pdf,.txt,.csv,.html,.htm,.json,image/*" style="display:none">
 <input type="file" id="cam-file" accept="image/*" capture="environment" style="display:none">
 <input type="file" id="bar-file" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="exp-file" accept="image/*" capture="environment" style="display:none">
 <div id="bar-file-tmp" style="display:none"></div>
 <script>
 (function(){
@@ -1091,7 +1103,14 @@ voiceRead:'Read step aloud',voiceMic:'Voice commands',voiceListening:'Listening 
 aiKeyTitle:'AI Copilot (Gemini 4 Hydrogen)',aiKeySub:'Serverless AI runs with Vercel GEMINI_API_KEY, or add an optional personal Gemini key for this browser:',
 aiKeyPh:'Paste Gemini API key (optional)',aiKeySave:'Save AI key',aiKeySaved:'AI key saved locally',
 aiAgentBadge:'Gemini 4 Hydrogen',aiFallbackBadge:'Dataset Fallback',co2Unit:'kg CO2e',mealLogged:'{n} logged ({k} kcal)',mealLogBtn:'Log meal nutrition',
-mealAnalyzeResult:'Dish nutrition & footprint'
+mealAnalyzeResult:'Dish nutrition & footprint',
+useBy:'Use by',useByNote:'Safety date',bestBeforeNote:'Quality date',
+confExact:'Exact',confVisual:'Visual AI',confEst:'USDA Est.',
+freezeBtn:'Freeze',markOpened:'Mark opened',openedBadge:'Opened',frozenBadge:'Frozen',
+scanExpBtn:'Scan EXP label',stillFreshBtn:'Still fresh (+3d)',exactDateL:'Exact date (optional)',expDateTypeL:'Date type',
+scanModeExpiry:'EXP Label',gs1Demo:'GS1 2D (Exact EXP)',gs1Parsed:'GS1 2D exact date detected: {d}',
+frozeToast:'Moved to Freezer — now lasts {n} days',openedToast:'Marked opened — use within {n} days',
+extendedToast:'Extended by 3 days',expScannedToast:'Exact date read: {d}',expNotFound:'No clear expiry date found on label'
 };
 var AR={
 today:'اليوم',pantry:'المؤن',scan:'مسح',scanFull:'مسح الفاتورة',recipes:'الوصفات',plan:'خطة الأسبوع',chefs:'الطهاة',list:'قائمة التسوق',chat:'اسأل سيج',settings:'الإعدادات',menu:'القائمة',
@@ -1238,7 +1257,14 @@ voiceRead:'اقرأ الخطوة صوتياً',voiceMic:'أوامر صوتية',
 aiKeyTitle:'المساعد الذكي (Gemini 4 Hydrogen)',aiKeySub:'يعمل الذكاء الاصطناعي عبر خادم Vercel، أو أضف مفتاح Gemini شخصياً اختيارياً لهذا المتصفح:',
 aiKeyPh:'الصق مفتاح Gemini API (اختياري)',aiKeySave:'حفظ المفتاح',aiKeySaved:'تم حفظ المفتاح محلياً',
 aiAgentBadge:'Gemini 4 Hydrogen',aiFallbackBadge:'وضع البيانات المحلي',co2Unit:'كجم CO2e',mealLogged:'تم تسجيل {n} ({k} سعرة)',mealLogBtn:'سجّل سعرات الوجبة',
-mealAnalyzeResult:'تحليل تغذية وبصمة الطبق'
+mealAnalyzeResult:'تحليل تغذية وبصمة الطبق',
+useBy:'يُستهلك قبل',useByNote:'تاريخ أمان',bestBeforeNote:'تاريخ جودة',
+confExact:'تاريخ دقيق',confVisual:'تقدير بالصورة',confEst:'تقدير USDA',
+freezeBtn:'تجميد',markOpened:'تم فتحه',openedBadge:'مفتوح',frozenBadge:'مجمّد',
+scanExpBtn:'مسح تاريخ الانتهاء',stillFreshBtn:'لا يزال طازجاً (+٣ أيام)',exactDateL:'تاريخ محدد (اختياري)',expDateTypeL:'نوع التاريخ',
+scanModeExpiry:'تاريخ الانتهاء',gs1Demo:'GS1 2D (بتاريخ دقيق)',gs1Parsed:'تم رصد تاريخ دقيق عبر GS1 2D: {d}',
+frozeToast:'نُقل للفريزر — يدوم الآن {n} يوماً',openedToast:'تم تحديده كمفتوح — يُستخدم خلال {n} أيام',
+extendedToast:'تم التمديد ٣ أيام',expScannedToast:'تم قراءة التاريخ الدقيق: {d}',expNotFound:'لم يتم العثور على تاريخ واضح على الملصق'
 };
 function t(k,v){var d=state&&state.lang==='ar'?AR:EN;var s=(d[k]!==undefined?d[k]:EN[k]);if(typeof s!=='string')return s==null?k:s;
   if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1443,6 +1469,76 @@ function emo(k){return EMO[k]||'🛒';}
 var CO2KG={chicken:9.9,beef:60,lamb:39.7,salmon:13.6,tuna:6.1,shrimp:26.9,tofu:3.2,'rice-cooked':2.2,rice:4.45,pasta:1.57,bulgur:1.4,couscous:1.5,lentil:0.9,chickpea:0.8,'black-beans':0.85,'tomato-can':1.4,'coconut-milk':1.8,onion:0.5,garlic:0.6,lemon:0.39,carrot:0.43,pepper:1.1,tomato:2.09,spinach:0.7,eggplant:0.9,zucchini:0.65,mushrooms:0.9,'sweet-potato':0.45,milk:3.15,'almond-milk':0.7,yogurt:2.9,egg:4.67,halloumi:11.5,feta:10.8,mozzarella:11.2,parmesan:16.5,cream:5.2,mascarpone:8.4,butter:11.5,'olive-oil':5.4,peas:0.98,cucumber:0.5,potato:0.46,pita:1.3,tortilla:1.4,'soy-sauce':1.8,ginger:0.9,spice:1.5,sugar:3.2,flour:1.57,cocoa:19,honey:1.8,oats:2.48,banana:0.86,apple:0.43,orange:0.39,mango:0.7,dates:0.8,tahini:2.1,nuts:0.43,walnuts:0.43,berries:1.53,'vine-leaves':0.9,pomegranate:1.2,quinoa:1.4,avocado:2.5,broccoli:0.6,chia:1.1,mint:0.6,coriander:0.6,coffee:28.5,kataifi:1.6};
 var WATERKG={chicken:4325,beef:15415,lamb:10412,salmon:2000,tuna:1800,shrimp:3515,tofu:2145,'rice-cooked':1250,rice:2497,pasta:1849,bulgur:1827,couscous:1849,lentil:4055,chickpea:4177,'black-beans':4000,'tomato-can':214,'coconut-milk':2687,onion:272,garlic:589,lemon:642,carrot:195,pepper:379,tomato:214,spinach:292,eggplant:362,zucchini:353,mushrooms:450,'sweet-potato':383,milk:628,'almond-milk':371,yogurt:650,egg:3265,halloumi:3178,feta:3178,mozzarella:3178,parmesan:3500,cream:2100,mascarpone:2800,butter:5553,'olive-oil':4400,peas:595,cucumber:353,potato:287,pita:1608,tortilla:1400,'soy-sauce':1200,ginger:400,spice:900,sugar:1782,flour:1827,cocoa:17196,honey:500,oats:1788,banana:790,apple:822,orange:560,mango:1800,dates:2277,tahini:5500,nuts:9063,walnuts:9280,berries:413,'vine-leaves':600,pomegranate:850,quinoa:1644,avocado:1981,broccoli:285,chia:1400,mint:280,coriander:280,coffee:15897,kataifi:1600};
 var ITEMCAT={},ITEMLOC={};
+var USE_BY_KEYS=['chicken','beef','lamb','salmon','shrimp','milk','cream','yogurt','tofu','mascarpone','mozzarella'];
+var FREEZER_180_KEYS=['chicken','beef','lamb','salmon','shrimp','spinach','broccoli','berries','banana','mango','carrot','pepper','coriander','mint','ginger'];
+var FREEZER_90_KEYS=['pita','tortilla','kataifi','milk','butter','halloumi','mozzarella','parmesan','feta'];
+var OPENED_CAN_KEYS=['chickpea','black-beans','tomato-can','coconut-milk','tuna','vine-leaves'];
+var OPENED_DAIRY_7_KEYS=['yogurt','cream','feta','mozzarella','halloumi','mascarpone','tofu'];
+var OPENED_PANTRY_180_KEYS=['rice','pasta','lentil','oats','flour','sugar','spice','chia','quinoa','bulgur','couscous','cocoa','coffee','dates','nuts','walnuts','olive-oil','soy-sauce','pomegranate','tahini','honey'];
+function defaultExpType(k,cat){return (USE_BY_KEYS.indexOf(k)>-1||cat==='Protein')?'use-by':'best-before';}
+function shelfDaysFor(k,loc,opened){
+  var base=SHELF[k]||14;loc=loc||'Fridge';
+  if(loc==='Freezer'){
+    if(k==='peas')return 240;
+    if(FREEZER_180_KEYS.indexOf(k)>-1)return 180;
+    if(FREEZER_90_KEYS.indexOf(k)>-1)return 90;
+    return Math.max(base,90);
+  }
+  if(opened){
+    if(OPENED_CAN_KEYS.indexOf(k)>-1)return 4;
+    if(k==='milk'||k==='almond-milk')return 5;
+    if(OPENED_DAIRY_7_KEYS.indexOf(k)>-1)return 7;
+    if(OPENED_PANTRY_180_KEYS.indexOf(k)>-1)return Math.min(base,180);
+    return Math.min(base,5);
+  }
+  if(loc==='Pantry'){
+    if(USE_BY_KEYS.indexOf(k)>-1)return 1;
+    if(k==='lemon')return 7;
+    if(k==='pita')return 4;
+  } else if(loc==='Fridge'){
+    if(k==='lemon')return 21;
+    if(k==='pita')return 7;
+  }
+  return base;
+}
+function gs1DateToISO(yymmdd){
+  if(!/^\d{6}$/.test(yymmdd))return '';
+  var yr=2000+parseInt(yymmdd.slice(0,2),10),mo=parseInt(yymmdd.slice(2,4),10),dy=parseInt(yymmdd.slice(4,6),10);
+  if(mo<1||mo>12)return '';
+  var maxD=new Date(Date.UTC(yr,mo,0)).getUTCDate();
+  if(dy===0)dy=maxD;
+  if(dy<1||dy>maxD)return '';
+  return yr+'-'+String(mo).padStart(2,'0')+'-'+String(dy).padStart(2,'0');
+}
+function parseGS1Barcode(rawInput){
+  var s=String(rawInput||'').trim();if(!s)return null;
+  var gtin='',ai='',rawDate='';
+  var pG=s.match(/\(01\)(\d{8,14})/),p17=s.match(/\(17\)(\d{6})/),p15=s.match(/\(15\)(\d{6})/);
+  if(pG)gtin=pG[1];if(p17){ai='17';rawDate=p17[1];}else if(p15){ai='15';rawDate=p15[1];}
+  if(!gtin){
+    var uG=s.match(/\/01\/(\d{8,14})/),uD=s.match(/(?:\/(17|15)\/|[\?&](17|15)=)(\d{6})/);
+    if(uG)gtin=uG[1];if(uD){ai=uD[1]||uD[2];rawDate=uD[3];}
+  }
+  if(!gtin){
+    var cl=s.replace(/\u001d/g,'|'),rm=cl.match(/^\|?01(\d{14})(?:\|?(17|15)(\d{6}))?/);
+    if(rm){gtin=rm[1];if(rm[2]&&rm[3]){ai=rm[2];rawDate=rm[3];}else{var dm=cl.slice(16).match(/(?:^|\|)(17|15)(\d{6})/);if(dm){ai=dm[1];rawDate=dm[2];}}}
+  }
+  if(!gtin&&!rawDate)return null;
+  var normG=gtin.padStart(14,'0'),ean=normG.charAt(0)==='0'?normG.slice(1):normG;
+  return {isGS1:true,gtin:normG,ean:ean,expires:rawDate?gs1DateToISO(rawDate):'',expType:ai==='17'?'use-by':'best-before',rawDate:rawDate};
+}
+function expConfBadge(p){
+  var c=p.expConf||'estimated';
+  if(c==='exact')return '<span class="exp-pill exact">✓ '+t('confExact')+'</span>';
+  if(c==='visual')return '<span class="exp-pill visual">👁 '+t('confVisual')+'</span>';
+  return '<span class="exp-pill est">~ '+t('confEst')+'</span>';
+}
+function expTypeLabel(p){
+  var ty=p.expType||defaultExpType(p.key,p.cat);
+  return ty==='use-by'
+    ?'<span class="exp-pill useby">🔒 '+t('useBy')+' ('+t('useByNote')+')</span>'
+    :'<span class="exp-pill est">'+t('bestBefore')+' ('+t('bestBeforeNote')+')</span>';
+}
 function recipeCO2(r){var tC=0,tW=0;(r.ing||[]).forEach(function(i){if(!i||(!i.n&&!i.k))return;var k=i.nk||i.k||gKey(i.n);var kg=grams(i,i.q)/1000;tC+=kg*(CO2KG[k]||1.5);tW+=kg*(WATERKG[k]||1000);});
   var s=Math.max(1,r.serv||1);return {totalKg:Math.round(tC*100)/100,perServingKg:Math.round(tC/s*100)/100,waterLPerServing:Math.round(tW/s)};}
 function calcImpactSummary(){var expC=0,expd=0,riskCo2=0,savedCo2=0,savedWater=0,hlCook=0;
@@ -1683,7 +1779,7 @@ var state=null,assets={brand:{light:'',dark:''},photos:{}};
 var storageOK=true,assetsVolatile=false,coreVolatile=false,warned=false,lastCore='',lastAssets='';
 function dk(d){return 'd'+d;}
 function seed(){
-  function P(n,k,q,u,e,p){return {id:uid(),name:n,key:k,emoji:emo(k),qty:q,unit:u,cat:gCat(k),loc:gLoc(k),added:dISO(e-(SHELF[k]||14)),expires:dISO(e),price:p,src:'Lulu Hypermarket',notes:''};}
+  function P(n,k,q,u,e,p){var ct=gCat(k),lc=gLoc(k);return {id:uid(),name:n,key:k,emoji:emo(k),qty:q,unit:u,cat:ct,loc:lc,added:dISO(e-(SHELF[k]||14)),expires:dISO(e),expType:defaultExpType(k,ct),expConf:'estimated',opened:false,price:p,src:'Lulu Hypermarket',notes:''};}
   var pl={};pl[dk(new Date().getDay())]={Breakfast:'r5',Dinner:'r9'};
   pl[dk((new Date().getDay()+1)%7)]={Dinner:'r6',Lunch:'r13'};pl[dk((new Date().getDay()+2)%7)]={Dinner:'r1'};
   return {v:8,user:null,lang:'en',theme:'light',sound:true,onboarded:false,joined:dISO(-23),geminiKey:'',
@@ -1713,6 +1809,7 @@ function seed(){
   streak:{count:5,best:9,last:dISO(-1),total:23,days:[dISO(-6),dISO(-5),dISO(-4),dISO(-3),dISO(-2),dISO(-1)]},
   controls:{cuisine:'Any',servings:2,chef:'all',maxTime:60,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false}};}
 function norm(p){var wasOld=!p.v||p.v<8;p.v=8;if(!p.lang)p.lang='en';if(!p.myRecipes)p.myRecipes=[];if(p.geminiKey===undefined)p.geminiKey='';
+  (p.pantry||[]).forEach(function(it){if(!it.expType)it.expType=defaultExpType(it.key,it.cat);if(!it.expConf)it.expConf='estimated';if(it.opened===undefined)it.opened=false;});
   if(!p.prefs)p.prefs=seed().prefs;if(!p.prefs.kcalTarget)p.prefs.kcalTarget=2000;
   if(!p.controls)p.controls=seed().controls;if(!p.controls.maxKcal)p.controls.maxKcal=900;
   if(p.controls.healthyOnly===undefined)p.controls.healthyOnly=false;
@@ -1761,8 +1858,8 @@ function clearImages(){assets.photos={};assetsVolatile=false;warned=false;lastAs
   persist();render();SND.del();toast(t('imagesCleared'),{icon:'🧹'});}
 load();
 var ui={view:'today',authTab:'in',pf:{cat:'All',status:'all',sort:'expiry',q:''},sel:[],cf:{q:'',cuisine:'Any',followingOnly:false,sort:'match'},
-scanTab:'camera',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,camMode:'fridge',camBusy:false,camStream:null,camError:'',barScanning:false,barScanner:null,barcodeQuery:'',barcodeBusy:false,barcodeRes:null,mealScanRes:null,
-globalQ:'',globalBusy:false,globalResults:[],interactionId:null,listening:false,speechRec:null,wakeLock:null,
+scanTab:'camera',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,camMode:'fridge',camBusy:false,camStream:null,camError:'',barScanning:false,barScanner:null,barcodeQuery:'',barcodeBusy:false,barcodeRes:null,mealScanRes:null,expScanTarget:null,expScanRes:null,
+globalQ:'',globalBusy:false,globalResults:[],interactionId:null,listening:false,speechRec:null,wakeLock:null,wakeLock:null,
 drawer:null,busy:false,dragId:null,planDrag:null,cups:[],cook:null,timer:null,left:0,editor:null,photoTarget:null,logoSlot:'light'};
 function hydrateDatasets(){
   if(typeof fetch!=='function')return;
@@ -2009,8 +2106,8 @@ function pRows(){var l=fPantry();
     '<span class="drag-handle">'+IC.grip+'</span>'+
     '<span class="p-check '+(sel?'on':'')+'" data-action="sel-item" data-id="'+p.id+'">'+(sel?IC.ck:'')+'</span>'+
     '<span class="p-emoji" data-action="open-item" data-id="'+p.id+'">'+p.emoji+'</span>'+
-    '<span class="p-main" data-action="open-item" data-id="'+p.id+'"><span class="p-name">'+esc(itemName(p))+(s==='expired'?' <span class="badge b-exp">'+t('expiredW')+'</span>':'')+'</span>'+
-    '<span class="p-meta"><span>'+p.qty+' '+uL(p.unit)+'</span><span>·</span><span>'+catL(p.cat)+'</span><span>·</span><span>'+locL(p.loc)+'</span></span></span>'+
+    '<span class="p-main" data-action="open-item" data-id="'+p.id+'"><span class="p-name">'+esc(itemName(p))+(s==='expired'?' <span class="badge b-exp">'+t('expiredW')+'</span>':'')+(p.opened?' <span class="badge b-soon">🔓 '+t('openedBadge')+'</span>':'')+'</span>'+
+    '<span class="p-meta"><span>'+p.qty+' '+uL(p.unit)+'</span><span>·</span><span>'+catL(p.cat)+'</span><span>·</span><span>'+(p.loc==='Freezer'?'❄️ ':'')+locL(p.loc)+'</span>'+(p.expConf==='exact'?'<span>· ✓ '+t('confExact')+'</span>':p.expConf==='visual'?'<span>· 👁 '+t('confVisual')+'</span>':'')+'</span></span>'+
     '<span class="p-exp '+(s==='expired'||d<=1?'crit':s==='soon'?'soon':'')+'" data-action="open-item" data-id="'+p.id+'"><span class="days num">'+(d<0?'✕':d)+'</span><br><span class="lab">'+(d<0?t('expiredW'):d===1?t('day'):t('days'))+'</span></span>'+
     '<span class="p-actions"><button class="icon-btn" data-action="item-used" data-id="'+p.id+'">✓</button><button class="icon-btn" data-action="edit-item" data-id="'+p.id+'">'+IC.edit+'</button><button class="icon-btn danger" data-action="del-item" data-id="'+p.id+'">'+IC.trash+'</button></span></div>';}).join('')+'</div>';}
 function viewPantry(){var f=ui.pf,cats=['All'].concat(CATS.filter(function(c){return state.pantry.some(function(p){return p.cat===c;});}));
@@ -2032,7 +2129,8 @@ function refreshP(){var e=$('#p-results');if(e)e.innerHTML=pRows();
 var mCtx=null;
 function openModal(h,wide){var m=$('#modal');m.className=wide?'wide':'';m.innerHTML=h;$('#modal-wrap').classList.add('on');}
 function closeModal(){$('#modal-wrap').classList.remove('on');mCtx=null;ui.editor=null;}
-function itemModal(it){var ed=!!it;mCtx={id:it?it.id:null,exp:it?Math.max(0,daysLeft(it.expires)):7};
+function itemModal(it){var ed=!!it,k0=it?it.key:'';
+  mCtx={id:it?it.id:null,exp:it?Math.max(0,daysLeft(it.expires)):7,expConf:it?(it.expConf||'estimated'):'estimated',expType:it?(it.expType||defaultExpType(it.key,it.cat)):'best-before',opened:it?!!it.opened:false};
   var x=it||{name:'',qty:1,unit:'pcs',cat:'Produce',loc:'Fridge',price:'',notes:''};
   var UN=['pcs','g','kg','ml','L','can','pack','bunch','bottle','thumb','set','handful','tbsp','tsp'];
   openModal('<div class="m-head"><h3>'+(ed?t('editItem'):t('addToPantry'))+'</h3><button class="icon-btn" data-action="modal-close">'+IC.x+'</button></div>'+
@@ -2042,33 +2140,44 @@ function itemModal(it){var ed=!!it;mCtx={id:it?it.id:null,exp:it?Math.max(0,days
   '<div class="f-group"><label>'+t('unitL')+'</label><select class="f-in" id="mi-unit">'+UN.map(function(u){return '<option value="'+u+'"'+(x.unit===u?' selected':'')+'>'+uL(u)+'</option>';}).join('')+'</select></div>'+
   '<div class="f-group"><label>'+t('priceL')+'</label><input class="f-in" id="mi-price" type="number" min="0" step="0.05" value="'+x.price+'"></div></div>'+
   '<div class="f-row"><div class="f-group"><label>'+t('catL')+'</label><select class="f-in" id="mi-cat">'+CATS.map(function(c){return '<option value="'+c+'"'+(x.cat===c?' selected':'')+'>'+catL(c)+'</option>';}).join('')+'</select></div>'+
-  '<div class="f-group"><label>'+t('locL')+'</label><select class="f-in" id="mi-loc">'+LOCS.map(function(l){return '<option value="'+l+'"'+(x.loc===l?' selected':'')+'>'+locL(l)+'</option>';}).join('')+'</select></div></div>'+
+  '<div class="f-group"><label>'+t('locL')+'</label><select class="f-in" id="mi-loc" data-input="mi-loc">'+LOCS.map(function(l){return '<option value="'+l+'"'+(x.loc===l?' selected':'')+'>'+locL(l)+'</option>';}).join('')+'</select></div></div>'+
+  '<div class="f-row"><div class="f-group"><label>'+t('expDateTypeL')+'</label><select class="f-in" id="mi-exptype" data-input="mi-exptype"><option value="best-before"'+(mCtx.expType==='best-before'?' selected':'')+'>'+t('bestBefore')+'</option><option value="use-by"'+(mCtx.expType==='use-by'?' selected':'')+'>'+t('useBy')+'</option></select></div>'+
+  '<div class="f-group"><label>'+t('exactDateL')+'</label><input class="f-in" id="mi-date-in" data-input="mi-date-in" type="date" value="'+(it?it.expires:dISO(mCtx.exp))+'"></div></div>'+
+  '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><label class="staple-tag" style="margin:0"><input type="checkbox" id="mi-opened" data-input="mi-opened"'+(mCtx.opened?' checked':'')+'> 🔓 '+t('openedBadge')+'</label>'+
+  '<button class="btn btn-ghost btn-sm" type="button" data-action="modal-scan-exp" style="margin-inline-start:auto">📷 '+t('scanExpBtn')+'</button></div>'+
   '<div class="f-group"><label>'+t('expIn')+'</label><div class="stepper"><button type="button" data-action="exp-step" data-d="-1">−</button><span class="sv num" id="mi-exp">'+mCtx.exp+'</span><button type="button" data-action="exp-step" data-d="1">＋</button></div>'+
-  '<div style="font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:6px" id="mi-date">'+t('bestBefore')+' '+dISO(mCtx.exp)+'</div></div>'+
+  '<div style="font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:6px" id="mi-date">'+t('bestBefore')+' '+(it?it.expires:dISO(mCtx.exp))+'</div></div>'+
   '<div class="f-group"><label>'+t('notes')+'</label><input class="f-in" id="mi-notes" value="'+esc(x.notes||'')+'" placeholder="'+t('optional')+'"></div></div>'+
   '<div class="m-foot"><button class="btn btn-ghost" data-action="modal-close">'+t('cancel')+'</button><button class="btn btn-primary" data-action="item-save">'+(ed?t('saveChanges'):t('addToPantry')+' 🌿')+'</button></div>');
   setTimeout(function(){var n=$('#mi-name');if(n)n.focus();},80);}
 function saveItem(){if(!mCtx)return;var n=$('#mi-name').value.trim();if(!n){$('#mi-name').focus();return;}
   var ex=mCtx.id?state.pantry.filter(function(p){return p.id===mCtx.id;})[0]:null;
   var k=ex?ex.key:gKey(n),e=(emo(k)==='🛒'&&ex)?ex.emoji:emo(k);
+  var dtIn=$('#mi-date-in')&&$('#mi-date-in').value?$('#mi-date-in').value:dISO(mCtx.exp);
   var d={name:ex?ex.name:n,key:k,emoji:e,qty:parseFloat($('#mi-qty').value)||1,unit:$('#mi-unit').value,cat:$('#mi-cat').value,loc:$('#mi-loc').value,
-  price:parseFloat($('#mi-price').value)||0,expires:dISO(mCtx.exp),notes:$('#mi-notes').value.trim()};
+  price:parseFloat($('#mi-price').value)||0,expires:dtIn,expType:($('#mi-exptype')&&$('#mi-exptype').value)||mCtx.expType||'best-before',expConf:mCtx.expConf||'estimated',opened:!!($('#mi-opened')&&$('#mi-opened').checked),notes:$('#mi-notes').value.trim()};
   if(ex){for(var q in d)ex[q]=d[q];toast(t('itemUpdated',{n:esc(itemName(ex))}),{icon:'✏️'});}
   else{d.id=uid();d.added=dISO(0);d.src=isAr()?'يدوي':'Manual';state.pantry.unshift(d);toast(t('itemAdded',{n:esc(isAr()?arName(n,k):n)}),{icon:'🌿'});SND.add();}
   closeModal();save();render();}
 function openDrawer(h){$('#drawer').innerHTML=h;$('#drawer').classList.add('on');$('#scrim').classList.add('on');}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');ui.drawer=null;}
 function itemDrawer(id){var p=state.pantry.filter(function(x){return x.id===id;})[0];if(!p)return;ui.drawer={type:'item',id:id};
-  var d=daysLeft(p.expires),s=iStat(p),sh=SHELF[p.key]||14,fr=clamp(d/sh,0,1);
+  var d=daysLeft(p.expires),s=iStat(p),sh=shelfDaysFor(p.key,p.loc,p.opened),fr=clamp(d/Math.max(1,sh),0,1);
   var col=s==='expired'?'var(--rose)':s==='soon'?'var(--amber)':'var(--leaf)',C=2*Math.PI*30;
   var used=allR().filter(function(r){return r.ing.some(function(i){return i.k===p.key&&!i.s;});}).slice(0,4);
-  var per=NU[p.key]?NU[p.key][0]:null;
+  var per=NU[p.key]?NU[p.key][0]:null,ty=p.expType||defaultExpType(p.key,p.cat);
   openDrawer('<div class="drawer-head"><span class="dh-t">'+t('pantryItem')+'</span><button class="icon-btn" data-action="drawer-close">'+IC.x+'</button></div><div class="drawer-body">'+
   '<div class="dr-hero"><span class="em">'+p.emoji+'</span><div><h2>'+esc(itemName(p))+'</h2><div class="sub">'+catL(p.cat)+' · '+esc(p.src)+'</div></div></div>'+
   '<div class="ring-wrap"><div class="ring"><svg width="70" height="70"><circle cx="35" cy="35" r="30" stroke="var(--paper-2)" stroke-width="7" fill="none"/><circle cx="35" cy="35" r="30" stroke="'+col+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-fr))+'"/></svg>'+
   '<span class="val"><span><b class="num" style="color:'+col+'">'+(d<0?'✕':d)+'</b><span>'+(d<0?t('expiredW'):d===1?t('day'):t('days'))+'</span></span></span></div>'+
   '<div><div style="font-weight:800;font-size:14px">'+(s==='expired'?t('letGo'):d<=1?t('cookToday'):s==='soon'?t('useDays'):t('comfortably'))+'</div>'+
-  '<div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px">'+t('bestBefore')+' <b>'+p.expires+'</b></div></div></div>'+
+  '<div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px">'+(ty==='use-by'?t('useBy'):t('bestBefore'))+' <b>'+p.expires+'</b></div>'+
+  '<div class="exp-meta">'+expTypeLabel(p)+expConfBadge(p)+(p.opened?'<span class="exp-pill est">🔓 '+t('openedBadge')+'</span>':'')+(p.loc==='Freezer'?'<span class="exp-pill exact">❄️ '+t('frozenBadge')+'</span>':'')+'</div></div></div>'+
+  '<div class="exp-quick">'+
+  '<button class="btn btn-ghost btn-sm" data-action="item-scan-exp" data-id="'+p.id+'">📷 '+t('scanExpBtn')+'</button>'+
+  (p.loc!=='Freezer'?'<button class="btn btn-ghost btn-sm" data-action="item-freeze" data-id="'+p.id+'">❄️ '+t('freezeBtn')+'</button>':'')+
+  (!p.opened&&p.loc!=='Freezer'?'<button class="btn btn-ghost btn-sm" data-action="item-open" data-id="'+p.id+'">🔓 '+t('markOpened')+'</button>':'')+
+  (d<=soonD()&&ty!=='use-by'?'<button class="btn btn-primary btn-sm" data-action="item-fresh" data-id="'+p.id+'">✓ '+t('stillFreshBtn')+'</button>':'')+'</div>'+
   '<div class="dr-facts"><div class="dr-fact"><div class="l">'+t('quantity')+'</div><div class="v">'+p.qty+' '+uL(p.unit)+'</div></div>'+
   '<div class="dr-fact"><div class="l">'+t('storedIn')+'</div><div class="v">'+locL(p.loc)+'</div></div>'+
   '<div class="dr-fact"><div class="l">'+t('value')+'</div><div class="v">'+money(p.price)+'</div></div>'+
@@ -2172,8 +2281,52 @@ function compressImageToJpeg(srcEl,maxDim){
   cv.getContext('2d').drawImage(srcEl,0,0,cv.width,cv.height);
   return cv.toDataURL('image/jpeg',0.78);
 }
+function applyExpiryResult(res){
+  if(!res||!res.ok){toast((res&&res.error)||t('camDenied'),{icon:'✨'});return;}
+  if(!res.found||!res.dateISO){toast(t('expNotFound'),{icon:'📅'});return;}
+  var tg=ui.expScanTarget,dt=res.dateISO,ty=res.dateType||'best-before';
+  ui.expScanTarget=null;
+  if(tg&&tg.kind==='item'){
+    var it=state.pantry.filter(function(p){return p.id===tg.id;})[0];
+    if(it){it.expires=dt;it.expType=ty;it.expConf='exact';save();itemDrawer(it.id);render();}
+    SND.ok();toast(t('expScannedToast',{d:dt}),{icon:'📅'});return;
+  }
+  if(tg&&tg.kind==='modal'&&mCtx){
+    mCtx.exp=Math.max(0,daysLeft(dt));mCtx.expConf='exact';mCtx.expType=ty;
+    if($('#mi-exp'))$('#mi-exp').textContent=mCtx.exp;
+    if($('#mi-date'))$('#mi-date').textContent=(ty==='use-by'?t('useBy'):t('bestBefore'))+' '+dt;
+    if($('#mi-date-in'))$('#mi-date-in').value=dt;
+    if($('#mi-exptype'))$('#mi-exptype').value=ty;
+    SND.ok();toast(t('expScannedToast',{d:dt}),{icon:'📅'});return;
+  }
+  if(tg&&tg.kind==='review'&&ui.scanLines[tg.index]){
+    var ln=ui.scanLines[tg.index];ln.exactDate=dt;ln.shelf=Math.max(0,daysLeft(dt));ln.expType=ty;ln.expConf='exact';ln.on=true;
+    refreshScan();SND.ok();toast(t('expScannedToast',{d:dt}),{icon:'📅'});return;
+  }
+  ui.expScanRes=res;ui.scanStage='expiry';render();SND.ok();
+}
+function handleExpiryPhoto(file){
+  if(!file)return;
+  toast(t('camAnalyzing'),{icon:'📅'});
+  var rd=new FileReader();
+  rd.onload=function(ev){
+    var im=new Image();
+    im.onload=function(){
+      var dataUrl=compressImageToJpeg(im,1024);
+      var headers={'Content-Type':'application/json'};
+      if(state.geminiKey)headers['x-gemini-key']=state.geminiKey;
+      fetch('/api/vision',{method:'POST',headers:headers,body:JSON.stringify({imageBase64:dataUrl,mimeType:'image/jpeg',mode:'expiry',lang:state.lang})})
+        .then(function(r){return r.json();})
+        .then(applyExpiryResult)
+        .catch(function(){toast(t('camDenied'),{icon:'⚠️'});});
+    };
+    im.onerror=function(){toast(t('erFileReadErr'),{icon:'⚠️'});};
+    im.src=ev.target.result;
+  };
+  rd.readAsDataURL(file);
+}
 function analyzeVisionDataUrl(dataUrl){
-  ui.camBusy=true;ui.mealScanRes=null;ui.scanStage='idle';refreshScan();render();
+  ui.camBusy=true;ui.mealScanRes=null;ui.expScanRes=null;ui.scanStage='idle';refreshScan();render();
   var headers={'Content-Type':'application/json'};
   if(state.geminiKey)headers['x-gemini-key']=state.geminiKey;
   fetch('/api/vision',{method:'POST',headers:headers,body:JSON.stringify({imageBase64:dataUrl,mimeType:'image/jpeg',mode:ui.camMode,lang:state.lang})})
@@ -2183,12 +2336,16 @@ function analyzeVisionDataUrl(dataUrl){
       if(!res||!res.ok){
         toast((res&&res.error)||t('camDenied'),{icon:'✨'});
         render();setTimeout(attachCamStream,40);return;}
+      if(ui.camMode==='expiry'){
+        ui.expScanTarget=null;
+        if(!res.found||!res.dateISO){toast(t('expNotFound'),{icon:'📅'});render();return;}
+        ui.expScanRes=res;ui.scanStage='expiry';render();SND.ok();return;}
       if(ui.camMode==='meal'){
         ui.mealScanRes=res;ui.scanStage='meal';
         render();SND.ok();return;}
       var lines=(res.items||[]).map(function(it){return [it.name,it.qty||1,it.unit||'pcs',it.price||6];});
       if(!lines.length){toast(t('noMatch'),{icon:'📷'});render();return;}
-      beginScan({store:res.store||(ui.camMode==='receipt'?'Camera Receipt':'Fridge Vision Scan'),branch:'Gemini 4 Hydrogen Vision',emoji:'📷',green:!!res.greenReceiptDetected,img:dataUrl,lines:lines});
+      beginScan({store:res.store||(ui.camMode==='receipt'?'Camera Receipt':'Fridge Vision Scan'),branch:'Gemini 4 Hydrogen Vision',emoji:'📷',green:!!res.greenReceiptDetected,visual:ui.camMode==='fridge',img:dataUrl,lines:lines});
     })
     .catch(function(){ui.camBusy=false;toast(t('camDenied'),{icon:'⚠️'});render();});
 }
@@ -2209,13 +2366,14 @@ function captureCameraFrame(){
   analyzeVisionDataUrl(compressImageToJpeg(v,1024));
 }
 function lookupBarcode(codeStr){
-  var c=String(codeStr||'').replace(/\D/g,'');
+  var raw=String(codeStr||'').trim(),gs1=parseGS1Barcode(raw),c=gs1?(gs1.ean||gs1.gtin):raw.replace(/\D/g,'');
   if(c.length<4){toast(t('barcodePh'),{icon:'🔢'});return;}
-  ui.barcodeQuery=c;ui.barcodeBusy=true;ui.barcodeRes=null;refreshScan();
-  fetch('/api/barcode?code='+encodeURIComponent(c))
+  ui.barcodeQuery=gs1?raw:c;ui.barcodeBusy=true;ui.barcodeRes=null;refreshScan();
+  if(gs1&&gs1.expires)toast(t('gs1Parsed',{d:gs1.expires}),{icon:'📅'});
+  fetch('/api/barcode?code='+encodeURIComponent(gs1?raw:c))
     .then(function(r){return r.json();})
     .then(function(res){ui.barcodeBusy=false;ui.barcodeRes=res;ui.scanStage='barcode';render();SND.ok();})
-    .catch(function(){ui.barcodeBusy=false;ui.barcodeRes={ok:false,error:'Network error contacting Open Food Facts'};ui.scanStage='barcode';render();});
+    .catch(function(){ui.barcodeBusy=false;ui.barcodeRes={ok:false,code:c,gs1:gs1||undefined,error:'Network error contacting Open Food Facts'};ui.scanStage='barcode';render();});
 }
 function startBarcodeScanner(){
   if(ui.barScanning){stopCamera();render();SND.tap();return;}
@@ -2272,6 +2430,7 @@ function viewScan(){var h=state.receipts.slice().sort(function(a,b){return b.dat
     leftBody='<div class="cam-modes">'+
     '<button type="button" class="'+(ui.camMode==='fridge'?'on':'')+'" data-action="cam-mode" data-m="fridge">🥗 '+t('scanModeFridge')+'</button>'+
     '<button type="button" class="'+(ui.camMode==='receipt'?'on':'')+'" data-action="cam-mode" data-m="receipt">🧾 '+t('scanModeReceipt')+'</button>'+
+    '<button type="button" class="'+(ui.camMode==='expiry'?'on':'')+'" data-action="cam-mode" data-m="expiry">📅 '+t('scanModeExpiry')+'</button>'+
     '<button type="button" class="'+(ui.camMode==='meal'?'on':'')+'" data-action="cam-mode" data-m="meal">🍽️ '+t('scanModeMeal')+'</button></div>'+
     '<div class="cam-wrap">'+(ui.camStream?'<video id="cam-video" class="cam-video" autoplay playsinline muted></video>':'<div class="cam-idle"><b>📷</b>'+t('camIdle')+'</div>')+'</div>'+
     (ui.camError?'<div style="font-size:12px;color:var(--flame);font-weight:700;margin-bottom:8px">'+esc(ui.camError)+'</div>':'')+
@@ -2280,9 +2439,9 @@ function viewScan(){var h=state.receipts.slice().sort(function(a,b){return b.dat
      :'<button class="btn btn-primary" style="flex:1" data-action="cam-start">📷 '+t('cameraStart')+'</button>')+
     '<button class="btn btn-ghost btn-sm" data-action="cam-upload">📁 '+t('cameraUpload')+'</button></div>';
   } else if(ui.scanTab==='barcode'){
-    var samples=[['3017620422003','Nutella'],['3228857000852','Wholemeal Bread'],['3033490004743','Yogurt'],['5449000000996','Sparkling Drink']];
+    var samples=[['3017620422003','Nutella'],['3228857000852','Wholemeal Bread'],['3033490004743','Yogurt'],['(01)03033490004743(17)261228',t('gs1Demo')]];
     leftBody='<div style="font-size:13px;font-weight:800;margin-bottom:8px">🔢 '+t('barcodeTitle')+'</div>'+
-    '<form class="bar-row" data-form="barcode"><input class="f-in" id="bar-in" inputmode="numeric" value="'+esc(ui.barcodeQuery)+'" placeholder="'+t('barcodePh')+'"><button class="btn btn-primary btn-sm" type="submit" '+(ui.barcodeBusy?'disabled':'')+'>'+t('lookupBarcode')+'</button></form>'+
+    '<form class="bar-row" data-form="barcode"><input class="f-in" id="bar-in" value="'+esc(ui.barcodeQuery)+'" placeholder="'+t('barcodePh')+'"><button class="btn btn-primary btn-sm" type="submit" '+(ui.barcodeBusy?'disabled':'')+'>'+t('lookupBarcode')+'</button></form>'+
     '<div class="cam-bar"><button class="btn '+(ui.barScanning?'btn-danger':'btn-ghost')+' btn-sm" style="flex:1" data-action="bar-detect">📷 '+(ui.barScanning?t('barStop'):t('barcodeDetect'))+'</button>'+
     '<button class="btn btn-ghost btn-sm" type="button" data-action="bar-photo">📸 '+t('barPhoto')+'</button></div>'+
     (ui.barScanning?'<div id="bar-reader"></div>':'')+
@@ -2317,8 +2476,25 @@ function scanStage(){
     (m.healthNote?'<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px">'+esc(m.healthNote)+'</p>':'')+
     '<div class="review-list">'+(m.items||[]).map(function(it){return '<div class="rev-row"><span>'+it.emoji+'</span><span style="flex:1"><b>'+esc(it.name)+'</b></span><span class="num">'+it.qty+' '+esc(it.unit)+'</span></div>';}).join('')+'</div>'+
     '<div class="review-foot"><button class="btn btn-primary btn-block" data-action="meal-log">🍽️ '+t('mealLogBtn')+'</button></div></div>';}
+  if(ui.scanStage==='expiry'&&ui.expScanRes){var er=ui.expScanRes;
+    return '<div class="bar-card"><div style="font-size:11.5px;font-weight:800;color:var(--leaf-deep);margin-bottom:4px">📅 '+t('scanModeExpiry')+'</div>'+
+    '<h3 style="margin:0 0 6px">'+(er.itemHint?esc(er.itemHint):t('bestBefore'))+'</h3>'+
+    '<div class="exp-meta" style="margin-bottom:10px"><span class="exp-pill exact">✓ '+esc(er.dateISO)+'</span>'+
+    '<span class="exp-pill '+(er.dateType==='use-by'?'useby':'est')+'">'+(er.dateType==='use-by'?t('useBy'):t('bestBefore'))+'</span>'+
+    (er.rawText?'<span class="exp-pill est">'+esc(er.rawText)+'</span>':'')+'</div>'+
+    '<form data-form="exp-add"><div class="f-group"><label>'+t('name')+'</label><input class="f-in" id="exp-item-name" value="'+esc(er.itemHint||'Pantry item')+'" required></div>'+
+    '<button class="btn btn-primary btn-block" type="submit">+ '+t('addBarcodeItem')+'</button></form></div>';}
   if(ui.scanStage==='barcode'&&ui.barcodeRes){var br=ui.barcodeRes;
-    if(!br.ok||!br.item)return '<div class="scan-idle"><div class="big">📦</div><h3>'+(br.code||'')+'</h3><p>'+esc(br.error||t('noMatch'))+'</p></div>';
+    if(!br.ok||!br.item){
+      if(br.gs1&&br.gs1.expires){
+        return '<div class="bar-card"><div style="font-size:11.5px;font-weight:800;color:var(--leaf-deep);margin-bottom:4px">🔢 GS1 2D · '+esc(br.gs1.gtin)+'</div>'+
+        '<h3 style="margin:0 0 6px">'+(br.error?esc(br.error):t('pantryItem'))+'</h3>'+
+        '<div class="exp-meta" style="margin-bottom:10px"><span class="exp-pill exact">✓ '+t('confExact')+' · '+esc(br.gs1.expires)+'</span>'+
+        '<span class="exp-pill '+(br.gs1.expType==='use-by'?'useby':'est')+'">'+(br.gs1.expType==='use-by'?t('useBy'):t('bestBefore'))+'</span></div>'+
+        '<div class="f-group"><label>'+t('name')+'</label><input class="f-in" id="gs1-item-name" value="Grocery item"></div>'+
+        '<button class="btn btn-primary btn-block" data-action="bar-add-gs1">+ '+t('addBarcodeItem')+'</button></div>';
+      }
+      return '<div class="scan-idle"><div class="big">📦</div><h3>'+(br.code||'')+'</h3><p>'+esc(br.error||t('noMatch'))+'</p></div>';}
     var bi=br.item;
     return '<div class="bar-card"><div class="bar-top">'+(bi.imageUrl?'<img src="'+esc(bi.imageUrl)+'" alt="">':'<span style="font-size:40px">'+bi.emoji+'</span>')+
     '<div><div style="font-size:11.5px;font-weight:700;color:var(--ink-faint)">'+esc(bi.brand||br.source)+' · '+esc(br.code)+'</div><h3 style="margin:2px 0">'+esc(bi.name)+'</h3><div style="font-size:12px;color:var(--ink-soft)">'+esc(bi.quantityLabel||catL(bi.cat))+'</div></div></div>'+
@@ -2326,7 +2502,8 @@ function scanStage(){
     (bi.ecoscore?'<span class="score-pill '+(['A','B'].indexOf(bi.ecoscore)>-1?'good':bi.ecoscore==='C'?'mid':'high')+'">'+t('ecoScore')+' '+bi.ecoscore+'</span>':'')+
     '<span class="score-pill good">🔥 '+bi.kcalPer100g+' kcal/100g</span><span class="score-pill mid">🌱 '+bi.co2PerKg+' kg CO2/kg</span>'+
     ((bi.allergens&&bi.allergens.length)?'<span class="score-pill high">⚠ '+t('allergenWarn')+': '+esc(bi.allergens.slice(0,4).join(', '))+'</span>':'')+'</div>'+
-    '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Protein '+bi.proteinG+'g · Carbs '+bi.carbsG+'g · Fat '+bi.fatG+'g · Est. shelf life '+bi.shelfDays+'d</div>'+
+    '<div class="exp-meta" style="margin-bottom:10px">'+expConfBadge(bi)+expTypeLabel(bi)+'<span class="exp-pill est">'+esc(bi.expires)+'</span></div>'+
+    '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Protein '+bi.proteinG+'g · Carbs '+bi.carbsG+'g · Fat '+bi.fatG+'g</div>'+
     '<button class="btn btn-primary btn-block" data-action="bar-add-item">+ '+t('addBarcodeItem')+'</button></div>';}
   if(ui.scanStage==='idle')return '<div class="scan-idle"><div class="big">📷🧾🌿</div><h3>'+t('ready')+'</h3><p>'+t('readySub')+'</p></div>';
   if(ui.scanStage==='scanning'){var r=ui.scanSrc;
@@ -2338,8 +2515,10 @@ function scanStage(){
     return '<div style="width:100%"><div style="display:flex;gap:10px;margin-bottom:12px"><span style="font-size:22px">'+(ui.scanSrc.green?'🌿':'✅')+'</span><div><div style="font-weight:800;font-size:14.5px">'+esc(ui.scanSrc.store)+' · '+t('readDone')+(ui.scanSrc.green?' <span class="rh-green">'+t('erBadge')+'</span>':'')+'</div>'+
     '<div style="font-size:12px;color:var(--ink-soft);font-weight:600">'+(du?'<b style="color:var(--amber-deep)">'+t('alreadyHome',{n:du})+'</b>':t('noDups'))+'</div></div></div>'+
     '<div class="review-list">'+ui.scanLines.map(function(l,i){
-      return '<div class="rev-row '+(l.dup?'dup':'')+' '+(l.on?'':'off')+'"><span class="p-check '+(l.on?'on':'')+'" data-action="scan-tog" data-i="'+i+'">'+(l.on?IC.ck:'')+'</span><span class="em">'+l.emoji+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="t">'+esc(isAr()?arName(l.name,l.key):l.name)+'</span><br><span class="s">'+l.qty+' '+uL(l.unit)+' · '+catL(l.cat)+(l.dup?'<br><span class="dupnote">⚠ '+esc(isAr()?arName(l.dupName,l.key):l.dupName)+'</span>':'')+'</span></span>'+
+      var fast=l.shelf<=10&&l.loc!=='Freezer';
+      return '<div class="rev-row '+(l.dup?'dup':'')+' '+(l.on?'':'off')+'" style="flex-wrap:wrap"><span class="p-check '+(l.on?'on':'')+'" data-action="scan-tog" data-i="'+i+'">'+(l.on?IC.ck:'')+'</span><span class="em">'+l.emoji+'</span>'+
+      '<span style="flex:1;min-width:140px"><span class="t">'+esc(isAr()?arName(l.name,l.key):l.name)+'</span><br><span class="s">'+l.qty+' '+uL(l.unit)+' · '+locL(l.loc)+' · '+(l.exactDate?'✓ '+l.exactDate:'~'+l.shelf+t('day')[0])+(l.dup?'<br><span class="dupnote">⚠ '+esc(isAr()?arName(l.dupName,l.key):l.dupName)+'</span>':'')+'</span>'+
+      ((fast||l.exactDate)?'<div class="rev-chips">'+(l.loc!=='Freezer'?'<button class="rev-chip" type="button" data-action="scan-line-freeze" data-i="'+i+'">❄️ '+t('freezeBtn')+'</button>':'')+'<button class="rev-chip" type="button" data-action="scan-line-bump" data-i="'+i+'">+3d</button><button class="rev-chip '+(l.exactDate?'on':'')+'" type="button" data-action="scan-line-exp" data-i="'+i+'">📷 EXP</button></div>':'')+'</span>'+
       '<span class="num" style="font-weight:800;font-size:12px">'+money(l.price*l.qty)+'</span></div>';}).join('')+'</div>'+
     '<div class="rev-add"><input class="f-in" id="rv-name" placeholder="'+t('erAddName')+'"><input class="f-in" id="rv-qty" type="number" min="1" step="any" value="1"><input class="f-in" id="rv-price" type="number" min="0" step="0.5" value="8"><button class="btn btn-ghost btn-sm" type="button" data-action="scan-add-line">'+IC.plus+' '+t('erAddBtn')+'</button></div>'+
     '<div class="review-foot"><span class="sum">'+t('selOf',{a:on,b:ui.scanLines.length})+'</span><button class="btn btn-ghost btn-sm" data-action="scan-cancel">'+t('cancel')+'</button><button class="btn btn-primary" data-action="scan-add">'+t('addN',{n:on})+' 🌿</button></div></div>';}
@@ -2348,14 +2527,14 @@ function refreshScan(){var e=$('#scan-stage');if(e)e.innerHTML=scanStage();}
 function beginScan(src){ui.scanTok++;var tk=ui.scanTok;ui.scanSrc=src;ui.scanStage='scanning';refreshScan();SND.tap();
   ['reading','matching','estimating','checking'].forEach(function(k,i){setTimeout(function(){if(ui.scanTok!==tk)return;var e=$('#scan-t');if(e)e.textContent=t(k);},450*(i+1));});
   setTimeout(function(){if(ui.scanTok!==tk)return;
-    ui.scanLines=src.lines.map(function(l){var k=gKey(l[0]),sh=SHELF[k]||14;
+    ui.scanLines=src.lines.map(function(l){var k=gKey(l[0]),ct=gCat(k),lc=gLoc(k),sh=shelfDaysFor(k,lc,false);
       var d=state.pantry.filter(function(p){return p.key===k&&daysLeft(p.expires)>1;})[0];
-      return {name:l[0],key:k,emoji:emo(k),qty:l[1],unit:l[2],price:l[3],cat:gCat(k),loc:gLoc(k),shelf:sh,dup:!!d,dupName:d?d.name:null,on:!d};});
+      return {name:l[0],key:k,emoji:emo(k),qty:l[1],unit:l[2],price:l[3],cat:ct,loc:lc,shelf:sh,expType:defaultExpType(k,ct),expConf:src.visual?'visual':'estimated',exactDate:'',dup:!!d,dupName:d?d.name:null,on:!d};});
     ui.scanStage='review';refreshScan();SND.ok();},2100);}
 function commitScan(btn){var ch=ui.scanLines.filter(function(l){return l.on;});
   if(!ch.length){toast(t('selectOne'),{icon:'🤔'});return;}
   var sk=ui.scanLines.filter(function(l){return l.dup&&!l.on;}).length,sn=clone(state.pantry),store=ui.scanSrc.store,tot=0;
-  ch.forEach(function(l){tot+=l.price*l.qty;state.pantry.unshift({id:uid(),name:l.name,key:l.key,emoji:l.emoji,qty:l.qty,unit:l.unit,cat:l.cat,loc:l.loc,added:dISO(0),expires:dISO(l.shelf),price:l.price*l.qty,src:store,notes:ui.scanSrc.green?'Go Green e-receipt':''});});
+  ch.forEach(function(l){tot+=l.price*l.qty;state.pantry.unshift({id:uid(),name:l.name,key:l.key,emoji:l.emoji,qty:l.qty,unit:l.unit,cat:l.cat,loc:l.loc,added:dISO(0),expires:l.exactDate||dISO(l.shelf),expType:l.expType||defaultExpType(l.key,l.cat),expConf:l.expConf||'estimated',opened:false,price:l.price*l.qty,src:store,notes:ui.scanSrc.green?'Go Green e-receipt':''});});
   state.receipts.push({id:uid(),store:store,emoji:ui.scanSrc.green?'🌿':(ui.scanSrc.emoji||'🧾'),date:dISO(0),total:tot,items:ch.length,green:!!ui.scanSrc.green,ref:ui.scanSrc.ref||''});
   ui.scanStage='idle';ui.scanLines=[];ui.scanTok++;save();SND.ok();burstAt(btn,12);
   toast(t('scanAdded',{n:ch.length,s:esc(store)})+(sk?' · '+t('dupsSkipped',{n:sk}):''),{icon:'🧾',undo:function(){state.pantry=sn;state.receipts.pop();save();render();}});
@@ -3082,7 +3261,12 @@ document.addEventListener('click',function(e){
     setTimeout(function(){var i=$('#sv-n');if(i)i.focus();},80);break;
   case 'sv-save':{var n=$('#sv-n').value.trim();if(n){state.savedViews.push({id:uid(),name:n,cat:ui.pf.cat,status:ui.pf.status,sort:ui.pf.sort,q:ui.pf.q});save();closeModal();render();toast(t('viewSaved'),{icon:'📌'});}break;}
   case 'modal-close':closeModal();break;
-  case 'exp-step':if(mCtx){mCtx.exp=clamp(mCtx.exp+parseInt(t2.getAttribute('data-d')),0,730);$('#mi-exp').textContent=mCtx.exp;$('#mi-date').textContent=t('bestBefore')+' '+dISO(mCtx.exp);SND.tap();}break;
+  case 'exp-step':if(mCtx){mCtx.exp=clamp(mCtx.exp+parseInt(t2.getAttribute('data-d')),0,730);mCtx.expConf='exact';var ds=dISO(mCtx.exp);$('#mi-exp').textContent=mCtx.exp;$('#mi-date').textContent=(mCtx.expType==='use-by'?t('useBy'):t('bestBefore'))+' '+ds;if($('#mi-date-in'))$('#mi-date-in').value=ds;SND.tap();}break;
+  case 'item-freeze':{var pf=state.pantry.filter(function(x){return x.id===id;})[0];if(pf){var oLoc=pf.loc,oExp=pf.expires,oCf=pf.expConf;var fd=shelfDaysFor(pf.key,'Freezer',pf.opened);pf.loc='Freezer';pf.expires=dISO(fd);pf.expConf='estimated';save();itemDrawer(pf.id);render();SND.ok();toast(t('frozeToast',{n:fd}),{icon:'❄️',undo:function(){pf.loc=oLoc;pf.expires=oExp;pf.expConf=oCf;save();if(ui.drawer&&ui.drawer.id===pf.id)itemDrawer(pf.id);render();}});}break;}
+  case 'item-open':{var po=state.pantry.filter(function(x){return x.id===id;})[0];if(po){var oOp=po.opened,oExp2=po.expires,oCf2=po.expConf;var od=shelfDaysFor(po.key,po.loc,true);po.opened=true;if(od<daysLeft(po.expires)){po.expires=dISO(od);po.expConf='estimated';}save();itemDrawer(po.id);render();SND.tap();toast(t('openedToast',{n:Math.max(1,od)}),{icon:'🔓',undo:function(){po.opened=oOp;po.expires=oExp2;po.expConf=oCf2;save();if(ui.drawer&&ui.drawer.id===po.id)itemDrawer(po.id);render();}});}break;}
+  case 'item-fresh':{var pfr=state.pantry.filter(function(x){return x.id===id;})[0];if(pfr){var oExp3=pfr.expires;pfr.expires=dISO(Math.max(1,daysLeft(pfr.expires))+3);pfr.expConf='exact';save();itemDrawer(pfr.id);render();SND.ok();toast(t('extendedToast'),{icon:'✓',undo:function(){pfr.expires=oExp3;save();if(ui.drawer&&ui.drawer.id===pfr.id)itemDrawer(pfr.id);render();}});}break;}
+  case 'item-scan-exp':ui.expScanTarget={kind:'item',id:id};$('#exp-file').click();break;
+  case 'modal-scan-exp':ui.expScanTarget={kind:'modal'};$('#exp-file').click();break;
   case 'drawer-close':closeDrawer();break;
   case 'scan-tab':stopCamera();ui.scanTab=t2.getAttribute('data-tab');ui.scanStage='idle';ui.scanTok++;render();break;
   case 'cam-mode':ui.camMode=t2.getAttribute('data-m')||'fridge';ui.scanStage='idle';render();if(ui.camStream)setTimeout(attachCamStream,20);SND.tap();break;
@@ -3094,8 +3278,12 @@ document.addEventListener('click',function(e){
   case 'bar-detect':startBarcodeScanner();break;
   case 'bar-photo':$('#bar-file').click();break;
   case 'bar-add-item':{var bi=ui.barcodeRes&&ui.barcodeRes.item;if(bi){
-    state.pantry.unshift({id:uid(),name:bi.name,key:bi.key,emoji:bi.emoji,qty:bi.qty||1,unit:bi.unit||'pack',cat:bi.cat||'Pantry Staples',loc:bi.loc||'Pantry',added:dISO(0),expires:bi.expires||dISO(bi.shelfDays||60),price:12,src:'Open Food Facts',notes:(bi.brand?bi.brand+' · ':'')+'Barcode '+ui.barcodeRes.code});
+    state.pantry.unshift({id:uid(),name:bi.name,key:bi.key,emoji:bi.emoji,qty:bi.qty||1,unit:bi.unit||'pack',cat:bi.cat||'Pantry Staples',loc:bi.loc||'Pantry',added:dISO(0),expires:bi.expires||dISO(bi.shelfDays||60),expType:bi.expType||defaultExpType(bi.key,bi.cat),expConf:bi.expConf||'estimated',opened:false,price:12,src:ui.barcodeRes.source||'Open Food Facts',notes:(bi.brand?bi.brand+' · ':'')+'Barcode '+ui.barcodeRes.code});
     save();render();SND.add();toast(t('itemAdded',{n:esc(bi.name)}),{icon:bi.emoji});}break;}
+  case 'bar-add-gs1':{var br=ui.barcodeRes,gs=br&&br.gs1;if(gs&&gs.expires){
+    var gnm=($('#gs1-item-name')&&$('#gs1-item-name').value.trim())||'Grocery item';var gk=gKey(gnm),gct=gCat(gk);
+    state.pantry.unshift({id:uid(),name:gnm,key:gk,emoji:emo(gk),qty:1,unit:'pack',cat:gct,loc:gLoc(gk),added:dISO(0),expires:gs.expires,expType:gs.expType||'use-by',expConf:'exact',opened:false,price:12,src:'GS1 2D',notes:'GTIN '+gs.gtin});
+    save();render();SND.add();toast(t('itemAdded',{n:esc(gnm)}),{icon:'📅'});}break;}
   case 'meal-log':{var mr=ui.mealScanRes;if(mr){
     state.cooked.unshift({id:uid(),rid:'h1',date:dISO(0),serv:mr.estimatedServings||1});
     save();render();SND.cook();burstAt(t2,10);toast(t('mealLogged',{n:esc(mr.dishName),k:mr.kcalPerServing||0}),{icon:'🍽️'});}break;}
@@ -3112,9 +3300,12 @@ document.addEventListener('click',function(e){
     var parsed=parseEReceiptText(nm+' '+(pEl?pEl.value:0))[0];
     var qty=Math.max(1,parseFloat(qEl?qEl.value:1)||1),pr=Math.max(0,parseFloat(pEl?pEl.value:0)||0);
     var cleanName=parsed?parsed[0]:nm,unit=parsed?parsed[2]:'pcs',qUse=parsed&&parsed[1]>1?parsed[1]:qty;
-    var k=gKey(cleanName),sh=SHELF[k]||14,dup=state.pantry.filter(function(p){return p.key===k&&daysLeft(p.expires)>1;})[0];
-    ui.scanLines.push({name:cleanName,key:k,emoji:emo(k),qty:qUse,unit:unit,price:pr,cat:gCat(k),loc:gLoc(k),shelf:sh,dup:!!dup,dupName:dup?dup.name:null,on:true});
+    var k=gKey(cleanName),ct=gCat(k),lc=gLoc(k),sh=shelfDaysFor(k,lc,false),dup=state.pantry.filter(function(p){return p.key===k&&daysLeft(p.expires)>1;})[0];
+    ui.scanLines.push({name:cleanName,key:k,emoji:emo(k),qty:qUse,unit:unit,price:pr,cat:ct,loc:lc,shelf:sh,expType:defaultExpType(k,ct),expConf:'estimated',exactDate:'',dup:!!dup,dupName:dup?dup.name:null,on:true});
     refreshScan();SND.add();break;}
+  case 'scan-line-freeze':{var fi=parseInt(t2.getAttribute('data-i')),fl=ui.scanLines[fi];if(fl){fl.loc='Freezer';fl.shelf=shelfDaysFor(fl.key,'Freezer',false);fl.exactDate='';fl.on=true;refreshScan();SND.ok();}break;}
+  case 'scan-line-bump':{var bi2=parseInt(t2.getAttribute('data-i')),bl=ui.scanLines[bi2];if(bl){bl.shelf+=3;bl.exactDate='';bl.on=true;refreshScan();SND.tap();}break;}
+  case 'scan-line-exp':{ui.expScanTarget={kind:'review',index:parseInt(t2.getAttribute('data-i'))};$('#exp-file').click();break;}
   case 'scan-tog':{var ix=parseInt(t2.getAttribute('data-i'));ui.scanLines[ix].on=!ui.scanLines[ix].on;refreshScan();SND.tap();break;}
   case 'scan-cancel':ui.scanStage='idle';ui.scanTok++;refreshScan();break;
   case 'scan-add':commitScan(t2);break;
@@ -3211,6 +3402,9 @@ document.addEventListener('submit',function(e){var f=e.target.closest('form[data
   case 'list-add':{var n=$('#la-n').value.trim(),q=parseFloat($('#la-q').value)||1;
     if(n){var k=gKey(n);state.list.push({id:uid(),name:n,key:k,emoji:emo(k),qty:q,unit:'pcs',est:4,src:isAr()?'يدوي':'Manual',checked:false});save();render();SND.add();}break;}
   case 'barcode':{var bi=$('#bar-in');if(bi)lookupBarcode(bi.value);break;}
+  case 'exp-add':{var er=ui.expScanRes;if(er&&er.dateISO){var nm=($('#exp-item-name')&&$('#exp-item-name').value.trim())||'Grocery item';var k=gKey(nm),ct=gCat(k);
+    state.pantry.unshift({id:uid(),name:nm,key:k,emoji:emo(k),qty:1,unit:'pcs',cat:ct,loc:gLoc(k),added:dISO(0),expires:er.dateISO,expType:er.dateType||'best-before',expConf:'exact',opened:false,price:10,src:'EXP Camera OCR',notes:er.rawText||''});
+    ui.expScanRes=null;ui.scanStage='idle';save();render();SND.add();toast(t('itemAdded',{n:esc(nm)}),{icon:'📅'});}break;}
   case 'global-search':{var gi=$('#ext-q');if(gi)searchGlobalRecipes(gi.value);break;}
   case 'chat':sendChat($('#chat-in').value);break;}});
 document.addEventListener('input',function(e){var el=e.target;
@@ -3234,9 +3428,13 @@ document.addEventListener('change',function(e){var el=e.target;
   if(el.id==='ereceipt-file'){handleEReceipt(el.files[0]);el.value='';return;}
   if(el.id==='cam-file'){handleCameraFile(el.files[0]);el.value='';return;}
   if(el.id==='bar-file'){handleBarcodeFile(el.files[0]);el.value='';return;}
+  if(el.id==='exp-file'){handleExpiryPhoto(el.files[0]);el.value='';return;}
   if(el.classList.contains('ei-s')||el.id==='re-veg'||el.id==='re-df'||el.id==='re-hl'){refreshEdNutr();return;}
   var k=el.getAttribute('data-input');if(!k)return;
   switch(k){
+  case 'mi-loc':case 'mi-opened':{if(mCtx&&mCtx.expConf!=='exact'){var mk=gKey($('#mi-name')?$('#mi-name').value:'');var ml=$('#mi-loc')?$('#mi-loc').value:'Fridge';var mop=!!($('#mi-opened')&&$('#mi-opened').checked);mCtx.exp=shelfDaysFor(mk,ml,mop);mCtx.opened=mop;var mds=dISO(mCtx.exp);if($('#mi-exp'))$('#mi-exp').textContent=mCtx.exp;if($('#mi-date'))$('#mi-date').textContent=(mCtx.expType==='use-by'?t('useBy'):t('bestBefore'))+' '+mds;if($('#mi-date-in'))$('#mi-date-in').value=mds;}break;}
+  case 'mi-exptype':{if(mCtx)mCtx.expType=el.value;break;}
+  case 'mi-date-in':{if(mCtx&&el.value){mCtx.exp=Math.max(0,daysLeft(el.value));mCtx.expConf='exact';if($('#mi-exp'))$('#mi-exp').textContent=mCtx.exp;if($('#mi-date'))$('#mi-date').textContent=(mCtx.expType==='use-by'?t('useBy'):t('bestBefore'))+' '+el.value;}break;}
   case 'logo-url':{var sl=el.getAttribute('data-slot'),v=el.value.trim();
     assets.brand=assets.brand||{light:'',dark:''};assets.brand[sl]=v;applyBrand();
     var pv=el.closest('.logo-drop').querySelector('.ld-prev');
@@ -3246,7 +3444,7 @@ document.addEventListener('change',function(e){var el=e.target;
   case 'psort':ui.pf.sort=el.value;refreshP();break;
   case 'csort':ui.cf.sort=el.value;var g=$('#chef-grid');if(g)g.innerHTML=chefGrid();break;
   case 'ed-meta':refreshEdNutr();break;
-  case 'bulk-loc':{if(!el.value||!ui.sel.length)break;var loc=el.value;state.pantry.forEach(function(p){if(ui.sel.indexOf(p.id)>-1)p.loc=loc;});
+  case 'bulk-loc':{if(!el.value||!ui.sel.length)break;var loc=el.value;state.pantry.forEach(function(p){if(ui.sel.indexOf(p.id)>-1){p.loc=loc;if(loc==='Freezer'){var fd=shelfDaysFor(p.key,'Freezer',p.opened);if(fd>daysLeft(p.expires)){p.expires=dISO(fd);p.expConf='estimated';}}}});
     toast(t('moved',{n:ui.sel.length,l:locL(loc)}),{icon:'📍'});ui.sel=[];save();render();break;}
   case 'rc-cuis':state.controls.cuisine=el.value;refreshR();save();break;
   case 'rc-chef':state.controls.chef=el.value;refreshR();save();break;

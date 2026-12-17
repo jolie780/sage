@@ -5,7 +5,8 @@ import {
   sendJson,
   getGeminiApiKey,
   matchKey,
-  isoFromOffset
+  isoFromOffset,
+  defaultExpType
 } from './_lib/dataset.js';
 
 const SCHEMAS = {
@@ -81,11 +82,28 @@ const SCHEMAS = {
       }
     },
     required: ['dishName', 'ingredients']
+  },
+  expiry: {
+    type: 'object',
+    properties: {
+      found: { type: 'boolean' },
+      dateISO: { type: 'string' },
+      dateType: { type: 'string', enum: ['use-by', 'best-before'] },
+      rawText: { type: 'string' },
+      itemHint: { type: 'string' },
+      confidence: { type: 'string', enum: ['high', 'medium', 'low'] }
+    },
+    required: ['found']
   }
 };
 
 function getPrompt(mode, lang) {
   const isAr = lang === 'ar';
+  if (mode === 'expiry') {
+    return isAr
+      ? 'اقرأ تاريخ الصلاحية أو الانتهاء المطبوع على عبوة الطعام بالعربية أو الإنجليزية (مثل EXP و BB و تاريخ الانتهاء و صالح لغاية). حوّل التاريخ إلى صيغة YYYY-MM-DD (ولو ظهر الشهر والسنة فقط استخدم آخر يوم في الشهر)، وحدد إن كان use-by (يستهلك قبل) أو best-before (يفضل قبل).'
+      : 'Read the printed expiration, use-by, or best-before date on this food package label (handling EXP, BB, BBE, USE BY, BEST BEFORE, DD/MM/YYYY, MM/YY, and Arabic numerals). Return dateISO strictly in YYYY-MM-DD format (if only MM/YY is printed, use the last day of that month), classify dateType as use-by or best-before, include rawText printed on label, short itemHint, and confidence.';
+  }
   if (mode === 'fridge') {
     return isAr
       ? 'حلل صورة الثلاجة أو المكونات الغذائية بدقة واستخرج كل عنصر غذائي واضح بالكمية التقريبية والوحدة وحالة النضج والأيام المتبقية.'
@@ -101,12 +119,13 @@ function getPrompt(mode, lang) {
     : 'Extract all grocery line items from this receipt (store name, currency, total, whether it appears to be an e-receipt, and each food item with qty, unit, price, and shelfDaysEstimate). Ignore store headers/tax lines.';
 }
 
-function enrichItem(raw, nutritionMap) {
+function enrichItem(raw, nutritionMap, mode) {
   const key = matchKey(raw.name);
   const info = nutritionMap[key] || {};
   const shelfDays = Number(raw.shelfDaysEstimate) > 0
     ? Math.round(Number(raw.shelfDaysEstimate))
     : (raw.freshness === 'use-soon' ? 2 : (info.shelfDays || 10));
+  const cat = info.cat || 'Pantry Staples';
   return {
     name: String(raw.name || 'Grocery item').trim(),
     key,
@@ -114,10 +133,12 @@ function enrichItem(raw, nutritionMap) {
     qty: Number(raw.qty) > 0 ? Number(raw.qty) : 1,
     unit: raw.unit || 'pcs',
     price: Number(raw.price) > 0 ? Math.round(Number(raw.price) * 100) / 100 : undefined,
-    cat: info.cat || 'Pantry Staples',
+    cat,
     loc: info.loc || 'Pantry',
     shelfDays,
     expires: isoFromOffset(shelfDays),
+    expType: defaultExpType(key, cat),
+    expConf: mode === 'fridge' ? 'visual' : 'estimated',
     co2PerKg: info.co2PerKg || 1.5,
     freshness: raw.freshness || 'fresh',
     storageTip: raw.storageTip || info.tip || ''
@@ -136,7 +157,7 @@ export default async function handler(req, res) {
     return sendJson(res, 400, { error: err.message });
   }
 
-  const mode = ['receipt', 'fridge', 'meal'].includes(body.mode) ? body.mode : 'fridge';
+  const mode = ['receipt', 'fridge', 'meal', 'expiry'].includes(body.mode) ? body.mode : 'fridge';
   const lang = body.lang === 'ar' ? 'ar' : 'en';
   const rawImage = String(body.imageBase64 || '').trim();
   if (!rawImage) {
@@ -179,8 +200,22 @@ export default async function handler(req, res) {
     const parsed = JSON.parse(interaction.output_text || '{}');
     const { nutritionMap } = loadDatasets();
 
+    if (mode === 'expiry') {
+      return sendJson(res, 200, {
+        ok: true,
+        model: 'gemini-4-hydrogen',
+        scanMode: 'expiry',
+        found: Boolean(parsed.found && parsed.dateISO),
+        dateISO: String(parsed.dateISO || '').trim(),
+        dateType: parsed.dateType === 'use-by' ? 'use-by' : 'best-before',
+        rawText: String(parsed.rawText || '').trim(),
+        itemHint: String(parsed.itemHint || '').trim(),
+        confidence: parsed.confidence || 'medium'
+      });
+    }
+
     if (mode === 'meal') {
-      const ingredients = (parsed.ingredients || []).map((ing) => enrichItem({ ...ing, qty: ing.qty || 1, unit: ing.unit || 'pcs' }, nutritionMap));
+      const ingredients = (parsed.ingredients || []).map((ing) => enrichItem({ ...ing, qty: ing.qty || 1, unit: ing.unit || 'pcs' }, nutritionMap, mode));
       return sendJson(res, 200, {
         ok: true,
         model: 'gemini-4-hydrogen',
@@ -198,7 +233,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const items = (parsed.items || []).map((it) => enrichItem(it, nutritionMap));
+    const items = (parsed.items || []).map((it) => enrichItem(it, nutritionMap, mode));
     return sendJson(res, 200, {
       ok: true,
       model: 'gemini-4-hydrogen',
