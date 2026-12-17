@@ -10,7 +10,8 @@
     "check": "node --check server.mjs"
   },
   "dependencies": {
-    "@google/genai": ">=3.5.0"
+    "@google/genai": ">=3.5.0",
+    "html5-qrcode": "^2.3.9"
   },
   "engines": {
     "node": ">=22.0.0"

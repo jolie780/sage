@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +32,7 @@ loadDotEnv();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
@@ -87,13 +89,26 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   res.statusCode = 200;
   res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
-  if (pathname.startsWith('/data/')) {
+  if (pathname === '/sw.js') {
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Service-Worker-Allowed', '/');
+  } else if (pathname.startsWith('/data/') || pathname === '/manifest.webmanifest') {
     res.setHeader('Cache-Control', 'public, max-age=3600');
+  } else if (pathname.startsWith('/vendor/') || pathname.startsWith('/icons/')) {
+    res.setHeader('Cache-Control', 'public, max-age=86400');
   }
   fs.createReadStream(filePath).pipe(res);
 });
 
 const port = Number(process.env.PORT) || 3000;
-server.listen(port, '127.0.0.1', () => {
-  console.log(`Sage 2.0 running on http://127.0.0.1:${port}`);
+server.listen(port, '0.0.0.0', () => {
+  console.log(`Sage 2.0 local: http://127.0.0.1:${port}`);
+  const nets = os.networkInterfaces();
+  for (const list of Object.values(nets)) {
+    for (const net of (list || [])) {
+      if (net.family === 'IPv4' && !net.internal) {
+        console.log(`Sage 2.0 phone LAN: http://${net.address}:${port}`);
+      }
+    }
+  }
 });

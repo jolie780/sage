@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Sage",
+  "short_name": "Sage",
+  "description": "Zero-waste AI kitchen, nutrition & sustainability copilot",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#BCD8B3",
+  "background_color": "#F4F1E7",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

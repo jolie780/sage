@@ -4,10 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
 <meta name="theme-color" content="#BCD8B3">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Sage">
 <title>Sage</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <link id="sage-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23BCD8B3'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-style='italic' font-weight='600' font-size='42' text-anchor='middle' fill='%2333582E'%3ES%3C/text%3E%3C/svg%3E">
+<script src="/vendor/html5-qrcode.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -46,7 +51,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{width:100%;max-width:100vw;overflow-x:hidden;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{width:100%;max-width:100vw;overflow-x:hidden;overscroll-behavior-y:contain;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 [lang="ar"] body{font-family:"Tajawal",var(--sans);font-size:15.5px}
 [lang="ar"] .v-title,[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] .sc-val,[lang="ar"] .nutr-kcal,[lang="ar"] .ls-total,[lang="ar"] .ps-card .v,[lang="ar"] .cm-text,[lang="ar"] .hs-greet,[lang="ar"] .auth-card h2,[lang="ar"] .m-head h3,[lang="ar"] .r-card h3,[lang="ar"] .chef-card h3,[lang="ar"] .tonight h3,[lang="ar"] .dr-hero h2,[lang="ar"] .rd-photo h2,[lang="ar"] .set-card h3,[lang="ar"] .sec-title,[lang="ar"] .empty-state h3,[lang="ar"] .chat-head h3,[lang="ar"] .spotlight h3,[lang="ar"] .chef-hero h2,[lang="ar"] .tagline,[lang="ar"] .mt-t,[lang="ar"] .mh-t{font-family:"Amiri",var(--serif)}
 [lang="ar"] .brand-fallback{font-family:var(--serif)}
@@ -56,6 +61,7 @@ body{width:100%;max-width:100vw;overflow-x:hidden;font-family:var(--sans);backgr
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--mint-deep),var(--leaf));border-radius:8px}
 ::-webkit-scrollbar-thumb:hover{background:var(--leaf)}
+button,a,input,select,label{touch-action:manipulation}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
 img{display:block;max-width:100%}
@@ -457,8 +463,8 @@ select.f-in{appearance:none;padding-inline-end:32px;background-image:url("data:i
 .photo-pick button{aspect-ratio:1;border-radius:11px;overflow:hidden;border:2px solid transparent}
 .scan-grid{display:grid;grid-template-columns:1fr;gap:15px}
 .scan-source{padding:16px}
-.scan-tabs{display:flex;background:var(--paper-2);border-radius:11px;padding:4px;margin-bottom:14px}
-.scan-tabs button{flex:1;padding:10px;border-radius:8px;font-weight:700;font-size:13px;color:var(--ink-soft);min-height:42px}
+.scan-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper-2);border-radius:11px;padding:4px;margin-bottom:14px}
+.scan-tabs button{padding:8px 6px;border-radius:8px;font-weight:700;font-size:12.5px;color:var(--ink-soft);min-height:44px;text-align:center}
 .scan-tabs button.on{background:var(--overlay);color:var(--ink);box-shadow:var(--shadow)}
 .receipt-pick{display:flex;align-items:center;gap:11px;padding:13px;border:1.5px solid var(--line);border-radius:13px;margin-bottom:9px;background:var(--paper);min-height:64px;cursor:pointer}
 .receipt-pick:active{background:var(--mint-soft)}
@@ -738,6 +744,7 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
   .f-row{grid-template-columns:1fr 1fr}
   .f-row-3{grid-template-columns:1fr 1fr 1fr}
   .scan-grid{grid-template-columns:1fr 1fr}
+  .scan-tabs{grid-template-columns:repeat(4,1fr)}
   .list-layout{grid-template-columns:1.6fr 1fr}
   .set-grid{grid-template-columns:1fr 1fr}
   .plan-sum{grid-template-columns:repeat(4,1fr)}
@@ -801,13 +808,16 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* Sage 2.0: Camera Vision, Barcode, Impact Dashboard, Global Search, Voice Cook & Agent Trace */
 .cam-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.cam-modes button{flex:1;min-width:92px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;color:var(--ink-soft);transition:.15s}
+.cam-modes button{flex:1;min-width:92px;min-height:44px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;color:var(--ink-soft);transition:.15s}
 .cam-modes button.on{background:var(--mint-soft);border-color:var(--leaf);color:var(--leaf-deep)}
 .cam-wrap{position:relative;border-radius:16px;overflow:hidden;background:#1A1514;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:10px;border:1px solid var(--line-strong)}
 .cam-video{width:100%;height:100%;object-fit:cover;display:block}
 .cam-idle{padding:26px 16px;text-align:center;color:#E7E2D4;font-size:13px;font-weight:600}
 .cam-idle b{display:block;font-size:28px;margin-bottom:6px}
 .cam-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cam-bar .btn,.bar-row .btn{min-height:44px}
+#bar-reader{border-radius:16px;overflow:hidden;background:#1A1514;margin-bottom:10px;min-height:220px;border:1px solid var(--line-strong)}
+#bar-reader video{width:100%!important;border-radius:14px;display:block}
 .bar-row{display:flex;gap:8px;margin-bottom:10px}
 .bar-row .f-in{flex:1}
 .bar-samples{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -828,14 +838,14 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 .sdg-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
 .sdg-tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:7px;background:var(--mint-soft);color:var(--leaf-deep)}
 .co2-bars{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
-.co2-row{display:grid;grid-template-columns:130px 1fr 78px;gap:10px;align-items:center;font-size:12.5px;font-weight:700;margin:8px 0}
+.co2-row{display:grid;grid-template-columns:minmax(90px,118px) 1fr 56px;gap:8px;align-items:center;font-size:12.5px;font-weight:700;margin:8px 0}
 .co2-track{height:10px;border-radius:99px;background:var(--paper-2);overflow:hidden}
 .co2-track i{display:block;height:100%;border-radius:99px}
 .global-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
 .global-bar .f-in{flex:1;min-width:200px}
 .global-res{margin-bottom:20px;padding:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:18px}
 .cm-voice{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.cm-vbtn{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.cm-vbtn{min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
 .cm-vbtn.on{background:var(--mint-soft);border-color:var(--leaf);color:var(--leaf-deep)}
 .ai-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .ai-trace{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
@@ -918,6 +928,8 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 <input type="file" id="logo-file" accept="image/*" style="display:none">
 <input type="file" id="ereceipt-file" accept=".pdf,.txt,.csv,.html,.htm,.json,image/*" style="display:none">
 <input type="file" id="cam-file" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="bar-file" accept="image/*" capture="environment" style="display:none">
+<div id="bar-file-tmp" style="display:none"></div>
 <script>
 (function(){
 'use strict';
@@ -1059,13 +1071,14 @@ locs:['Fridge','Pantry','Freezer'],
 cuis:['Any','Healthy','Emirati','Levantine','Italian','Indian','East Asian','Mediterranean','Mexican','Sweets'],
 meals:['Any','Breakfast','Lunch','Dinner','Dessert'],
 impact:'Impact',k_impact:'CO2e, water & savings',
-cameraScan:'Camera AI',barcodeScan:'Barcode',cameraStart:'Open camera',cameraStop:'Stop camera',cameraUpload:'Upload photo',
+cameraScan:'Camera AI',barcodeScan:'Barcode',cameraStart:'Open camera',cameraStop:'Stop camera',cameraUpload:'Take / upload photo',
 captureAnalyze:'Capture & analyze',scanModeReceipt:'Receipt',scanModeFridge:'Fridge / Items',scanModeMeal:'Meal / Calories',
 camIdle:'Point camera at your receipt, open fridge, or plate',
 camAnalyzing:'Gemini 4 Hydrogen is analyzing your image…',
-camDenied:'Camera permission denied or unavailable — upload a photo below instead.',
+camDenied:'Live camera stream needs HTTPS on phones — tap Take / upload photo below to snap directly.',
 barcodeTitle:'Open Food Facts Barcode Lookup',barcodePh:'Enter EAN/UPC barcode (e.g. 3017620422003)',lookupBarcode:'Look up',
-barcodeDetect:'Scan barcode with camera',barcodeSamples:'Try sample barcodes:',addBarcodeItem:'Add item to pantry',
+barcodeDetect:'Scan barcode with camera',barStop:'Stop scanner',barPhoto:'Scan barcode photo',barHint:'Works on iPhone & Android cameras (HTTPS), or snap a barcode photo.',allergenWarn:'Allergens',
+barcodeSamples:'Try sample barcodes:',addBarcodeItem:'Add item to pantry',
 nutriScore:'Nutri-Score',ecoScore:'Eco-Score',
 globalPh:'Search global recipes via TheMealDB API (e.g. shakshuka, salmon, curry)…',globalBtn:'Search Global API',
 globalTitle:'Global API Matches',globalSave:'Save to My Kitchen',globalSaved:'{n} saved to My Recipes',searchingGlobal:'Searching live global recipes…',
@@ -1205,13 +1218,14 @@ locs:['الثلاجة','المؤن','الفريزر'],
 cuis:['الكل','صحي','إماراتي','شامي','إيطالي','هندي','آسيوي','متوسطي','مكسيكي','حلويات'],
 meals:['الكل','فطور','غداء','عشاء','تحلية'],
 impact:'الأثر البيئي',k_impact:'الكربون والماء والتوفير',
-cameraScan:'كاميرا ذكية',barcodeScan:'باركود',cameraStart:'تشغيل الكاميرا',cameraStop:'إيقاف الكاميرا',cameraUpload:'رفع صورة',
+cameraScan:'كاميرا ذكية',barcodeScan:'باركود',cameraStart:'تشغيل الكاميرا',cameraStop:'إيقاف الكاميرا',cameraUpload:'التقاط أو رفع صورة',
 captureAnalyze:'التقاط وتحليل',scanModeReceipt:'فاتورة',scanModeFridge:'مكوّنات الثلاجة',scanModeMeal:'تحليل وجبة',
 camIdle:'وجّه الكاميرا نحو الفاتورة أو الثلاجة المفتوحة أو طبقك',
 camAnalyzing:'يقوم نموذج Gemini 4 Hydrogen بتحليل الصورة…',
-camDenied:'الكاميرا غير متاحة — يمكنك رفع صورة من جهازك بدلاً منها.',
+camDenied:'البث المباشر للكاميرا يحتاج HTTPS على الهاتف — اضغط «التقاط أو رفع صورة» بالأسفل مباشرة.',
 barcodeTitle:'فحص الباركود من Open Food Facts',barcodePh:'أدخل رقم الباركود (مثال: 3017620422003)',lookupBarcode:'بحث',
-barcodeDetect:'مسح الباركود بالكاميرا',barcodeSamples:'جرّب باركوداً جاهزاً:',addBarcodeItem:'أضف إلى المخزون',
+barcodeDetect:'مسح الباركود بالكاميرا',barStop:'إيقاف الماسح',barPhoto:'مسح من صورة',barHint:'يعمل على كاميرا الآيفون والأندرويد (HTTPS) أو التقط صورة للباركود.',allergenWarn:'مسبّبات الحساسية',
+barcodeSamples:'جرّب باركوداً جاهزاً:',addBarcodeItem:'أضف إلى المخزون',
 nutriScore:'التقييم الغذائي',ecoScore:'التقييم البيئي',
 globalPh:'ابحث في الوصفات العالمية عبر TheMealDB API (مثال: pasta, curry)…',globalBtn:'بحث عالمي',
 globalTitle:'نتائج الوصفات العالمية',globalSave:'احفظ في وصفاتي',globalSaved:'تم حفظ {n} في وصفاتك',searchingGlobal:'جارٍ البحث في قاعدة البيانات العالمية…',
@@ -1258,7 +1272,7 @@ function writeMan(a,b){try{var o=document.getElementById('sage-manifest');if(o)o
   var o2=document.getElementById('sage-apple');if(o2)o2.remove();
   var al=document.createElement('link');al.rel='apple-touch-icon';al.id='sage-apple';al.href=a;document.head.appendChild(al);}catch(e){}}
 function refreshIcons(){var s=brandSrc('light')||brandSrc('dark');var f=document.getElementById('sage-favicon');if(f)f.href=s||FAV;
-  if(!s){writeMan(iconFb(192),iconFb(512));return;}
+  if(!s)return;
   var i=new Image();i.onload=function(){try{writeMan(iconImg(i,192),iconImg(i,512));}catch(e){writeMan(iconFb(192),iconFb(512));}};
   i.onerror=function(){writeMan(iconFb(192),iconFb(512));};i.src=s;}
 function brandModal(){var b=assets.brand||{light:'',dark:''};
@@ -1747,8 +1761,8 @@ function clearImages(){assets.photos={};assetsVolatile=false;warned=false;lastAs
   persist();render();SND.del();toast(t('imagesCleared'),{icon:'🧹'});}
 load();
 var ui={view:'today',authTab:'in',pf:{cat:'All',status:'all',sort:'expiry',q:''},sel:[],cf:{q:'',cuisine:'Any',followingOnly:false,sort:'match'},
-scanTab:'camera',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,camMode:'fridge',camBusy:false,camStream:null,camError:'',barcodeQuery:'',barcodeBusy:false,barcodeRes:null,mealScanRes:null,
-globalQ:'',globalBusy:false,globalResults:[],interactionId:null,listening:false,speechRec:null,
+scanTab:'camera',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,camMode:'fridge',camBusy:false,camStream:null,camError:'',barScanning:false,barScanner:null,barcodeQuery:'',barcodeBusy:false,barcodeRes:null,mealScanRes:null,
+globalQ:'',globalBusy:false,globalResults:[],interactionId:null,listening:false,speechRec:null,wakeLock:null,
 drawer:null,busy:false,dragId:null,planDrag:null,cups:[],cook:null,timer:null,left:0,editor:null,photoTarget:null,logoSlot:'light'};
 function hydrateDatasets(){
   if(typeof fetch!=='function')return;
@@ -2134,11 +2148,14 @@ function handleEReceipt(file){if(!file)return;
   rd.readAsText(file);}
 function stopCamera(){
   if(ui.camStream){try{ui.camStream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}ui.camStream=null;}
+  ui.barScanning=false;
+  if(ui.barScanner){var sc=ui.barScanner;ui.barScanner=null;try{sc.stop().then(function(){try{sc.clear();}catch(e){}}).catch(function(){});}catch(e){}}
 }
 function attachCamStream(){
   var v=$('#cam-video');if(v&&ui.camStream){v.srcObject=ui.camStream;v.play().catch(function(){});}
 }
 function startCamera(){
+  stopCamera();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     ui.camError=t('camDenied');refreshScanCam();return;}
   ui.camError='';
@@ -2200,15 +2217,51 @@ function lookupBarcode(codeStr){
     .then(function(res){ui.barcodeBusy=false;ui.barcodeRes=res;ui.scanStage='barcode';render();SND.ok();})
     .catch(function(){ui.barcodeBusy=false;ui.barcodeRes={ok:false,error:'Network error contacting Open Food Facts'};ui.scanStage='barcode';render();});
 }
-function detectBarcodeCamera(){
-  if(!('BarcodeDetector' in window)){toast(isAr()?'المتصفح لا يدعم BarcodeDetector — أدخل الرقم يدوياً أو اختر مثالاً.':'Browser BarcodeDetector unavailable — enter a code or click a sample below.',{icon:'ℹ️'});return;}
-  var det=new window.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});
-  if(!ui.camStream){startCamera();return;}
-  var v=$('#cam-video');if(!v)return;
-  det.detect(v).then(function(codes){
-    if(codes&&codes.length){lookupBarcode(codes[0].rawValue);}
-    else toast(isAr()?'لم يتم رصد باركود بعد — قرّب الكاميرا.':'No barcode spotted in frame yet — hold steady and retry.',{icon:'📷'});
-  }).catch(function(){toast(t('camDenied'),{icon:'⚠️'});});
+function startBarcodeScanner(){
+  if(ui.barScanning){stopCamera();render();SND.tap();return;}
+  if(!window.Html5Qrcode){toast(t('barHint'),{icon:'🔢'});return;}
+  stopCamera();
+  ui.camError='';ui.barScanning=true;render();SND.tap();
+  setTimeout(function(){
+    var el=$('#bar-reader');
+    if(!el||!ui.barScanning)return;
+    try{
+      var sc=new window.Html5Qrcode('bar-reader');
+      ui.barScanner=sc;
+      sc.start(
+        {facingMode:'environment'},
+        {fps:10,qrbox:{width:240,height:130},aspectRatio:1.33},
+        function(decoded){
+          if(!decoded)return;
+          stopCamera();
+          if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}
+          lookupBarcode(decoded);
+        },
+        function(){}
+      ).catch(function(){
+        ui.barScanning=false;ui.barScanner=null;ui.camError=t('barHint');render();
+      });
+    }catch(e){
+      ui.barScanning=false;ui.barScanner=null;ui.camError=t('barHint');render();
+    }
+  },50);
+}
+function handleBarcodeFile(file){
+  if(!file)return;
+  if(!window.Html5Qrcode){toast(t('barHint'),{icon:'🔢'});return;}
+  try{
+    var sc=new window.Html5Qrcode('bar-file-tmp');
+    sc.scanFile(file,false)
+      .then(function(decoded){
+        try{sc.clear();}catch(e){}
+        if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}
+        lookupBarcode(decoded);
+      })
+      .catch(function(){
+        try{sc.clear();}catch(e){}
+        toast(isAr()?'لم يتم رصد باركود واضح في الصورة — قرّب الكاميرا أو أدخل الرقم يدوياً.':'No clear barcode found in photo — try closer focus or enter digits manually.',{icon:'🔢'});
+      });
+  }catch(e){toast(t('barHint'),{icon:'🔢'});}
 }
 function refreshScanCam(){render();}
 function viewScan(){var h=state.receipts.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
@@ -2229,9 +2282,11 @@ function viewScan(){var h=state.receipts.slice().sort(function(a,b){return b.dat
   } else if(ui.scanTab==='barcode'){
     var samples=[['3017620422003','Nutella'],['3228857000852','Wholemeal Bread'],['3033490004743','Yogurt'],['5449000000996','Sparkling Drink']];
     leftBody='<div style="font-size:13px;font-weight:800;margin-bottom:8px">🔢 '+t('barcodeTitle')+'</div>'+
-    '<form class="bar-row" data-form="barcode"><input class="f-in" id="bar-in" value="'+esc(ui.barcodeQuery)+'" placeholder="'+t('barcodePh')+'"><button class="btn btn-primary btn-sm" type="submit" '+(ui.barcodeBusy?'disabled':'')+'>'+t('lookupBarcode')+'</button></form>'+
-    '<button class="btn btn-ghost btn-sm btn-block" style="margin-bottom:10px" data-action="bar-detect">📷 '+t('barcodeDetect')+'</button>'+
-    (ui.camStream?'<div class="cam-wrap"><video id="cam-video" class="cam-video" autoplay playsinline muted></video></div>':'')+
+    '<form class="bar-row" data-form="barcode"><input class="f-in" id="bar-in" inputmode="numeric" value="'+esc(ui.barcodeQuery)+'" placeholder="'+t('barcodePh')+'"><button class="btn btn-primary btn-sm" type="submit" '+(ui.barcodeBusy?'disabled':'')+'>'+t('lookupBarcode')+'</button></form>'+
+    '<div class="cam-bar"><button class="btn '+(ui.barScanning?'btn-danger':'btn-ghost')+' btn-sm" style="flex:1" data-action="bar-detect">📷 '+(ui.barScanning?t('barStop'):t('barcodeDetect'))+'</button>'+
+    '<button class="btn btn-ghost btn-sm" type="button" data-action="bar-photo">📸 '+t('barPhoto')+'</button></div>'+
+    (ui.barScanning?'<div id="bar-reader"></div>':'')+
+    (ui.camError?'<div style="font-size:12px;color:var(--flame);font-weight:700;margin-bottom:8px">'+esc(ui.camError)+'</div>':'<div style="font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-bottom:8px">'+t('barHint')+'</div>')+
     '<div style="font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-bottom:6px">'+t('barcodeSamples')+'</div>'+
     '<div class="bar-samples">'+samples.map(function(sp){return '<button class="chip" type="button" data-action="bar-sample" data-code="'+sp[0]+'">'+sp[1]+'</button>';}).join('')+'</div>';
   } else if(ui.scanTab==='sample'){
@@ -2269,7 +2324,8 @@ function scanStage(){
     '<div><div style="font-size:11.5px;font-weight:700;color:var(--ink-faint)">'+esc(bi.brand||br.source)+' · '+esc(br.code)+'</div><h3 style="margin:2px 0">'+esc(bi.name)+'</h3><div style="font-size:12px;color:var(--ink-soft)">'+esc(bi.quantityLabel||catL(bi.cat))+'</div></div></div>'+
     '<div style="margin-bottom:10px">'+(bi.nutriscore?'<span class="score-pill '+(['A','B'].indexOf(bi.nutriscore)>-1?'good':bi.nutriscore==='C'?'mid':'high')+'">'+t('nutriScore')+' '+bi.nutriscore+'</span>':'')+
     (bi.ecoscore?'<span class="score-pill '+(['A','B'].indexOf(bi.ecoscore)>-1?'good':bi.ecoscore==='C'?'mid':'high')+'">'+t('ecoScore')+' '+bi.ecoscore+'</span>':'')+
-    '<span class="score-pill good">🔥 '+bi.kcalPer100g+' kcal/100g</span><span class="score-pill mid">🌱 '+bi.co2PerKg+' kg CO2/kg</span></div>'+
+    '<span class="score-pill good">🔥 '+bi.kcalPer100g+' kcal/100g</span><span class="score-pill mid">🌱 '+bi.co2PerKg+' kg CO2/kg</span>'+
+    ((bi.allergens&&bi.allergens.length)?'<span class="score-pill high">⚠ '+t('allergenWarn')+': '+esc(bi.allergens.slice(0,4).join(', '))+'</span>':'')+'</div>'+
     '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Protein '+bi.proteinG+'g · Carbs '+bi.carbsG+'g · Fat '+bi.fatG+'g · Est. shelf life '+bi.shelfDays+'d</div>'+
     '<button class="btn btn-primary btn-block" data-action="bar-add-item">+ '+t('addBarcodeItem')+'</button></div>';}
   if(ui.scanStage==='idle')return '<div class="scan-idle"><div class="big">📷🧾🌿</div><h3>'+t('ready')+'</h3><p>'+t('readySub')+'</p></div>';
@@ -2472,7 +2528,16 @@ function handlePhoto(f){if(!f)return;
     else if(ui.photoTarget){assets.photos[ui.photoTarget]=url;save();closeModal();render();recipeDrawer(ui.photoTarget);toast(t('photoUpdated'),{icon:'✓'});}});}
 function stepSec(t){var m=t.match(/(\d+)(?:\s*to\s*\d+)?\s*(min|seconds|second|دقيقة|ثانية)/i);if(!m)return 0;
   var v=parseInt(m[1]);return /sec|ثانية/i.test(m[2])?Math.max(10,v):v*60;}
-function openCook(id){var r=rById(id);if(!r)return;closeDrawer();closeModal();ui.cook={rid:id,step:0};$('#cookmode').classList.add('on');renderCook();SND.tap();}
+function requestWakeLock(){
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+    navigator.wakeLock.request('screen').then(function(l){ui.wakeLock=l;}).catch(function(){});
+  }
+}
+function releaseWakeLock(){
+  if(ui.wakeLock){try{ui.wakeLock.release();}catch(e){}ui.wakeLock=null;}
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&ui.cook)requestWakeLock();});
+function openCook(id){var r=rById(id);if(!r)return;closeDrawer();closeModal();ui.cook={rid:id,step:0};$('#cookmode').classList.add('on');renderCook();requestWakeLock();SND.tap();}
 function stopCookVoice(){
   ui.listening=false;
   if(ui.speechRec){try{ui.speechRec.abort();}catch(e){}ui.speechRec=null;}
@@ -2511,7 +2576,7 @@ function toggleCookVoice(){
     rec.start();renderCook();toast(t('voiceListening'),{icon:'🎙️'});
   }catch(e){ui.listening=false;toast(t('voiceUnsupported'),{icon:'⚠️'});}
 }
-function closeCook(){stopTimer();stopCookVoice();ui.cook=null;$('#cookmode').classList.remove('on');$('#cookmode').innerHTML='';}
+function closeCook(){stopTimer();stopCookVoice();releaseWakeLock();ui.cook=null;$('#cookmode').classList.remove('on');$('#cookmode').innerHTML='';}
 function stopTimer(){if(ui.timer){clearInterval(ui.timer);ui.timer=null;}ui.left=0;}
 function renderCook(){if(!ui.cook)return;var r=rById(ui.cook.rid);if(!r){closeCook();render();return;}
   var c=chefById(r.chef),i=ui.cook.step,steps=isAr()&&r.stepsAr?r.stepsAr:r.steps,n=steps.length,s=score(r),sv=state.controls.servings,nu=nutr(r);
@@ -3026,7 +3091,8 @@ document.addEventListener('click',function(e){
   case 'cam-capture':captureCameraFrame();break;
   case 'cam-upload':$('#cam-file').click();break;
   case 'bar-sample':lookupBarcode(t2.getAttribute('data-code'));break;
-  case 'bar-detect':detectBarcodeCamera();break;
+  case 'bar-detect':startBarcodeScanner();break;
+  case 'bar-photo':$('#bar-file').click();break;
   case 'bar-add-item':{var bi=ui.barcodeRes&&ui.barcodeRes.item;if(bi){
     state.pantry.unshift({id:uid(),name:bi.name,key:bi.key,emoji:bi.emoji,qty:bi.qty||1,unit:bi.unit||'pack',cat:bi.cat||'Pantry Staples',loc:bi.loc||'Pantry',added:dISO(0),expires:bi.expires||dISO(bi.shelfDays||60),price:12,src:'Open Food Facts',notes:(bi.brand?bi.brand+' · ':'')+'Barcode '+ui.barcodeRes.code});
     save();render();SND.add();toast(t('itemAdded',{n:esc(bi.name)}),{icon:bi.emoji});}break;}
@@ -3167,6 +3233,7 @@ document.addEventListener('change',function(e){var el=e.target;
   if(el.id==='logo-file'){handleLogo(el.files[0],ui.logoSlot);el.value='';return;}
   if(el.id==='ereceipt-file'){handleEReceipt(el.files[0]);el.value='';return;}
   if(el.id==='cam-file'){handleCameraFile(el.files[0]);el.value='';return;}
+  if(el.id==='bar-file'){handleBarcodeFile(el.files[0]);el.value='';return;}
   if(el.classList.contains('ei-s')||el.id==='re-veg'||el.id==='re-df'||el.id==='re-hl'){refreshEdNutr();return;}
   var k=el.getAttribute('data-input');if(!k)return;
   switch(k){
@@ -3227,6 +3294,7 @@ document.addEventListener('drop',function(e){
       if(rid){var dest=state.plan[key][p[1]];state.plan[key][p[1]]=rid;if(dest)state.plan[dk(src.day)][src.slot]=dest;else delete state.plan[dk(src.day)][src.slot];}}
     ui.planDrag=null;save();render();SND.add();}});
 applyTheme();refreshIcons();hydrateDatasets();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(function(){});
 if(state.user)enterApp();else renderAuth();
 if(!storageOK)setTimeout(function(){toast(t('privateMode'),{icon:'⚠️'});},1200);
 })();

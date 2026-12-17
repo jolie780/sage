@@ -68,4 +68,12 @@ sage/
 1. Push your repository to GitHub (`git push -u origin main`).
 2. Import the repository at [vercel.com/new](https://vercel.com/new) (Hobby tier is 100% free; zero build command or framework preset required).
 3. In Vercel **Project Settings > Environment Variables**, add `GEMINI_API_KEY` (optional but unlocks live Camera Vision & full Gemini 4 Hydrogen Agent for all visitors).
-4. Deploy — Vercel automatically serves `index.html`, `/data/*.json`, and all `/api/*` serverless functions.
+4. Deploy — Vercel automatically serves `index.html`, `/data/*.json`, PWA assets, and all `/api/*` serverless functions.
+
+---
+
+## Using on Phones (iPhone & Android)
+
+- **Install as a Mobile App (PWA):** Open your deployed HTTPS Vercel URL (`https://your-app.vercel.app`) in **iPhone Safari** (Share > *Add to Home Screen*) or **Android Chrome** (*Install app*). Sage launches full-screen offline-ready with your icons and keeps Cook Mode screens awake (`wakeLock`).
+- **Live Camera & Barcode Scanning:** Deploy over **HTTPS** (free on Vercel) to enable live rear-camera video viewfinders on both iPhone and Android via `html5-qrcode`.
+- **Same-Wi-Fi Local Testing:** Running `npm run dev` binds `0.0.0.0` and prints a `Sage 2.0 phone LAN: http://<LAN_IP>:3000` URL you can open on your phone. Note that mobile browsers restrict live video streaming on plain HTTP LAN URLs, so use **Take / upload photo** or **Scan barcode photo** when testing over local HTTP, and live camera streaming over Vercel HTTPS.
