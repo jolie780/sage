@@ -8,6 +8,7 @@ import agentHandler from './api/agent.js';
 import visionHandler from './api/vision.js';
 import barcodeHandler from './api/barcode.js';
 import recipesHandler from './api/recipes.js';
+import nutritionHandler from './api/nutrition.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -47,7 +48,8 @@ const API_ROUTES = {
   '/api/agent': agentHandler,
   '/api/vision': visionHandler,
   '/api/barcode': barcodeHandler,
-  '/api/recipes': recipesHandler
+  '/api/recipes': recipesHandler,
+  '/api/nutrition': nutritionHandler
 };
 
 const server = http.createServer(async (req, res) => {

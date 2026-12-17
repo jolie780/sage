@@ -459,6 +459,19 @@ select.f-in{appearance:none;padding-inline-end:32px;background-image:url("data:i
 .ed-step{display:grid;grid-template-columns:26px 1fr 38px;gap:7px;margin-bottom:8px;align-items:start}
 .ed-step .sn{width:26px;height:26px;border-radius:8px;background:var(--mint-soft);color:var(--leaf-deep);font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:10px}
 .staple-tag{font-size:11.5px;font-weight:700;color:var(--ink-faint);display:flex;align-items:center;gap:6px;margin-bottom:11px;flex-wrap:wrap}
+.ed-nutr-list{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.ed-nutr-item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+.ed-nutr-item .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ed-nutr-item .vals{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ed-src{padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;flex-shrink:0}
+.ed-src.ok{background:var(--mint-soft);color:var(--leaf-deep)}
+.ed-src.ai{background:#EEECEB;color:#4B44B6}
+[data-theme="dark"] .ed-src.ai{background:#2A2742;color:#C4C1FF}
+.ed-src.est{background:#FEF3C7;color:#92400E}
+[data-theme="dark"] .ed-src.est{background:#3F2D12;color:#FCD34D}
+.ed-verify{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.ed-macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ed-macro-row .f-group{margin-bottom:0}
 .photo-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px;margin-top:9px}
 .photo-pick button{aspect-ratio:1;border-radius:11px;overflow:hidden;border:2px solid transparent}
 .scan-grid{display:grid;grid-template-columns:1fr;gap:15px}
@@ -1068,6 +1081,7 @@ addYourRecipe:'Add your recipe',editYourRecipe:'Edit your recipe',editorSub:'Ing
 uploadPhoto:'Upload photo',pickPhoto:'Pick a photo',photoUrl:'Photo URL (optional)',recipeName:'Recipe name',totalTime:'Total time (min)',serves:'Serves',
 ingHint:'staples still count for calories',ingredient:'Ingredient',stapleHint:'pantry staple (always assumed at home)',addIngredient:'Add ingredient',
 nutrition:'Nutrition',live:'calculated live',override:'Override kcal per serving (optional)',overridePh:'leave empty to use the calculation',addStep:'Add step',stepPh:'Describe this step…',
+verifyMacros:'✨ Verify exact macros (USDA + AI)',verifyingMacros:'Checking USDA & AI nutrition…',macroVerified:'Exact macros verified',srcUsda:'✓ USDA',srcAi:'✨ AI-USDA',srcOff:'🌐 OFF',srcEst:'⚠ Unlisted',ovProtein:'Protein g (opt.)',ovCarbs:'Carbs g (opt.)',ovFat:'Fat g (opt.)',gUnit:'g',
 saveRecipe:'Save recipe',addMyRecipe:'Add my recipe',nameNeeded:'Give your recipe a name',ingNeeded:'Add at least one ingredient',stepNeeded:'Add at least one step',
 recipeAdded:'{n} added · {k} kcal per serving',recipeUpdated:'{n} updated',recipeDeleted:'Recipe deleted',
 photoTitle:'Recipe photo',photoSub:'Upload from your device or paste any image link. Photos are compressed automatically.',uploadDevice:'Upload from device',imageUrl:'Image URL',orStock:'Or pick a stock photo',savePhoto:'Save photo',photoUpdated:'Photo updated',photoAdded:'Photo added',photoTooBig:'That image is too large to store — using a link instead.',
@@ -1222,6 +1236,7 @@ addYourRecipe:'أضف وصفتك',editYourRecipe:'عدّل وصفتك',editorSub
 uploadPhoto:'رفع صورة',pickPhoto:'اختر صورة',photoUrl:'رابط الصورة (اختياري)',recipeName:'اسم الوصفة',totalTime:'الوقت الكلي (دقيقة)',serves:'تكفي',
 ingHint:'الأساسيات تُحسب ضمن السعرات',ingredient:'المكوّن',stapleHint:'أساسي (مفترض توفره دائماً)',addIngredient:'أضف مكوّناً',
 nutrition:'القيم الغذائية',live:'محسوبة مباشرة',override:'تجاوز السعرات لكل حصة (اختياري)',overridePh:'اتركه فارغاً لاستخدام الحساب',addStep:'أضف خطوة',stepPh:'اشرح هذه الخطوة…',
+verifyMacros:'✨ تحقّق من القيم الدقيقة (USDA + AI)',verifyingMacros:'جارٍ فحص القيم الغذائية…',macroVerified:'تم التحقق من القيم الغذائية',srcUsda:'✓ USDA',srcAi:'✨ AI-USDA',srcOff:'🌐 OFF',srcEst:'⚠ غير مدرج',ovProtein:'بروتين غ (اختياري)',ovCarbs:'كربوهيدرات غ',ovFat:'دهون غ (اختياري)',gUnit:'غ',
 saveRecipe:'احفظ الوصفة',addMyRecipe:'أضف وصفتي',nameNeeded:'اكتب اسم الوصفة',ingNeeded:'أضف مكوّناً واحداً على الأقل',stepNeeded:'أضف خطوة واحدة على الأقل',
 recipeAdded:'أُضيفت {n} · {k} سعرة للحصة',recipeUpdated:'تم تحديث {n}',recipeDeleted:'حُذفت الوصفة',
 photoTitle:'صورة الوصفة',photoSub:'ارفع من جهازك أو الصق رابط صورة. الصور تُضغط تلقائياً.',uploadDevice:'ارفع من الجهاز',imageUrl:'رابط الصورة',orStock:'أو اختر صورة جاهزة',savePhoto:'احفظ الصورة',photoUpdated:'تم تحديث الصورة',photoAdded:'تمت إضافة الصورة',photoTooBig:'الصورة كبيرة جداً للتخزين — استخدم رابطاً بدلاً منها.',
@@ -1276,7 +1291,7 @@ function cuisL(c){var i=EN.cuis.indexOf(c);return i>-1?t('cuis')[i]:c;}
 function mealL(c){var i=EN.meals.indexOf(c);return i>-1?t('meals')[i]:c;}
 function slotL(s){var i=EN.slots.indexOf(s);return i>-1?t('slots')[i]:s;}
 function dayL(i){return t('days7')[i];}
-var ARU={pcs:'حبة',g:'غ',kg:'كغ',ml:'مل',L:'لتر',can:'علبة',pack:'عبوة',bunch:'حزمة',bottle:'زجاجة',thumb:'قطعة',set:'طقم',handful:'حفنة',tbsp:'م.ك',tsp:'م.ص'};
+var ARU={pcs:'حبة',g:'غ',kg:'كغ',ml:'مل',L:'لتر',cup:'كوب',oz:'أونصة',lb:'رطل',slice:'شريحة',clove:'فص',scoop:'سكوب',can:'علبة',pack:'عبوة',bunch:'حزمة',bottle:'زجاجة',thumb:'قطعة',set:'طقم',handful:'حفنة',tbsp:'م.ك',tsp:'م.ص'};
 function uL(u){return isAr()?(ARU[u]||u):u;}
 function brandSrc(th){var b=(assets&&assets.brand)||{};var x=th||state.theme;return (x==='dark'?(b.dark||b.light):(b.light||b.dark))||'';}
 function logoHTML(w,col,maxH){var s=brandSrc();
@@ -1406,28 +1421,57 @@ function thumb(r,c){return '<span class="'+(c||'th')+'">'+photoHTML(r)+'</span>'
 var PHOTOS={};
 (function(){var i;for(i=1;i<=34;i++)PHOTOS['r'+i]=['images/recipes/r'+i+'.jpg'];for(i=1;i<=16;i++)PHOTOS['h'+i]=['images/recipes/h'+i+'.jpg'];for(i=1;i<=10;i++)PHOTOS['d'+i]=['images/recipes/d'+i+'.jpg'];})();
 var PLIB=['r1','r5','r6','r13','r14','r17','r18','r20','h1','d2','d4','d5'];
-var NU={chicken:[120,22.5,0,2.6,150,0],beef:[250,26,0,15,150,0],salmon:[208,20,0,13,160,0],'rice-cooked':[130,2.7,28,.3,0,0],rice:[365,7,80,.6,0,0],pasta:[371,13,75,1.5,0,0],lentil:[352,24,63,1,0,0],
-chickpea:[164,8.9,27,2.6,0,240],'tomato-can':[32,1.6,7,.3,0,400],'coconut-milk':[230,2.3,6,24,0,400],onion:[40,1.1,9,.1,110,0],garlic:[149,6.4,33,.5,4,0],
-lemon:[29,1.1,9,.3,60,0],carrot:[41,.9,10,.2,61,0],pepper:[26,1,6,.3,120,0],tomato:[18,.9,3.9,.2,120,0],spinach:[23,2.9,3.6,.4,0,0],milk:[61,3.2,4.8,3.3,0,0],
-yogurt:[97,9,3.9,5,0,0],egg:[143,12.6,.7,9.5,50,0],halloumi:[321,25,2.6,24,0,0],feta:[264,14,4,21,0,0],mozzarella:[280,22,3,20,125,0],parmesan:[431,38,4,29,0,0],
-cream:[292,2.1,3.3,30,0,0],mascarpone:[429,4.8,3.6,44,0,0],butter:[717,.9,.1,81,0,0],'olive-oil':[884,0,0,100,0,0],
-peas:[81,5.4,14,.4,0,0],cucumber:[15,.7,3.6,.1,200,0],potato:[77,2,17,.1,150,0],pita:[275,9,55,1.2,60,0],tortilla:[306,8,51,7,45,0],'soy-sauce':[53,8,4.9,.6,0,0],
-ginger:[80,1.8,18,.8,15,0],spice:[250,10,40,5,0,0],sugar:[387,0,100,0,0,0],flour:[364,10,76,1,0,0],cocoa:[228,20,58,14,0,0],honey:[304,.3,82,0,0,0],
-oats:[389,17,66,7,0,0],banana:[89,1.1,23,.3,118,0],dates:[282,2.5,75,.4,8,0],tahini:[595,17,21,54,0,0],nuts:[560,20,28,45,0,0],berries:[32,.7,7.7,.3,0,0],
-'vine-leaves':[93,5.6,17,2.1,0,400],pomegranate:[250,.5,62,.2,0,0],quinoa:[368,14,64,6,0,0],avocado:[160,2,8.5,14.7,150,0],broccoli:[34,2.8,7,.4,200,0],
+var NU={chicken:[120,22.5,0,2.6,150,0],'chicken-thigh':[177,19.7,0,10.2,130,0],turkey:[135,24.6,0,3.2,150,0],beef:[250,26,0,15,150,0],steak:[217,26.1,0,11.8,200,0],lamb:[282,24.7,0,19.6,150,0],salmon:[208,20,0,13,160,0],tuna:[116,25.5,0,0.8,0,140],shrimp:[85,20.1,0.2,0.5,15,0],cod:[82,17.8,0,0.7,150,0],tofu:[144,17.3,2.8,8.7,0,0],'whey-protein':[400,80,8,5,30,0],edamame:[121,11.9,8.9,5.2,0,0],hummus:[166,7.9,14.3,9.6,0,0],
+'rice-cooked':[130,2.7,28,.3,0,0],rice:[365,7,80,.6,0,0],pasta:[371,13,75,1.5,0,0],'pasta-cooked':[131,5,25,1.1,0,0],quinoa:[368,14,64,6,0,0],'quinoa-cooked':[120,4.4,21.3,1.9,0,0],lentil:[352,24,63,1,0,0],'lentil-cooked':[116,9,20.1,0.4,0,0],
+chickpea:[164,8.9,27,2.6,0,240],'black-beans':[132,8.9,23.7,0.5,0,240],'tomato-can':[32,1.6,7,.3,0,400],'coconut-milk':[230,2.3,6,24,0,400],onion:[40,1.1,9,.1,110,0],garlic:[149,6.4,33,.5,4,0],
+lemon:[29,1.1,9,.3,60,0],carrot:[41,.9,10,.2,61,0],pepper:[26,1,6,.3,120,0],tomato:[18,.9,3.9,.2,120,0],spinach:[23,2.9,3.6,.4,0,0],milk:[61,3.2,4.8,3.3,0,0],'almond-milk':[15,0.6,0.3,1.2,0,0],'oat-milk':[48,1,6.7,1.5,0,0],'soy-milk':[43,3.3,3,1.8,0,0],
+yogurt:[97,9,3.9,5,0,0],'greek-yogurt':[97,9,3.9,5,0,0],egg:[143,12.6,.7,9.5,50,0],'egg-white':[52,10.9,0.7,0.2,33,0],halloumi:[321,25,2.6,24,0,0],feta:[264,14,4,21,0,0],mozzarella:[280,22,3,20,125,0],cheddar:[403,24.9,1.3,33.1,28,0],parmesan:[431,38,4,29,0,0],'cottage-cheese':[98,11.1,3.4,4.3,0,0],'cream-cheese':[342,5.9,4.1,34.2,0,0],ricotta:[174,11.3,3,13,0,0],
+cream:[292,2.1,3.3,30,0,0],mascarpone:[429,4.8,3.6,44,0,0],butter:[717,.9,.1,81,0,0],ghee:[900,0,0,99.5,0,0],'olive-oil':[884,0,0,100,0,0],'coconut-oil':[862,0,0,100,0,0],'vegetable-oil':[884,0,0,100,0,0],
+peas:[81,5.4,14,.4,0,0],cucumber:[15,.7,3.6,.1,200,0],potato:[77,2,17,.1,150,0],'sweet-potato':[86,1.6,20.1,0.1,150,0],eggplant:[25,1,5.9,0.2,300,0],zucchini:[17,1.2,3.1,0.3,200,0],mushrooms:[22,3.1,3.3,0.3,0,0],
+pita:[275,9,55,1.2,60,0],tortilla:[306,8,51,7,45,0],bread:[265,9,49,3.2,30,0],brioche:[346,9.6,51,11.4,35,0],'puff-pastry':[558,7.4,45.7,38.5,0,0],ladyfingers:[365,10.6,59.7,9.2,12,0],
+'soy-sauce':[53,8,4.9,.6,0,0],'tomato-paste':[82,4.3,18.9,0.5,0,170],ginger:[80,1.8,18,.8,15,0],spice:[250,10,40,5,0,0],water:[0,0,0,0,0,0],salt:[0,0,0,0,0,0],broth:[15,1.5,1,0.5,0,400],
+sugar:[387,0,100,0,0,0],flour:[364,10,76,1,0,0],cocoa:[228,20,58,14,0,0],'dark-chocolate':[546,4.9,61.2,31.3,0,0],'milk-chocolate':[535,7.7,59.4,29.7,0,0],honey:[304,.3,82,0,0,0],
+oats:[389,17,66,7,0,0],banana:[89,1.1,23,.3,118,0],apple:[52,0.3,13.8,0.2,182,0],orange:[47,0.9,11.8,0.1,131,0],mango:[60,0.8,15,0.4,200,0],dates:[282,2.5,75,.4,8,0],tahini:[595,17,21,54,0,0],'peanut-butter':[588,25.1,20,50.4,0,0],'almond-butter':[614,21,18.8,55.5,0,0],nuts:[560,20,28,45,0,0],walnuts:[654,15.2,13.7,65.2,0,0],berries:[32,.7,7.7,.3,0,0],
+'vine-leaves':[93,5.6,17,2.1,0,400],pomegranate:[250,.5,62,.2,0,0],avocado:[160,2,8.5,14.7,150,0],broccoli:[34,2.8,7,.4,200,0],bulgur:[342,12.3,75.9,1.3,0,0],couscous:[376,12.8,77.4,0.6,0,0],
 chia:[486,16.5,42,30.7,0,0],mint:[44,3.3,8.4,.7,0,0],coriander:[23,2.1,3.7,.5,0,0],coffee:[2,.3,0,0,0,0],kataifi:[330,7.5,62,5.5,0,0]};
-function grams(i,q){var n=NU[i.nk||i.k]||[100,3,12,3,100,400],u=i.u;
-  if(u==='g')return q;if(u==='kg')return q*1000;if(u==='ml')return q*(i.k==='olive-oil'?.92:1);if(u==='L')return q*1000;
-  if(u==='pcs')return q*(n[4]||100);if(u==='can')return q*(n[5]||400);if(u==='tbsp')return q*(i.k==='olive-oil'?14:i.k==='honey'?21:15);
-  if(u==='tsp')return q*5;if(u==='handful')return q*(i.k==='nuts'?30:15);if(u==='bunch')return q*30;if(u==='thumb')return q*15;if(u==='pack')return q*250;if(u==='set')return 0;return q*100;}
-function ingKcal(i,q){var n=NU[i.nk||i.k]||[100,3,12,3,100,400];return grams(i,q)/100*n[0];}
-function nutr(r){var k=0,p=0,c=0,f=0;(r.ing||[]).forEach(function(i){if(!i.n||!i.k)return;
-  var n=NU[i.nk||i.k]||[100,3,12,3,100,400],g=grams(i,i.q)/100;k+=g*n[0];p+=g*n[1];c+=g*n[2];f+=g*n[3];});
-  var s=Math.max(1,r.serv||1),o={kcal:Math.round(k/s),p:Math.round(p/s),c:Math.round(c/s),f:Math.round(f/s)};
-  if(r.kcalOverride>0)o.kcal=Math.round(r.kcalOverride);return o;}
-function macroBar(n){var a=n.p*4,b=n.c*4,c=n.f*9,tot=Math.max(1,a+b+c);
+var UNITG={flour:{cup:120,tbsp:8,tsp:2.7},cocoa:{cup:86,tbsp:5.4,tsp:1.8},sugar:{cup:200,tbsp:12.5,tsp:4.2},oats:{cup:90,tbsp:6,tsp:2},rice:{cup:190,tbsp:12},'rice-cooked':{cup:158,tbsp:10},pasta:{cup:100,tbsp:7},'pasta-cooked':{cup:140,tbsp:9},quinoa:{cup:170,tbsp:11},'quinoa-cooked':{cup:185,tbsp:12},lentil:{cup:192,tbsp:12},'lentil-cooked':{cup:198,tbsp:12},chickpea:{cup:164,tbsp:10},'black-beans':{cup:172,tbsp:11},'olive-oil':{cup:216,tbsp:13.5,tsp:4.5},'coconut-oil':{cup:218,tbsp:13.6,tsp:4.5},'vegetable-oil':{cup:218,tbsp:13.6,tsp:4.5},butter:{cup:227,tbsp:14.2,tsp:4.7},ghee:{cup:205,tbsp:14,tsp:4.7},honey:{cup:340,tbsp:21,tsp:7},tahini:{cup:240,tbsp:15,tsp:5},'peanut-butter':{cup:258,tbsp:16,tsp:5.3},'almond-butter':{cup:250,tbsp:16,tsp:5.3},'whey-protein':{scoop:30,tbsp:8,cup:120},parmesan:{cup:100,tbsp:5,tsp:1.7},mozzarella:{cup:113,tbsp:7,slice:25},cheddar:{cup:113,tbsp:7,slice:25},feta:{cup:150,tbsp:9},halloumi:{slice:30},bread:{slice:30},brioche:{slice:35},pita:{slice:60},tortilla:{slice:45},water:{cup:240,tbsp:15,tsp:5},salt:{tbsp:18,tsp:6},broth:{cup:240,tbsp:15},milk:{cup:244,tbsp:15},'almond-milk':{cup:240,tbsp:15},'oat-milk':{cup:240,tbsp:15},'soy-milk':{cup:240,tbsp:15},yogurt:{cup:245,tbsp:15},'greek-yogurt':{cup:245,tbsp:15},cream:{cup:238,tbsp:15},'tomato-paste':{tbsp:16,tsp:5.3,can:170},spinach:{cup:30},broccoli:{cup:91},berries:{cup:148},nuts:{cup:140,tbsp:9},walnuts:{cup:120,tbsp:8},dates:{cup:147},spice:{tbsp:6,tsp:2},tuna:{can:140},chicken:{cup:140}};
+var ITEMNAME={};
+var HANDFUL30=['nuts','walnuts','almonds','cashews','pistachios','peanuts'];
+function grams(i,q){if(!i)return 0;var qty=(q!==undefined?q:i.q)||0;if(qty<=0)return 0;var u=i.u||'g';
+  if(q===undefined&&i.exactGrams>0&&i.exactQ===i.q&&i.exactU===u)return i.exactGrams;
+  var k=i.nk||(i.k&&NU[i.k]?i.k:'')||gKeyStrict(i.n)||i.k||'';
+  var n=(Array.isArray(i.customNu)&&i.customNu.length>=4)?i.customNu:(NU[k]||[100,3,12,3,100,400]);
+  var ug=UNITG[k]||{};
+  if(u==='g')return qty;if(u==='kg')return qty*1000;if(u==='oz')return qty*28.35;if(u==='lb')return qty*453.6;
+  if(u==='ml')return qty*((k&&/-oil$/.test(k))?.92:k==='honey'?1.42:1);if(u==='L')return qty*1000;
+  if(u==='cup')return qty*(ug.cup||150);
+  if(u==='tbsp')return qty*(ug.tbsp||((k&&/-oil$/.test(k))?13.6:k==='honey'?21:15));
+  if(u==='tsp')return qty*(ug.tsp||(ug.tbsp?ug.tbsp/3:5));
+  if(u==='pcs')return qty*(n[4]||100);
+  if(u==='slice')return qty*(ug.slice||30);
+  if(u==='clove')return qty*4;if(u==='scoop')return qty*(ug.scoop||30);
+  if(u==='can')return qty*(n[5]||ug.can||400);
+  if(u==='handful')return qty*(HANDFUL30.indexOf(k)>-1?30:15);
+  if(u==='bunch')return qty*30;if(u==='thumb')return qty*15;if(u==='pack')return qty*250;if(u==='set')return 0;return qty*100;}
+function ingKcal(i,q){var k=i.nk||(i.k&&NU[i.k]?i.k:'')||gKeyStrict(i.n);
+  var n=(Array.isArray(i.customNu)&&i.customNu.length>=4)?i.customNu:(NU[k]||[100,3,12,3,100,400]);return grams(i,q)/100*n[0];}
+function ingKnown(i){if(!i||(!i.n&&!i.k))return false;if(Array.isArray(i.customNu)&&i.customNu.length>=4)return true;
+  var k=i.nk||(i.k&&NU[i.k]?i.k:'')||gKeyStrict(i.n);return !!(k&&NU[k]);}
+function nutr(r){var k=0,p=0,c=0,f=0,vc=0,ec=0;(r.ing||[]).forEach(function(i){if(!i||(!i.n&&!i.k))return;
+  var key=i.nk||(i.k&&NU[i.k]?i.k:'')||gKeyStrict(i.n);
+  var hasC=Array.isArray(i.customNu)&&i.customNu.length>=4;
+  var info=key?NU[key]:null;if(hasC||info)vc++;else ec++;
+  var n=hasC?i.customNu:(info||[100,3,12,3,100,400]);
+  var g=grams(i)/100;k+=g*n[0];p+=g*n[1];c+=g*n[2];f+=g*n[3];});
+  var s=Math.max(1,r.serv||1),o={kcal:Math.round(k/s),p:Math.round(p/s),c:Math.round(c/s),f:Math.round(f/s),verifiedCount:vc,unknownCount:ec};
+  if(r.kcalOverride>0)o.kcal=Math.round(r.kcalOverride);
+  if(r.pOverride>0)o.p=Math.round(r.pOverride);
+  if(r.cOverride>0)o.c=Math.round(r.cOverride);
+  if(r.fOverride>0)o.f=Math.round(r.fOverride);
+  return o;}
+function macroBar(n){var a=n.p*4,b=n.c*4,c=n.f*9,tot=Math.max(1,a+b+c),gu=t('gUnit');
   return '<div class="macro"><i style="width:'+(a/tot*100)+'%;background:#7B77E8"></i><i style="width:'+(b/tot*100)+'%;background:#E5A33C"></i><i style="width:'+(c/tot*100)+'%;background:#DE5B67"></i></div>'+
-  '<div class="mlegend"><span><i style="background:#7B77E8"></i>'+t('protein')+'<b>'+n.p+'</b></span><span><i style="background:#E5A33C"></i>'+t('carbs')+'<b>'+n.c+'</b></span><span><i style="background:#DE5B67"></i>'+t('fat')+'<b>'+n.f+'</b></span></div>';}
+  '<div class="mlegend"><span><i style="background:#7B77E8"></i>'+t('protein')+'<b>'+n.p+gu+'</b></span><span><i style="background:#E5A33C"></i>'+t('carbs')+'<b>'+n.c+gu+'</b></span><span><i style="background:#DE5B67"></i>'+t('fat')+'<b>'+n.f+gu+'</b></span></div>';}
 function nutrCard(r,s){var n=nutr(r);
   return '<div class="nutr"><div class="nutr-top"><div class="nutr-kcal num">'+n.kcal+'<small>'+t('kcalServing')+'</small></div>'+
   '<div class="nutr-batch">'+t('wholeBatch')+'<b class="num">'+Math.round(n.kcal*(s||r.serv))+'</b>'+(s||r.serv)+' '+t('servings')+'</div></div>'+
@@ -1441,8 +1485,14 @@ var ARN={'Baby spinach':'سبانخ صغيرة','Cherry tomatoes':'طماطم ك
 function arName(n,k){return ARN[n]||ARK[k]||n;}
 function ingName(i){return isAr()?arName(i.n,i.k):i.n;}
 function itemName(p){return isAr()?arName(p.name,p.key):p.name;}
-var KW=[['vine leaves','vine-leaves'],['warak enab','vine-leaves'],['minced beef','beef'],['ground beef','beef'],['pomegranate molasses','pomegranate'],['chia seeds','chia'],['cooking cream','cream'],['heavy cream','cream'],['sour cream','yogurt'],['salmon fillet','salmon'],['coconut milk','coconut-milk'],['chopped tomato','tomato-can'],['canned tomato','tomato-can'],['tomato paste','tomato-can'],['tomato sauce','tomato-can'],['olive oil','olive-oil'],['soy sauce','soy-sauce'],['spinach','spinach'],['tomato','tomato'],['milk','milk'],['chicken','chicken'],['beef','beef'],['lamb','beef'],['salmon','salmon'],['mozzarella','mozzarella'],['akkawi','mozzarella'],['parmesan','parmesan'],['mascarpone','mascarpone'],['cream','cream'],['quinoa','quinoa'],['avocado','avocado'],['broccoli','broccoli'],['chia','chia'],['espresso','coffee'],['coffee','coffee'],['kataifi','kataifi'],['kunafa','kataifi'],['pomegranate','pomegranate'],['yogurt','yogurt'],['yoghurt','yogurt'],['labneh','yogurt'],['egg','egg'],['halloumi','halloumi'],['feta','feta'],['basmati','rice'],['rice','rice'],['lasagna','pasta'],['penne','pasta'],['pasta','pasta'],['lentil','lentil'],['chickpea','chickpea'],['coconut','coconut-milk'],['onion','onion'],['garlic','garlic'],['lemon','lemon'],['lime','lemon'],['carrot','carrot'],['pepper','pepper'],['coriander','coriander'],['parsley','coriander'],['basil','coriander'],['mint','mint'],['herb','coriander'],['pita','pita'],['bread','pita'],['butter','butter'],['oil','olive-oil'],['peas','peas'],['cucumber','cucumber'],['potato','potato'],['tortilla','tortilla'],['soy','soy-sauce'],['ginger','ginger'],['sugar','sugar'],['ladyfinger','flour'],['flour','flour'],['cocoa','cocoa'],['chocolate','cocoa'],['honey','honey'],['oat','oats'],['banana','banana'],['date','dates'],['tahini','tahini'],['pistachio','nuts'],['almond','nuts'],['nut','nuts'],['berr','berries'],['strawberr','berries'],['cumin','spice'],['turmeric','spice'],['paprika','spice'],['cinnamon','spice'],['cardamom','spice'],['oregano','spice'],['thyme','spice'],['spice','spice'],['salt','spice'],['masala','spice'],['vanilla','spice'],['baking','spice']];
-function gKey(n){var s=String(n).toLowerCase();for(var i=0;i<KW.length;i++)if(s.indexOf(KW[i][0])>-1)return KW[i][1];return s.split(/\s+/)[0].replace(/[^a-z-]/g,'')||'item';}
+var KW=[['زبدة الفول السوداني','peanut-butter'],['زبده الفول السوداني','peanut-butter'],['ارز مطبوخ','rice-cooked'],['رز مطبوخ','rice-cooked'],['معكرونة مطبوخة','pasta-cooked'],['باستا مطبوخة','pasta-cooked'],['كينوا مطبوخة','quinoa-cooked'],['عدس مطبوخ','lentil-cooked'],['صدر دجاج','chicken'],['لحم مفروم','beef'],['لحم غنم','lamb'],['زيت زيتون','olive-oil'],['زيت جوز الهند','coconut-oil'],['زبادي يوناني','greek-yogurt'],['بروتين واي','whey-protein'],['واي بروتين','whey-protein'],['ماء','water'],['ملح','salt'],['دجاج','chicken'],['سلمون','salmon'],['تونة','tuna'],['روبيان','shrimp'],['شوفان','oats'],['دقيق','flour'],['طحين','flour'],['سكر','sugar'],['عسل','honey'],['بيض','egg'],['حليب','milk'],['جبنة','mozzarella'],['بروكلي','broccoli'],['بطاطس','potato'],['بطاطا حلوة','sweet-potato'],['طماطم','tomato'],['بصل','onion'],['ثوم','garlic'],['سبانخ','spinach'],['أفوكادو','avocado'],['peanut butter','peanut-butter'],['almond butter','almond-butter'],['cooked rice','rice-cooked'],['cooked pasta','pasta-cooked'],['cooked quinoa','quinoa-cooked'],['cooked lentil','lentil-cooked'],['sweet potato','sweet-potato'],['boiled potato','potato'],['whey protein','whey-protein'],['protein powder','whey-protein'],['greek yogurt','greek-yogurt'],['cream cheese','cream-cheese'],['cottage cheese','cottage-cheese'],['puff pastry','puff-pastry'],['ladyfinger','ladyfingers'],['brioche','brioche'],['water','water'],['salt','salt'],['broth','broth'],['vine leaves','vine-leaves'],['warak enab','vine-leaves'],['minced beef','beef'],['ground beef','beef'],['pomegranate molasses','pomegranate'],['chia seeds','chia'],['cooking cream','cream'],['heavy cream','cream'],['sour cream','yogurt'],['salmon fillet','salmon'],['coconut milk','coconut-milk'],['chopped tomato','tomato-can'],['canned tomato','tomato-can'],['tomato paste','tomato-paste'],['tomato sauce','tomato-can'],['olive oil','olive-oil'],['coconut oil','coconut-oil'],['vegetable oil','vegetable-oil'],['soy sauce','soy-sauce'],['eggplant','eggplant'],['spinach','spinach'],['tomato','tomato'],['milk','milk'],['chicken','chicken'],['beef','beef'],['lamb','lamb'],['steak','steak'],['turkey','turkey'],['salmon','salmon'],['tuna','tuna'],['shrimp','shrimp'],['tofu','tofu'],['mozzarella','mozzarella'],['cheddar','cheddar'],['akkawi','mozzarella'],['parmesan','parmesan'],['mascarpone','mascarpone'],['cream','cream'],['quinoa','quinoa'],['avocado','avocado'],['broccoli','broccoli'],['chia','chia'],['espresso','coffee'],['coffee','coffee'],['kataifi','kataifi'],['kunafa','kataifi'],['pomegranate','pomegranate'],['yogurt','yogurt'],['yoghurt','yogurt'],['labneh','yogurt'],['egg','egg'],['halloumi','halloumi'],['feta','feta'],['basmati','rice'],['rice','rice'],['lasagna','pasta'],['penne','pasta'],['pasta','pasta'],['lentil','lentil'],['chickpea','chickpea'],['coconut','coconut-milk'],['onion','onion'],['garlic','garlic'],['lemon','lemon'],['lime','lemon'],['carrot','carrot'],['pepper','pepper'],['coriander','coriander'],['parsley','coriander'],['basil','coriander'],['mint','mint'],['herb','coriander'],['pita','pita'],['bread','bread'],['butter','butter'],['ghee','ghee'],['oil','olive-oil'],['peas','peas'],['cucumber','cucumber'],['potato','potato'],['tortilla','tortilla'],['soy','soy-sauce'],['ginger','ginger'],['sugar','sugar'],['flour','flour'],['cocoa','cocoa'],['chocolate','dark-chocolate'],['honey','honey'],['oat','oats'],['banana','banana'],['date','dates'],['tahini','tahini'],['pistachio','nuts'],['almond','nuts'],['nut','nuts'],['berr','berries'],['strawberr','berries'],['cumin','spice'],['turmeric','spice'],['paprika','spice'],['cinnamon','spice'],['cardamom','spice'],['oregano','spice'],['thyme','spice'],['spice','spice'],['masala','spice'],['vanilla','spice'],['baking','baking-powder']];
+function normFood(s){return String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+function gKeyStrict(n){var s=normFood(n);if(!s)return '';if(NU[s])return s;
+  for(var i=0;i<KW.length;i++){var nd=normFood(KW[i][0]);if(!nd)continue;
+    if(nd.length<=4&&/^[a-z-]+$/.test(nd)){var re=new RegExp('(?:^|[^a-z])'+nd+'(?:s|es)?(?:$|[^a-z])');if(re.test(s))return KW[i][1];}
+    else if(s.indexOf(nd)>-1)return KW[i][1];}
+  return '';}
+function gKey(n){return gKeyStrict(n)||normFood(n).split(/\s+/)[0].replace(/[^a-z-]/g,'')||'item';}
 function gCat(k){if(typeof ITEMCAT!=='undefined'&&ITEMCAT[k])return ITEMCAT[k];
   if(['spinach','tomato','onion','garlic','lemon','carrot','pepper','cucumber','potato','ginger','banana','berries','avocado','broccoli','eggplant','zucchini','mushrooms','sweet-potato','apple','orange','mango'].indexOf(k)>-1)return 'Produce';
   if(['milk','almond-milk','yogurt','egg','halloumi','feta','mozzarella','parmesan','cream','mascarpone','butter'].indexOf(k)>-1)return 'Dairy & Eggs';if(['chicken','beef','lamb','salmon','shrimp','tofu'].indexOf(k)>-1)return 'Protein';
@@ -1855,7 +1905,8 @@ function hydrateDatasets(){
     if(Array.isArray(d.aliases)&&d.aliases.length)KW=d.aliases;
     if(d.itemTranslationsAr)Object.keys(d.itemTranslationsAr).forEach(function(k){ARN[k]=d.itemTranslationsAr[k];});
     Object.keys(d.ingredients).forEach(function(k){var it=d.ingredients[k];
-      if(it.nu)NU[k]=it.nu;if(it.shelfDays)SHELF[k]=it.shelfDays;if(it.emoji)EMO[k]=it.emoji;
+      if(it.nu)NU[k]=it.nu;if(it.unitGrams)UNITG[k]=it.unitGrams;if(it.name)ITEMNAME[k]=it.name;
+      if(it.shelfDays)SHELF[k]=it.shelfDays;if(it.emoji)EMO[k]=it.emoji;
       if(it.nameAr)ARK[k]=it.nameAr;if(it.co2PerKg!=null)CO2KG[k]=it.co2PerKg;if(it.waterLPerKg!=null)WATERKG[k]=it.waterLPerKg;
       if(it.gpc)GPC[k]=it.gpc;if(it.tip)TIPS[k]=it.tip;if(it.tipAr)TIPS_AR[k]=it.tipAr;
       if(it.sub)SUBS[k]=it.sub;if(it.subAr)SUBS_AR[k]=it.subAr;
@@ -2621,22 +2672,58 @@ function useIng(id){var r=rById(id);if(!r)return null;var sn=clone(state.pantry)
   state.cooked.unshift({id:uid(),rid:r.id,date:dISO(0),serv:state.controls.servings});save();return {snap:sn,len:len,used:u,r:r};}
 function quickCook(id,btn){var res=useIng(id);if(!res)return;closeDrawer();render();SND.cook();burstAt(btn,12);
   toast(t('logged',{n:esc(L(res.r,'name')),u:res.used}),{icon:'🍳',undo:function(){state.pantry=res.snap;state.cooked.length=res.len;save();render();}});}
-var UNITS=['g','kg','ml','L','pcs','can','tbsp','tsp','pack','bunch','handful','thumb'];
-function newEd(r){return r?{id:r.id,name:r.name,cuisine:r.cuisine,meal:r.meal,time:r.time,serv:r.serv,diet:r.diet.slice(),photo:r.photo||assets.photos[r.id]||'',art:r.art||'bowl',kc:r.kcalOverride||0,
-  ing:r.ing.map(function(i){return {k:i.k,n:i.n,q:i.q,u:i.u,s:!!i.s};}),steps:r.steps.slice()}
-  :{id:null,name:'',cuisine:'Healthy',meal:'Dinner',time:30,serv:4,diet:[],photo:'',art:'bowl',kc:0,
+var UNITS=['g','kg','ml','L','cup','tbsp','tsp','oz','lb','pcs','slice','clove','scoop','can','pack','bunch','handful','thumb'];
+function ingDatalist(){var seen={},opts=[];Object.keys(NU).forEach(function(k){
+  var lbl=isAr()?(ARK[k]||k):(ITEMNAME[k]||k.replace(/-/g,' '));
+  if(lbl&&!seen[lbl]){seen[lbl]=1;opts.push('<option value="'+esc(lbl)+'">');}});
+  return '<datalist id="ing-suggest">'+opts.join('')+'</datalist>';}
+function newEd(r){return r?{id:r.id,name:r.name,cuisine:r.cuisine,meal:r.meal,time:r.time,serv:r.serv,diet:r.diet.slice(),photo:r.photo||assets.photos[r.id]||'',art:r.art||'bowl',kc:r.kcalOverride||0,po:r.pOverride||0,co:r.cOverride||0,fo:r.fOverride||0,
+  ing:r.ing.map(function(i){return {k:i.k,n:i.n,q:i.q,u:i.u,s:!!i.s,customNu:i.customNu,nuSrc:i.nuSrc,nuLabel:i.nuLabel,exactGrams:i.exactGrams,exactQ:i.exactQ,exactU:i.exactU};}),steps:r.steps.slice()}
+  :{id:null,name:'',cuisine:'Healthy',meal:'Dinner',time:30,serv:4,diet:[],photo:'',art:'bowl',kc:0,po:0,co:0,fo:0,
   ing:[{k:'',n:'',q:100,u:'g',s:false},{k:'',n:'',q:1,u:'pcs',s:false}],steps:['','']};}
 function syncEd(){var e=ui.editor;if(!e)return;function g(id){var el=$(id);return el?el.value:'';}
   e.name=g('#re-name');e.cuisine=g('#re-cuis');e.meal=g('#re-meal');e.time=parseInt(g('#re-time'))||30;e.serv=parseInt(g('#re-serv'))||4;
-  e.photo=g('#re-photo');e.kc=parseFloat(g('#re-kc'))||0;e.diet=[];
+  e.photo=g('#re-photo');e.kc=parseFloat(g('#re-kc'))||0;e.po=parseFloat(g('#re-po'))||0;e.co=parseFloat(g('#re-co'))||0;e.fo=parseFloat(g('#re-fo'))||0;e.diet=[];
   if($('#re-hl')&&$('#re-hl').checked)e.diet.push('healthy');if($('#re-veg')&&$('#re-veg').checked)e.diet.push('vegetarian');if($('#re-df')&&$('#re-df').checked)e.diet.push('dairy-free');
   $$('.ed-row').forEach(function(row){var i=parseInt(row.getAttribute('data-i'));if(!e.ing[i])return;
-    e.ing[i].n=row.querySelector('.ei-n').value;e.ing[i].q=parseFloat(row.querySelector('.ei-q').value)||0;
-    e.ing[i].u=row.querySelector('.ei-u').value;e.ing[i].s=row.querySelector('.ei-s').checked;e.ing[i].k=gKey(e.ing[i].n);});
+    var prevN=e.ing[i].n||'',nextN=row.querySelector('.ei-n').value;
+    if(normFood(prevN)!==normFood(nextN)){delete e.ing[i].customNu;delete e.ing[i].nuSrc;delete e.ing[i].nuLabel;delete e.ing[i].exactGrams;delete e.ing[i].exactQ;delete e.ing[i].exactU;}
+    e.ing[i].n=nextN;e.ing[i].q=parseFloat(row.querySelector('.ei-q').value)||0;
+    e.ing[i].u=row.querySelector('.ei-u').value;e.ing[i].s=row.querySelector('.ei-s').checked;e.ing[i].k=gKey(nextN);});
   e.steps=$$('.ed-step textarea').map(function(x){return x.value;});}
-function edNutr(){var e=ui.editor;if(!e)return '';var n=nutr({ing:e.ing.filter(function(i){return i.n;}),serv:e.serv,kcalOverride:e.kc});
-  return '<div class="nutr-top"><div class="nutr-kcal num">'+n.kcal+'<small>'+t('kcalServing')+'</small></div><div class="nutr-batch">'+t('wholeBatch')+'<b class="num">'+Math.round(n.kcal*e.serv)+'</b>'+e.serv+' '+t('servings')+'</div></div>'+macroBar(n);}
+function edNutr(){var e=ui.editor;if(!e)return '';var active=e.ing.filter(function(i){return i.n&&i.n.trim();});
+  var n=nutr({ing:active,serv:e.serv,kcalOverride:e.kc,pOverride:e.po,cOverride:e.co,fOverride:e.fo}),gu=t('gUnit');
+  var rows=active.map(function(it){
+    var key=it.nk||(it.k&&NU[it.k]?it.k:'')||gKeyStrict(it.n);
+    var hasC=Array.isArray(it.customNu)&&it.customNu.length>=4;
+    var nuArr=hasC?it.customNu:(key&&NU[key]?NU[key]:[100,3,12,3,100,400]);
+    var gr=grams(it),g100=gr/100;
+    var ik=Math.round(g100*nuArr[0]),ip=Math.round(g100*nuArr[1]),ic=Math.round(g100*nuArr[2]),ifa=Math.round(g100*nuArr[3]);
+    var badgeCls=(key&&NU[key])?'ok':(hasC?'ai':'est');
+    var badgeTxt=(key&&NU[key])?t('srcUsda'):(it.nuSrc==='openfoodfacts'?t('srcOff'):(hasC?t('srcAi'):t('srcEst')));
+    return '<div class="ed-nutr-item"><span class="ed-src '+badgeCls+'">'+badgeTxt+'</span><span class="nm">'+esc(it.n)+' ('+Math.round(gr)+gu+')</span><span class="vals">'+ik+' '+t('kcal')+' · P'+ip+' C'+ic+' F'+ifa+'</span></div>';
+  }).join('');
+  return '<div class="nutr-top"><div class="nutr-kcal num">'+n.kcal+'<small>'+t('kcalServing')+'</small></div><div class="nutr-batch">'+t('wholeBatch')+'<b class="num">'+Math.round(n.kcal*e.serv)+'</b>'+e.serv+' '+t('servings')+'</div></div>'+macroBar(n)+
+  (rows?'<div class="ed-nutr-list">'+rows+'</div>':'')+
+  (active.length?'<div class="ed-verify"><button type="button" class="btn '+(n.unknownCount?'btn-primary':'btn-ghost')+' btn-sm" data-action="ed-verify-nutr"'+(ui.nutrBusy?' disabled':'')+'>'+(ui.nutrBusy?t('verifyingMacros'):t('verifyMacros'))+'</button></div>':'');}
 function refreshEdNutr(){var e=$('#ed-nutr');if(e){syncEd();e.innerHTML=edNutr();}}
+function verifyEdNutrition(){if(!ui.editor||ui.nutrBusy)return;syncEd();
+  var active=[];ui.editor.ing.forEach(function(it,idx){if(it.n&&it.n.trim())active.push({idx:idx,it:it});});
+  if(!active.length){toast(t('ingNeeded'),{icon:'🥕'});return;}
+  ui.nutrBusy=true;var bx=$('#ed-nutr');if(bx)bx.innerHTML=edNutr();
+  var hdrs={'Content-Type':'application/json'};if(state.geminiKey)hdrs['X-Gemini-Key']=state.geminiKey;
+  fetch('/api/nutrition',{method:'POST',headers:hdrs,body:JSON.stringify({ingredients:active.map(function(a){return a.it;}),servings:ui.editor.serv,lang:state.lang})})
+  .then(function(r){return r.ok?r.json():null;}).then(function(res){
+    ui.nutrBusy=false;
+    if(!res||!res.ok||!Array.isArray(res.items)){refreshEdNutr();return;}
+    res.items.forEach(function(item,pos){var target=active[pos];if(!target||!ui.editor.ing[target.idx])return;
+      var row=ui.editor.ing[target.idx];
+      if(item.k)row.k=item.k;
+      if(item.source)row.nuSrc=item.source;if(item.matchedLabel)row.nuLabel=item.matchedLabel;
+      if(Array.isArray(item.customNu)&&item.customNu.length>=4){row.customNu=item.customNu;}
+      if(item.exactGrams>0){row.exactGrams=item.exactGrams;row.exactQ=row.q;row.exactU=row.u;}});
+    var bx2=$('#ed-nutr');if(bx2)bx2.innerHTML=edNutr();toast(t('macroVerified'),{icon:'✓'});
+  }).catch(function(){ui.nutrBusy=false;refreshEdNutr();});}
 function editorModal(r){ui.editor=newEd(r);renderEd();}
 function renderEd(){var e=ui.editor,pv={id:e.id||('preview-'+Math.random().toString(36).slice(2,6)),name:e.name||t('addYourRecipe'),cuisine:e.cuisine,art:e.art,photo:e.photo};
   openModal('<div class="m-head"><div><h3>'+(e.id?t('editYourRecipe'):t('addYourRecipe'))+'</h3><div class="m-sub">'+t('editorSub')+'</div></div><button class="icon-btn" data-action="modal-close">'+IC.x+'</button></div>'+
@@ -2649,12 +2736,13 @@ function renderEd(){var e=ui.editor,pv={id:e.id||('preview-'+Math.random().toStr
   '<div class="f-row"><div class="f-group"><label>'+t('totalTime')+'</label><input class="f-in" id="re-time" type="number" min="1" max="240" value="'+e.time+'"></div>'+
   '<div class="f-group"><label>'+t('serves')+'</label><input class="f-in" id="re-serv" data-input="ed-meta" type="number" min="1" max="12" value="'+e.serv+'"></div></div>'+
   '<div class="staple-tag"><label style="display:flex;gap:6px;align-items:center;margin-inline-end:12px"><input type="checkbox" id="re-hl"'+(e.diet.indexOf('healthy')>-1?' checked':'')+'> 🥗 '+t('healthyLabel')+'</label><label style="display:flex;gap:6px;align-items:center;margin-inline-end:12px"><input type="checkbox" id="re-veg"'+(e.diet.indexOf('vegetarian')>-1?' checked':'')+'> 🌱 '+t('veg')+'</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="re-df"'+(e.diet.indexOf('dairy-free')>-1?' checked':'')+'> 🥛 '+t('df')+'</label></div>'+
-  '<div class="dr-sec">'+t('ingredients')+'<span class="tail">'+t('ingHint')+'</span></div>'+
-  e.ing.map(function(i,ix){return '<div class="ed-row" data-i="'+ix+'"><input class="f-in ei-n" data-input="ed-meta" value="'+esc(i.n)+'" placeholder="'+t('ingredient')+'"><input class="f-in ei-q" data-input="ed-meta" type="number" step="any" min="0" value="'+i.q+'"><select class="f-in ei-u" data-input="ed-meta">'+UNITS.map(function(u){return '<option value="'+u+'"'+(i.u===u?' selected':'')+'>'+uL(u)+'</option>';}).join('')+'</select><button class="icon-btn danger" data-action="ed-del-ing" data-i="'+ix+'">'+IC.x+'</button></div>'+
+  '<div class="dr-sec">'+t('ingredients')+'<span class="tail">'+t('ingHint')+'</span></div>'+ingDatalist()+
+  e.ing.map(function(i,ix){return '<div class="ed-row" data-i="'+ix+'"><input class="f-in ei-n" list="ing-suggest" data-input="ed-meta" value="'+esc(i.n)+'" placeholder="'+t('ingredient')+'"><input class="f-in ei-q" data-input="ed-meta" type="number" step="any" min="0" value="'+i.q+'"><select class="f-in ei-u" data-input="ed-meta">'+UNITS.map(function(u){return '<option value="'+u+'"'+(i.u===u?' selected':'')+'>'+uL(u)+'</option>';}).join('')+'</select><button class="icon-btn danger" data-action="ed-del-ing" data-i="'+ix+'">'+IC.x+'</button></div>'+
     '<label class="staple-tag" style="margin:-2px 0 10px"><input type="checkbox" class="ei-s"'+(i.s?' checked':'')+'> '+t('stapleHint')+'</label>';}).join('')+
   '<button class="btn btn-ghost btn-sm" data-action="ed-add-ing">'+IC.plus+' '+t('addIngredient')+'</button>'+
   '<div class="dr-sec">'+t('nutrition')+'<span class="tail">'+t('live')+'</span></div><div class="nutr" id="ed-nutr">'+edNutr()+'</div>'+
   '<div class="f-group"><label>'+t('override')+'</label><input class="f-in" id="re-kc" data-input="ed-meta" type="number" min="0" max="3000" value="'+(e.kc||'')+'" placeholder="'+t('overridePh')+'"></div>'+
+  '<div class="ed-macro-row"><div class="f-group"><label>'+t('ovProtein')+'</label><input class="f-in" id="re-po" data-input="ed-meta" type="number" min="0" max="300" value="'+(e.po||'')+'" placeholder="-"></div><div class="f-group"><label>'+t('ovCarbs')+'</label><input class="f-in" id="re-co" data-input="ed-meta" type="number" min="0" max="500" value="'+(e.co||'')+'" placeholder="-"></div><div class="f-group"><label>'+t('ovFat')+'</label><input class="f-in" id="re-fo" data-input="ed-meta" type="number" min="0" max="300" value="'+(e.fo||'')+'" placeholder="-"></div></div>'+
   '<div class="dr-sec">'+t('method')+'</div>'+
   e.steps.map(function(s,ix){return '<div class="ed-step"><span class="sn">'+(ix+1)+'</span><textarea class="f-in" placeholder="'+t('stepPh')+'">'+esc(s)+'</textarea><button class="icon-btn danger" data-action="ed-del-step" data-i="'+ix+'" style="margin-top:8px">'+IC.x+'</button></div>';}).join('')+
   '<button class="btn btn-ghost btn-sm" data-action="ed-add-step">'+IC.plus+' '+t('addStep')+'</button></div>'+
@@ -2667,9 +2755,20 @@ function saveEd(){syncEd();var e=ui.editor;
   var id=e.id||('my'+uid());
   var photo=e.photo.trim();
   if(photo.indexOf('data:')===0){assets.photos[id]=photo;photo='';}else{delete assets.photos[id];}
-  var d={name:e.name.trim(),chef:'me',own:true,cuisine:e.cuisine,meal:e.meal,time:clamp(e.time,1,240),serv:clamp(e.serv,1,12),diet:e.diet,ing:ing,steps:st,photo:photo,art:e.cuisine==='Sweets'?'cake':'bowl',kcalOverride:e.kc||0};
+  var d={name:e.name.trim(),chef:'me',own:true,cuisine:e.cuisine,meal:e.meal,time:clamp(e.time,1,240),serv:clamp(e.serv,1,12),diet:e.diet,ing:ing,steps:st,photo:photo,art:e.cuisine==='Sweets'?'cake':'bowl',kcalOverride:e.kc||0,pOverride:e.po||0,cOverride:e.co||0,fOverride:e.fo||0};
   if(e.id){var ex=state.myRecipes.filter(function(r){return r.id===e.id;})[0];if(ex)for(var k in d)ex[k]=d[k];toast(t('recipeUpdated',{n:esc(d.name)}),{icon:'✏️'});}
   else{d.id=id;state.myRecipes.unshift(d);toast(t('recipeAdded',{n:esc(d.name),k:nutr(d).kcal}),{icon:'📖'});SND.ok();}
+  if(d.ing.some(function(x){return !ingKnown(x);})&&typeof fetch==='function'){
+    var hdrs={'Content-Type':'application/json'};if(state.geminiKey)hdrs['X-Gemini-Key']=state.geminiKey;
+    fetch('/api/nutrition',{method:'POST',headers:hdrs,body:JSON.stringify({ingredients:d.ing,servings:d.serv,lang:state.lang})})
+    .then(function(r){return r.ok?r.json():null;}).then(function(res){
+      if(!res||!res.ok||!Array.isArray(res.items))return;
+      var savedR=state.myRecipes.filter(function(r){return r.id===id;})[0];if(!savedR)return;
+      res.items.forEach(function(item,pos){var row=savedR.ing[pos];if(!row)return;
+        if(item.k)row.k=item.k;if(item.source)row.nuSrc=item.source;if(item.matchedLabel)row.nuLabel=item.matchedLabel;
+        if(Array.isArray(item.customNu)&&item.customNu.length>=4)row.customNu=item.customNu;
+        if(item.exactGrams>0){row.exactGrams=item.exactGrams;row.exactQ=row.q;row.exactU=row.u;}});
+      save();render();}).catch(function(){});}
   closeModal();save();render();}
 function photoModal(id){ui.photoTarget=id;var r=rById(id);var cur=assets.photos[id]||r.photo||'';
   openModal('<div class="m-head"><div><h3>'+t('photoTitle')+'</h3><div class="m-sub">'+t('photoSub')+'</div></div><button class="icon-btn" data-action="modal-close">'+IC.x+'</button></div>'+
@@ -3323,6 +3422,7 @@ document.addEventListener('click',function(e){
   case 'ed-clear':syncEd();ui.editor.photo='';renderEd();break;
   case 'ed-lib':{syncEd();var lb=$('#ed-lib');if(lb)lb.innerHTML='<div class="dr-sec">'+t('orStock')+'</div><div class="photo-pick">'+PLIB.map(function(p){return '<button data-action="ed-pick" data-pid="'+p+'">'+photoHTML(rById(p))+'</button>';}).join('')+'</div>';break;}
   case 'ed-pick':{syncEd();ui.editor.photo=(PHOTOS[t2.getAttribute('data-pid')]||[''])[0];renderEd();break;}
+  case 'ed-verify-nutr':verifyEdNutrition();break;
   case 'ed-save':saveEd();break;
   case 'pt-upload':ui.editor=null;$('#photo-file').click();break;
   case 'pt-clear':{delete assets.photos[ui.photoTarget];save();closeModal();render();recipeDrawer(ui.photoTarget);toast(t('photoUpdated'),{icon:'✓'});break;}

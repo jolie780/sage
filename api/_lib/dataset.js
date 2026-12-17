@@ -92,31 +92,75 @@ export function getGeminiApiKey(req, body) {
   return candidate;
 }
 
-export function matchKey(name, aliasesOverride) {
-  const { aliases } = aliasesOverride ? { aliases: aliasesOverride } : loadDatasets();
-  const s = String(name || '').toLowerCase();
+export function normalizeFoodText(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function resolveIngredientKey(name, aliasesOverride, nutritionMapOverride) {
+  const ds = (aliasesOverride && nutritionMapOverride) ? null : loadDatasets();
+  const aliases = aliasesOverride || ds.aliases;
+  const nutritionMap = nutritionMapOverride || ds.nutritionMap;
+  const s = normalizeFoodText(name);
+  if (!s) return null;
+  if (nutritionMap[s]) return s;
   for (const [needle, key] of aliases) {
-    if (s.includes(needle)) return key;
+    const n = normalizeFoodText(needle);
+    if (!n) continue;
+    if (n.length <= 4 && /^[a-z-]+$/.test(n)) {
+      const re = new RegExp(`(?:^|[^a-z])${n}(?:s|es)?(?:$|[^a-z])`);
+      if (re.test(s)) return key;
+    } else if (s.includes(n)) {
+      return key;
+    }
   }
+  return null;
+}
+
+export function matchKey(name, aliasesOverride) {
+  const resolved = resolveIngredientKey(name, aliasesOverride);
+  if (resolved) return resolved;
+  const s = normalizeFoodText(name);
   return s.split(/\s+/)[0].replace(/[^a-z-]/g, '') || 'spice';
 }
 
+const HANDFUL_30G_KEYS = new Set(['nuts', 'walnuts', 'almonds', 'cashews', 'pistachios', 'peanuts']);
+
 export function gramsOf(ing, qOverride, nutritionMapOverride) {
-  const { nutritionMap } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride } : loadDatasets();
-  const key = ing.nk || ing.k || matchKey(ing.n);
-  const info = nutritionMap[key] || { nu: [100, 3, 12, 3, 100, 400] };
-  const n = info.nu || [100, 3, 12, 3, 100, 400];
+  if (!ing) return 0;
   const q = Number(qOverride !== undefined ? qOverride : ing.q) || 0;
+  if (q <= 0) return 0;
   const u = ing.u || 'g';
+  if (qOverride === undefined && Number(ing.exactGrams) > 0 && ing.exactQ === ing.q && ing.exactU === u) {
+    return Number(ing.exactGrams);
+  }
+  const { nutritionMap, aliases } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride, aliases: null } : loadDatasets();
+  const key = ing.nk || (ing.k && nutritionMap[ing.k] ? ing.k : null) || resolveIngredientKey(ing.n, aliases, nutritionMap);
+  const info = (key && nutritionMap[key]) || {};
+  const n = (Array.isArray(ing.customNu) && ing.customNu.length >= 4) ? ing.customNu : (info.nu || [100, 3, 12, 3, 100, 400]);
+  const ug = info.unitGrams || {};
+
   if (u === 'g') return q;
   if (u === 'kg') return q * 1000;
-  if (u === 'ml') return q * (key === 'olive-oil' ? 0.92 : 1);
+  if (u === 'oz') return q * 28.35;
+  if (u === 'lb') return q * 453.6;
+  if (u === 'ml') return q * (key && key.endsWith('-oil') ? 0.92 : key === 'honey' ? 1.42 : 1);
   if (u === 'L') return q * 1000;
+  if (u === 'cup') return q * (ug.cup || 150);
+  if (u === 'tbsp') return q * (ug.tbsp || (key && key.endsWith('-oil') ? 13.6 : key === 'honey' ? 21 : 15));
+  if (u === 'tsp') return q * (ug.tsp || (ug.tbsp ? ug.tbsp / 3 : 5));
   if (u === 'pcs') return q * (n[4] || 100);
-  if (u === 'can') return q * (n[5] || 400);
-  if (u === 'tbsp') return q * (key === 'olive-oil' ? 14 : key === 'honey' ? 21 : 15);
-  if (u === 'tsp') return q * 5;
-  if (u === 'handful') return q * (key === 'nuts' || key === 'walnuts' ? 30 : 15);
+  if (u === 'slice') return q * (ug.slice || 30);
+  if (u === 'clove') return q * 4;
+  if (u === 'scoop') return q * (ug.scoop || 30);
+  if (u === 'can') return q * (n[5] || ug.can || 400);
+  if (u === 'handful') return q * (HANDFUL_30G_KEYS.has(key) ? 30 : 15);
   if (u === 'bunch') return q * 30;
   if (u === 'thumb') return q * 15;
   if (u === 'pack') return q * 250;
@@ -125,13 +169,17 @@ export function gramsOf(ing, qOverride, nutritionMapOverride) {
 }
 
 export function calcRecipeNutrition(recipe, nutritionMapOverride) {
-  const { nutritionMap } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride } : loadDatasets();
+  const { nutritionMap, aliases } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride, aliases: null } : loadDatasets();
   let k = 0; let p = 0; let c = 0; let f = 0;
+  let verifiedCount = 0; let estimatedCount = 0;
   for (const ing of (recipe.ing || [])) {
     if (!ing || (!ing.n && !ing.k)) continue;
-    const key = ing.nk || ing.k || matchKey(ing.n);
-    const info = nutritionMap[key] || { nu: [100, 3, 12, 3, 100, 400] };
-    const n = info.nu || [100, 3, 12, 3, 100, 400];
+    const key = ing.nk || (ing.k && nutritionMap[ing.k] ? ing.k : null) || resolveIngredientKey(ing.n, aliases, nutritionMap);
+    const hasCustom = Array.isArray(ing.customNu) && ing.customNu.length >= 4;
+    const info = (key && nutritionMap[key]) || null;
+    if (hasCustom || info) verifiedCount += 1;
+    else estimatedCount += 1;
+    const n = hasCustom ? ing.customNu : (info?.nu || [100, 3, 12, 3, 100, 400]);
     const g100 = gramsOf(ing, ing.q, nutritionMap) / 100;
     k += g100 * n[0];
     p += g100 * n[1];
@@ -141,23 +189,25 @@ export function calcRecipeNutrition(recipe, nutritionMapOverride) {
   const s = Math.max(1, Number(recipe.serv) || 1);
   return {
     kcal: recipe.kcalOverride > 0 ? Math.round(recipe.kcalOverride) : Math.round(k / s),
-    p: Math.round(p / s),
-    c: Math.round(c / s),
-    f: Math.round(f / s)
+    p: recipe.pOverride > 0 ? Math.round(recipe.pOverride) : Math.round(p / s),
+    c: recipe.cOverride > 0 ? Math.round(recipe.cOverride) : Math.round(c / s),
+    f: recipe.fOverride > 0 ? Math.round(recipe.fOverride) : Math.round(f / s),
+    verifiedCount,
+    estimatedCount
   };
 }
 
 export function calcRecipeCO2(recipe, nutritionMapOverride) {
-  const { nutritionMap } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride } : loadDatasets();
+  const { nutritionMap, aliases } = nutritionMapOverride ? { nutritionMap: nutritionMapOverride, aliases: null } : loadDatasets();
   let totalKgCO2 = 0;
   let totalWaterL = 0;
   for (const ing of (recipe.ing || [])) {
     if (!ing || (!ing.n && !ing.k)) continue;
-    const key = ing.nk || ing.k || matchKey(ing.n);
-    const info = nutritionMap[key] || { co2PerKg: 1.5, waterLPerKg: 1000 };
+    const key = ing.nk || (ing.k && nutritionMap[ing.k] ? ing.k : null) || resolveIngredientKey(ing.n, aliases, nutritionMap);
+    const info = (key && nutritionMap[key]) || { co2PerKg: 1.5, waterLPerKg: 1000 };
     const kg = gramsOf(ing, ing.q, nutritionMap) / 1000;
-    totalKgCO2 += kg * (info.co2PerKg || 1.5);
-    totalWaterL += kg * (info.waterLPerKg || 1000);
+    totalKgCO2 += kg * (info.co2PerKg ?? 1.5);
+    totalWaterL += kg * (info.waterLPerKg ?? 1000);
   }
   const s = Math.max(1, Number(recipe.serv) || 1);
   return {

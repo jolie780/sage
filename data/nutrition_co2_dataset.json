@@ -8,127 +8,2018 @@
     ]
   },
   "aliases": [
-    ["vine leaves", "vine-leaves"],
-    ["warak enab", "vine-leaves"],
-    ["minced beef", "beef"],
-    ["ground beef", "beef"],
-    ["sweet potato", "sweet-potato"],
-    ["sweet potatoes", "sweet-potato"],
-    ["almond milk", "almond-milk"],
-    ["black beans", "black-beans"],
-    ["black bean", "black-beans"],
-    ["pomegranate molasses", "pomegranate"],
-    ["chia seeds", "chia"],
-    ["cooking cream", "cream"],
-    ["heavy cream", "cream"],
-    ["sour cream", "yogurt"],
-    ["salmon fillet", "salmon"],
-    ["coconut milk", "coconut-milk"],
-    ["chopped tomato", "tomato-can"],
-    ["canned tomato", "tomato-can"],
-    ["tomato paste", "tomato-can"],
-    ["tomato sauce", "tomato-can"],
-    ["olive oil", "olive-oil"],
-    ["soy sauce", "soy-sauce"],
-    ["spinach", "spinach"],
-    ["tomato", "tomato"],
-    ["milk", "milk"],
-    ["chicken", "chicken"],
-    ["beef", "beef"],
-    ["lamb", "lamb"],
-    ["kofta", "lamb"],
-    ["salmon", "salmon"],
-    ["tuna", "tuna"],
-    ["shrimp", "shrimp"],
-    ["prawn", "shrimp"],
-    ["tofu", "tofu"],
-    ["mozzarella", "mozzarella"],
-    ["akkawi", "mozzarella"],
-    ["parmesan", "parmesan"],
-    ["mascarpone", "mascarpone"],
-    ["cream", "cream"],
-    ["quinoa", "quinoa"],
-    ["bulgur", "bulgur"],
-    ["couscous", "couscous"],
-    ["avocado", "avocado"],
-    ["broccoli", "broccoli"],
-    ["eggplant", "eggplant"],
-    ["aubergine", "eggplant"],
-    ["zucchini", "zucchini"],
-    ["courgette", "zucchini"],
-    ["mushroom", "mushrooms"],
-    ["chia", "chia"],
-    ["espresso", "coffee"],
-    ["coffee", "coffee"],
-    ["kataifi", "kataifi"],
-    ["kunafa", "kataifi"],
-    ["pomegranate", "pomegranate"],
-    ["yogurt", "yogurt"],
-    ["yoghurt", "yogurt"],
-    ["labneh", "yogurt"],
-    ["egg", "egg"],
-    ["halloumi", "halloumi"],
-    ["feta", "feta"],
-    ["basmati", "rice"],
-    ["rice", "rice"],
-    ["lasagna", "pasta"],
-    ["penne", "pasta"],
-    ["pasta", "pasta"],
-    ["lentil", "lentil"],
-    ["chickpea", "chickpea"],
-    ["coconut", "coconut-milk"],
-    ["onion", "onion"],
-    ["garlic", "garlic"],
-    ["lemon", "lemon"],
-    ["lime", "lemon"],
-    ["carrot", "carrot"],
-    ["pepper", "pepper"],
-    ["coriander", "coriander"],
-    ["parsley", "coriander"],
-    ["basil", "coriander"],
-    ["mint", "mint"],
-    ["herb", "coriander"],
-    ["pita", "pita"],
-    ["bread", "pita"],
-    ["butter", "butter"],
-    ["oil", "olive-oil"],
-    ["peas", "peas"],
-    ["cucumber", "cucumber"],
-    ["potato", "potato"],
-    ["tortilla", "tortilla"],
-    ["soy", "soy-sauce"],
-    ["ginger", "ginger"],
-    ["sugar", "sugar"],
-    ["ladyfinger", "flour"],
-    ["flour", "flour"],
-    ["cocoa", "cocoa"],
-    ["chocolate", "cocoa"],
-    ["honey", "honey"],
-    ["oat", "oats"],
-    ["banana", "banana"],
-    ["apple", "apple"],
-    ["orange", "orange"],
-    ["mango", "mango"],
-    ["date", "dates"],
-    ["tahini", "tahini"],
-    ["walnut", "walnuts"],
-    ["pistachio", "nuts"],
-    ["almond", "nuts"],
-    ["nut", "nuts"],
-    ["berr", "berries"],
-    ["strawberr", "berries"],
-    ["cumin", "spice"],
-    ["turmeric", "spice"],
-    ["paprika", "spice"],
-    ["cinnamon", "spice"],
-    ["cardamom", "spice"],
-    ["oregano", "spice"],
-    ["thyme", "spice"],
-    ["spice", "spice"],
-    ["salt", "spice"],
-    ["masala", "spice"],
-    ["vanilla", "spice"],
-    ["baking", "spice"]
+    [
+      "زبدة الفول السوداني",
+      "peanut-butter"
+    ],
+    [
+      "زبده الفول السوداني",
+      "peanut-butter"
+    ],
+    [
+      "فول سوداني",
+      "peanuts"
+    ],
+    [
+      "زبدة اللوز",
+      "almond-butter"
+    ],
+    [
+      "زبده اللوز",
+      "almond-butter"
+    ],
+    [
+      "ارز مطبوخ",
+      "rice-cooked"
+    ],
+    [
+      "رز مطبوخ",
+      "rice-cooked"
+    ],
+    [
+      "معكرونة مطبوخة",
+      "pasta-cooked"
+    ],
+    [
+      "مكرونة مطبوخة",
+      "pasta-cooked"
+    ],
+    [
+      "باستا مطبوخة",
+      "pasta-cooked"
+    ],
+    [
+      "كينوا مطبوخة",
+      "quinoa-cooked"
+    ],
+    [
+      "عدس مطبوخ",
+      "lentil-cooked"
+    ],
+    [
+      "كسكس مطبوخ",
+      "couscous-cooked"
+    ],
+    [
+      "شوفان مطبوخ",
+      "oats-cooked"
+    ],
+    [
+      "بياض البيض",
+      "egg-white"
+    ],
+    [
+      "بياض بيض",
+      "egg-white"
+    ],
+    [
+      "فخذ دجاج",
+      "chicken-thigh"
+    ],
+    [
+      "افخاذ دجاج",
+      "chicken-thigh"
+    ],
+    [
+      "صدر ديك رومي",
+      "turkey"
+    ],
+    [
+      "ديك رومي",
+      "turkey"
+    ],
+    [
+      "صدر دجاج",
+      "chicken"
+    ],
+    [
+      "صدور دجاج",
+      "chicken"
+    ],
+    [
+      "لحم مفروم",
+      "beef"
+    ],
+    [
+      "لحم بقري",
+      "beef"
+    ],
+    [
+      "ستيك لحم",
+      "steak"
+    ],
+    [
+      "لحم غنم",
+      "lamb"
+    ],
+    [
+      "لحم ضاني",
+      "lamb"
+    ],
+    [
+      "بطاطا حلوة",
+      "sweet-potato"
+    ],
+    [
+      "بطاطا حلوه",
+      "sweet-potato"
+    ],
+    [
+      "زيت زيتون",
+      "olive-oil"
+    ],
+    [
+      "زيت الزيتون",
+      "olive-oil"
+    ],
+    [
+      "زيت جوز الهند",
+      "coconut-oil"
+    ],
+    [
+      "زيت السمسم",
+      "sesame-oil"
+    ],
+    [
+      "زيت سمسم",
+      "sesame-oil"
+    ],
+    [
+      "زيت نباتي",
+      "vegetable-oil"
+    ],
+    [
+      "زيت ذرة",
+      "vegetable-oil"
+    ],
+    [
+      "سمن بلدي",
+      "ghee"
+    ],
+    [
+      "عصير ليمون",
+      "lemon-juice"
+    ],
+    [
+      "عصير الليمون",
+      "lemon-juice"
+    ],
+    [
+      "معجون طماطم",
+      "tomato-paste"
+    ],
+    [
+      "صلصة طماطم",
+      "tomato-can"
+    ],
+    [
+      "طماطم مقطعة",
+      "tomato-can"
+    ],
+    [
+      "طماطم معلبة",
+      "tomato-can"
+    ],
+    [
+      "حليب جوز الهند",
+      "coconut-milk"
+    ],
+    [
+      "حليب اللوز",
+      "almond-milk"
+    ],
+    [
+      "حليب لوز",
+      "almond-milk"
+    ],
+    [
+      "حليب الشوفان",
+      "oat-milk"
+    ],
+    [
+      "حليب شوفان",
+      "oat-milk"
+    ],
+    [
+      "حليب الصويا",
+      "soy-milk"
+    ],
+    [
+      "حليب صويا",
+      "soy-milk"
+    ],
+    [
+      "حليب مكثف",
+      "condensed-milk"
+    ],
+    [
+      "زبادي يوناني",
+      "greek-yogurt"
+    ],
+    [
+      "جبنة كريمية",
+      "cream-cheese"
+    ],
+    [
+      "جبنة قريش",
+      "cottage-cheese"
+    ],
+    [
+      "جبنة شيدر",
+      "cheddar"
+    ],
+    [
+      "جبنة ريكوتا",
+      "ricotta"
+    ],
+    [
+      "جبنة حلوم",
+      "halloumi"
+    ],
+    [
+      "جبنة فيتا",
+      "feta"
+    ],
+    [
+      "جبنة موزاريلا",
+      "mozzarella"
+    ],
+    [
+      "بذور الشيا",
+      "chia"
+    ],
+    [
+      "بذور الكتان",
+      "flaxseed"
+    ],
+    [
+      "بذور دوار الشمس",
+      "sunflower-seeds"
+    ],
+    [
+      "فاصوليا سوداء",
+      "black-beans"
+    ],
+    [
+      "فاصوليا حمراء",
+      "kidney-beans"
+    ],
+    [
+      "فاصوليا بيضاء",
+      "white-beans"
+    ],
+    [
+      "فاصوليا خضراء",
+      "green-beans"
+    ],
+    [
+      "بروتين واي",
+      "whey-protein"
+    ],
+    [
+      "واي بروتين",
+      "whey-protein"
+    ],
+    [
+      "مسحوق بروتين",
+      "whey-protein"
+    ],
+    [
+      "شوكولاتة داكنة",
+      "dark-chocolate"
+    ],
+    [
+      "شوكولاتة بالحليب",
+      "milk-chocolate"
+    ],
+    [
+      "بسكويت سافويار",
+      "ladyfingers"
+    ],
+    [
+      "بف باستري",
+      "puff-pastry"
+    ],
+    [
+      "خبز بريوش",
+      "brioche"
+    ],
+    [
+      "خبز عربي",
+      "pita"
+    ],
+    [
+      "خبز تورتيلا",
+      "tortilla"
+    ],
+    [
+      "خبز توست",
+      "bread"
+    ],
+    [
+      "حب الرمان",
+      "pomegranate-seeds"
+    ],
+    [
+      "دبس رمان",
+      "pomegranate"
+    ],
+    [
+      "دبس الرمان",
+      "pomegranate"
+    ],
+    [
+      "ورق عنب",
+      "vine-leaves"
+    ],
+    [
+      "شراب القيقب",
+      "maple-syrup"
+    ],
+    [
+      "صويا صوص",
+      "soy-sauce"
+    ],
+    [
+      "صلصة صويا",
+      "soy-sauce"
+    ],
+    [
+      "قرع العسل",
+      "butternut-squash"
+    ],
+    [
+      "فلفل اسود",
+      "spice"
+    ],
+    [
+      "فلفل حلو",
+      "pepper"
+    ],
+    [
+      "فلفل رومي",
+      "pepper"
+    ],
+    [
+      "حمص بالطحينة",
+      "hummus"
+    ],
+    [
+      "توت ازرق",
+      "blueberry"
+    ],
+    [
+      "عين جمل",
+      "walnuts"
+    ],
+    [
+      "فستق حلبي",
+      "pistachios"
+    ],
+    [
+      "فستق",
+      "pistachios"
+    ],
+    [
+      "pomegranate molasses",
+      "pomegranate"
+    ],
+    [
+      "pomegranate seeds",
+      "pomegranate-seeds"
+    ],
+    [
+      "pomegranate arils",
+      "pomegranate-seeds"
+    ],
+    [
+      "peanut butter",
+      "peanut-butter"
+    ],
+    [
+      "almond butter",
+      "almond-butter"
+    ],
+    [
+      "almond milk",
+      "almond-milk"
+    ],
+    [
+      "coconut milk",
+      "coconut-milk"
+    ],
+    [
+      "coconut oil",
+      "coconut-oil"
+    ],
+    [
+      "vegetable oil",
+      "vegetable-oil"
+    ],
+    [
+      "canola oil",
+      "vegetable-oil"
+    ],
+    [
+      "sunflower oil",
+      "vegetable-oil"
+    ],
+    [
+      "sesame oil",
+      "sesame-oil"
+    ],
+    [
+      "olive oil",
+      "olive-oil"
+    ],
+    [
+      "oat milk",
+      "oat-milk"
+    ],
+    [
+      "soy milk",
+      "soy-milk"
+    ],
+    [
+      "condensed milk",
+      "condensed-milk"
+    ],
+    [
+      "ice cream",
+      "ice-cream"
+    ],
+    [
+      "sour cream",
+      "yogurt"
+    ],
+    [
+      "heavy cream",
+      "cream"
+    ],
+    [
+      "cooking cream",
+      "cream"
+    ],
+    [
+      "whipping cream",
+      "cream"
+    ],
+    [
+      "cream cheese",
+      "cream-cheese"
+    ],
+    [
+      "cottage cheese",
+      "cottage-cheese"
+    ],
+    [
+      "cheddar cheese",
+      "cheddar"
+    ],
+    [
+      "ricotta cheese",
+      "ricotta"
+    ],
+    [
+      "greek yogurt",
+      "greek-yogurt"
+    ],
+    [
+      "greek yoghurt",
+      "greek-yogurt"
+    ],
+    [
+      "strained yogurt",
+      "greek-yogurt"
+    ],
+    [
+      "cooked rice",
+      "rice-cooked"
+    ],
+    [
+      "steamed rice",
+      "rice-cooked"
+    ],
+    [
+      "boiled rice",
+      "rice-cooked"
+    ],
+    [
+      "cooked pasta",
+      "pasta-cooked"
+    ],
+    [
+      "boiled pasta",
+      "pasta-cooked"
+    ],
+    [
+      "cooked quinoa",
+      "quinoa-cooked"
+    ],
+    [
+      "cooked lentils",
+      "lentil-cooked"
+    ],
+    [
+      "cooked lentil",
+      "lentil-cooked"
+    ],
+    [
+      "cooked couscous",
+      "couscous-cooked"
+    ],
+    [
+      "cooked oats",
+      "oats-cooked"
+    ],
+    [
+      "cooked oatmeal",
+      "oats-cooked"
+    ],
+    [
+      "sweet potato",
+      "sweet-potato"
+    ],
+    [
+      "sweet potatoes",
+      "sweet-potato"
+    ],
+    [
+      "boiled potato",
+      "potato"
+    ],
+    [
+      "mashed potato",
+      "potato"
+    ],
+    [
+      "baked potato",
+      "potato"
+    ],
+    [
+      "roast potato",
+      "potato"
+    ],
+    [
+      "butternut squash",
+      "butternut-squash"
+    ],
+    [
+      "green beans",
+      "green-beans"
+    ],
+    [
+      "black beans",
+      "black-beans"
+    ],
+    [
+      "black bean",
+      "black-beans"
+    ],
+    [
+      "kidney beans",
+      "kidney-beans"
+    ],
+    [
+      "white beans",
+      "white-beans"
+    ],
+    [
+      "cannellini",
+      "white-beans"
+    ],
+    [
+      "chickpeas",
+      "chickpea"
+    ],
+    [
+      "egg white",
+      "egg-white"
+    ],
+    [
+      "egg whites",
+      "egg-white"
+    ],
+    [
+      "chicken thigh",
+      "chicken-thigh"
+    ],
+    [
+      "chicken breast",
+      "chicken"
+    ],
+    [
+      "chicken broth",
+      "broth"
+    ],
+    [
+      "beef broth",
+      "broth"
+    ],
+    [
+      "vegetable broth",
+      "broth"
+    ],
+    [
+      "stock cube",
+      "broth"
+    ],
+    [
+      "minced beef",
+      "beef"
+    ],
+    [
+      "ground beef",
+      "beef"
+    ],
+    [
+      "ground turkey",
+      "turkey"
+    ],
+    [
+      "turkey breast",
+      "turkey"
+    ],
+    [
+      "beef steak",
+      "steak"
+    ],
+    [
+      "sirloin",
+      "steak"
+    ],
+    [
+      "ribeye",
+      "steak"
+    ],
+    [
+      "salmon fillet",
+      "salmon"
+    ],
+    [
+      "white fish",
+      "cod"
+    ],
+    [
+      "whey protein",
+      "whey-protein"
+    ],
+    [
+      "protein powder",
+      "whey-protein"
+    ],
+    [
+      "vine leaves",
+      "vine-leaves"
+    ],
+    [
+      "warak enab",
+      "vine-leaves"
+    ],
+    [
+      "puff pastry",
+      "puff-pastry"
+    ],
+    [
+      "sponge biscuit",
+      "ladyfingers"
+    ],
+    [
+      "ladyfinger",
+      "ladyfingers"
+    ],
+    [
+      "ladyfingers",
+      "ladyfingers"
+    ],
+    [
+      "brioche",
+      "brioche"
+    ],
+    [
+      "dark chocolate",
+      "dark-chocolate"
+    ],
+    [
+      "milk chocolate",
+      "milk-chocolate"
+    ],
+    [
+      "cocoa powder",
+      "cocoa"
+    ],
+    [
+      "baking powder",
+      "baking-powder"
+    ],
+    [
+      "tomato paste",
+      "tomato-paste"
+    ],
+    [
+      "chopped tomato",
+      "tomato-can"
+    ],
+    [
+      "crushed tomato",
+      "tomato-can"
+    ],
+    [
+      "canned tomato",
+      "tomato-can"
+    ],
+    [
+      "tomato sauce",
+      "tomato-can"
+    ],
+    [
+      "passata",
+      "tomato-can"
+    ],
+    [
+      "cherry tomato",
+      "tomato"
+    ],
+    [
+      "sunflower seed",
+      "sunflower-seeds"
+    ],
+    [
+      "flaxseed",
+      "flaxseed"
+    ],
+    [
+      "flax seed",
+      "flaxseed"
+    ],
+    [
+      "sesame seed",
+      "sesame"
+    ],
+    [
+      "chia seed",
+      "chia"
+    ],
+    [
+      "soy sauce",
+      "soy-sauce"
+    ],
+    [
+      "hot sauce",
+      "hot-sauce"
+    ],
+    [
+      "bbq sauce",
+      "bbq-sauce"
+    ],
+    [
+      "barbecue sauce",
+      "bbq-sauce"
+    ],
+    [
+      "maple syrup",
+      "maple-syrup"
+    ],
+    [
+      "lemon juice",
+      "lemon-juice"
+    ],
+    [
+      "lime juice",
+      "lemon-juice"
+    ],
+    [
+      "clotted cream",
+      "qishta"
+    ],
+    [
+      "qishta",
+      "qishta"
+    ],
+    [
+      "water",
+      "water"
+    ],
+    [
+      "ماء",
+      "water"
+    ],
+    [
+      "مياه",
+      "water"
+    ],
+    [
+      "sea salt",
+      "salt"
+    ],
+    [
+      "salt",
+      "salt"
+    ],
+    [
+      "ملح",
+      "salt"
+    ],
+    [
+      "broth",
+      "broth"
+    ],
+    [
+      "stock",
+      "broth"
+    ],
+    [
+      "مرق",
+      "broth"
+    ],
+    [
+      "vinegar",
+      "vinegar"
+    ],
+    [
+      "خل",
+      "vinegar"
+    ],
+    [
+      "mustard",
+      "mustard"
+    ],
+    [
+      "خردل",
+      "mustard"
+    ],
+    [
+      "eggplant",
+      "eggplant"
+    ],
+    [
+      "aubergine",
+      "eggplant"
+    ],
+    [
+      "باذنجان",
+      "eggplant"
+    ],
+    [
+      "peanut",
+      "peanuts"
+    ],
+    [
+      "almond",
+      "almonds"
+    ],
+    [
+      "لوز",
+      "almonds"
+    ],
+    [
+      "cashew",
+      "cashews"
+    ],
+    [
+      "كاجو",
+      "cashews"
+    ],
+    [
+      "pistachio",
+      "pistachios"
+    ],
+    [
+      "walnut",
+      "walnuts"
+    ],
+    [
+      "جوز",
+      "walnuts"
+    ],
+    [
+      "blueberry",
+      "blueberry"
+    ],
+    [
+      "blueberries",
+      "blueberry"
+    ],
+    [
+      "strawberry",
+      "strawberry"
+    ],
+    [
+      "strawberries",
+      "strawberry"
+    ],
+    [
+      "فراوله",
+      "strawberry"
+    ],
+    [
+      "raspberry",
+      "berries"
+    ],
+    [
+      "berries",
+      "berries"
+    ],
+    [
+      "berry",
+      "berries"
+    ],
+    [
+      "توت",
+      "berries"
+    ],
+    [
+      "pomegranate",
+      "pomegranate"
+    ],
+    [
+      "رمان",
+      "pomegranate-seeds"
+    ],
+    [
+      "watermelon",
+      "watermelon"
+    ],
+    [
+      "بطيخ",
+      "watermelon"
+    ],
+    [
+      "pineapple",
+      "pineapple"
+    ],
+    [
+      "اناناس",
+      "pineapple"
+    ],
+    [
+      "grape",
+      "grapes"
+    ],
+    [
+      "عنب",
+      "grapes"
+    ],
+    [
+      "peach",
+      "peach"
+    ],
+    [
+      "خوخ",
+      "peach"
+    ],
+    [
+      "pear",
+      "pear"
+    ],
+    [
+      "كمثري",
+      "pear"
+    ],
+    [
+      "kiwi",
+      "kiwi"
+    ],
+    [
+      "كيوي",
+      "kiwi"
+    ],
+    [
+      "figs",
+      "figs"
+    ],
+    [
+      "fig",
+      "figs"
+    ],
+    [
+      "تين",
+      "figs"
+    ],
+    [
+      "raisin",
+      "raisins"
+    ],
+    [
+      "زبيب",
+      "raisins"
+    ],
+    [
+      "olives",
+      "olives"
+    ],
+    [
+      "olive",
+      "olives"
+    ],
+    [
+      "زيتون",
+      "olives"
+    ],
+    [
+      "breadcrumbs",
+      "breadcrumbs"
+    ],
+    [
+      "بقسماط",
+      "breadcrumbs"
+    ],
+    [
+      "cornstarch",
+      "cornstarch"
+    ],
+    [
+      "cornflour",
+      "cornstarch"
+    ],
+    [
+      "نشا",
+      "cornstarch"
+    ],
+    [
+      "semolina",
+      "semolina"
+    ],
+    [
+      "سميد",
+      "semolina"
+    ],
+    [
+      "noodles",
+      "noodles"
+    ],
+    [
+      "نودلز",
+      "noodles"
+    ],
+    [
+      "vermicelli",
+      "pasta"
+    ],
+    [
+      "شعيريه",
+      "pasta"
+    ],
+    [
+      "شعيرية",
+      "pasta"
+    ],
+    [
+      "lasagna",
+      "pasta"
+    ],
+    [
+      "penne",
+      "pasta"
+    ],
+    [
+      "spaghetti",
+      "pasta"
+    ],
+    [
+      "pappardelle",
+      "pasta"
+    ],
+    [
+      "rigatoni",
+      "pasta"
+    ],
+    [
+      "pasta",
+      "pasta"
+    ],
+    [
+      "مكرونه",
+      "pasta"
+    ],
+    [
+      "معكرونه",
+      "pasta"
+    ],
+    [
+      "باستا",
+      "pasta"
+    ],
+    [
+      "لازانيا",
+      "pasta"
+    ],
+    [
+      "basmati",
+      "rice"
+    ],
+    [
+      "jasmine rice",
+      "rice"
+    ],
+    [
+      "rice",
+      "rice"
+    ],
+    [
+      "ارز",
+      "rice"
+    ],
+    [
+      "رز",
+      "rice"
+    ],
+    [
+      "quinoa",
+      "quinoa"
+    ],
+    [
+      "كينوا",
+      "quinoa"
+    ],
+    [
+      "bulgur",
+      "bulgur"
+    ],
+    [
+      "برغل",
+      "bulgur"
+    ],
+    [
+      "couscous",
+      "couscous"
+    ],
+    [
+      "كسكس",
+      "couscous"
+    ],
+    [
+      "lentil",
+      "lentil"
+    ],
+    [
+      "عدس",
+      "lentil"
+    ],
+    [
+      "hummus",
+      "hummus"
+    ],
+    [
+      "chickpea",
+      "chickpea"
+    ],
+    [
+      "حمص",
+      "chickpea"
+    ],
+    [
+      "edamame",
+      "edamame"
+    ],
+    [
+      "ادامامي",
+      "edamame"
+    ],
+    [
+      "broccoli",
+      "broccoli"
+    ],
+    [
+      "بروكلي",
+      "broccoli"
+    ],
+    [
+      "cauliflower",
+      "cauliflower"
+    ],
+    [
+      "قرنبيط",
+      "cauliflower"
+    ],
+    [
+      "زهره",
+      "cauliflower"
+    ],
+    [
+      "spinach",
+      "spinach"
+    ],
+    [
+      "سبانخ",
+      "spinach"
+    ],
+    [
+      "lettuce",
+      "lettuce"
+    ],
+    [
+      "خس",
+      "lettuce"
+    ],
+    [
+      "cabbage",
+      "cabbage"
+    ],
+    [
+      "ملفوف",
+      "cabbage"
+    ],
+    [
+      "كرنب",
+      "cabbage"
+    ],
+    [
+      "kale",
+      "kale"
+    ],
+    [
+      "كيل",
+      "kale"
+    ],
+    [
+      "celery",
+      "celery"
+    ],
+    [
+      "كرفس",
+      "celery"
+    ],
+    [
+      "asparagus",
+      "asparagus"
+    ],
+    [
+      "هليون",
+      "asparagus"
+    ],
+    [
+      "beetroot",
+      "beetroot"
+    ],
+    [
+      "beets",
+      "beetroot"
+    ],
+    [
+      "شمندر",
+      "beetroot"
+    ],
+    [
+      "بنجر",
+      "beetroot"
+    ],
+    [
+      "pumpkin",
+      "pumpkin"
+    ],
+    [
+      "يقطين",
+      "pumpkin"
+    ],
+    [
+      "قرع",
+      "butternut-squash"
+    ],
+    [
+      "tomato",
+      "tomato"
+    ],
+    [
+      "طماطم",
+      "tomato"
+    ],
+    [
+      "بندوره",
+      "tomato"
+    ],
+    [
+      "potato",
+      "potato"
+    ],
+    [
+      "بطاطس",
+      "potato"
+    ],
+    [
+      "بطاطا",
+      "potato"
+    ],
+    [
+      "carrot",
+      "carrot"
+    ],
+    [
+      "جزر",
+      "carrot"
+    ],
+    [
+      "zucchini",
+      "zucchini"
+    ],
+    [
+      "courgette",
+      "zucchini"
+    ],
+    [
+      "كوسا",
+      "zucchini"
+    ],
+    [
+      "cucumber",
+      "cucumber"
+    ],
+    [
+      "خيار",
+      "cucumber"
+    ],
+    [
+      "onion",
+      "onion"
+    ],
+    [
+      "بصل",
+      "onion"
+    ],
+    [
+      "garlic",
+      "garlic"
+    ],
+    [
+      "ثوم",
+      "garlic"
+    ],
+    [
+      "mushroom",
+      "mushrooms"
+    ],
+    [
+      "فطر",
+      "mushrooms"
+    ],
+    [
+      "مشروم",
+      "mushrooms"
+    ],
+    [
+      "avocado",
+      "avocado"
+    ],
+    [
+      "افوكادو",
+      "avocado"
+    ],
+    [
+      "lemon",
+      "lemon"
+    ],
+    [
+      "lime",
+      "lemon"
+    ],
+    [
+      "ليمون",
+      "lemon"
+    ],
+    [
+      "لومي",
+      "lemon"
+    ],
+    [
+      "pepper",
+      "pepper"
+    ],
+    [
+      "فلفل",
+      "pepper"
+    ],
+    [
+      "corn",
+      "corn"
+    ],
+    [
+      "ذره",
+      "corn"
+    ],
+    [
+      "spinach",
+      "spinach"
+    ],
+    [
+      "chicken",
+      "chicken"
+    ],
+    [
+      "دجاج",
+      "chicken"
+    ],
+    [
+      "turkey",
+      "turkey"
+    ],
+    [
+      "steak",
+      "steak"
+    ],
+    [
+      "beef",
+      "beef"
+    ],
+    [
+      "لحم",
+      "beef"
+    ],
+    [
+      "lamb",
+      "lamb"
+    ],
+    [
+      "kofta",
+      "lamb"
+    ],
+    [
+      "غنم",
+      "lamb"
+    ],
+    [
+      "خروف",
+      "lamb"
+    ],
+    [
+      "salmon",
+      "salmon"
+    ],
+    [
+      "سلمون",
+      "salmon"
+    ],
+    [
+      "tuna",
+      "tuna"
+    ],
+    [
+      "تونه",
+      "tuna"
+    ],
+    [
+      "shrimp",
+      "shrimp"
+    ],
+    [
+      "prawn",
+      "shrimp"
+    ],
+    [
+      "روبيان",
+      "shrimp"
+    ],
+    [
+      "جمبري",
+      "shrimp"
+    ],
+    [
+      "sardine",
+      "sardines"
+    ],
+    [
+      "سردين",
+      "sardines"
+    ],
+    [
+      "cod",
+      "cod"
+    ],
+    [
+      "tilapia",
+      "cod"
+    ],
+    [
+      "fish",
+      "cod"
+    ],
+    [
+      "سمك",
+      "cod"
+    ],
+    [
+      "tempeh",
+      "tempeh"
+    ],
+    [
+      "tofu",
+      "tofu"
+    ],
+    [
+      "توفو",
+      "tofu"
+    ],
+    [
+      "cheddar",
+      "cheddar"
+    ],
+    [
+      "شيدر",
+      "cheddar"
+    ],
+    [
+      "mozzarella",
+      "mozzarella"
+    ],
+    [
+      "akkawi",
+      "mozzarella"
+    ],
+    [
+      "موزاريلا",
+      "mozzarella"
+    ],
+    [
+      "عكاوي",
+      "mozzarella"
+    ],
+    [
+      "parmesan",
+      "parmesan"
+    ],
+    [
+      "بارميزان",
+      "parmesan"
+    ],
+    [
+      "mascarpone",
+      "mascarpone"
+    ],
+    [
+      "ماسكاربوني",
+      "mascarpone"
+    ],
+    [
+      "halloumi",
+      "halloumi"
+    ],
+    [
+      "حلوم",
+      "halloumi"
+    ],
+    [
+      "feta",
+      "feta"
+    ],
+    [
+      "فيتا",
+      "feta"
+    ],
+    [
+      "ricotta",
+      "ricotta"
+    ],
+    [
+      "ريكوتا",
+      "ricotta"
+    ],
+    [
+      "yogurt",
+      "yogurt"
+    ],
+    [
+      "yoghurt",
+      "yogurt"
+    ],
+    [
+      "labneh",
+      "yogurt"
+    ],
+    [
+      "زبادي",
+      "yogurt"
+    ],
+    [
+      "لبنه",
+      "yogurt"
+    ],
+    [
+      "لبن",
+      "yogurt"
+    ],
+    [
+      "milk",
+      "milk"
+    ],
+    [
+      "حليب",
+      "milk"
+    ],
+    [
+      "cream",
+      "cream"
+    ],
+    [
+      "كريمه",
+      "cream"
+    ],
+    [
+      "ghee",
+      "ghee"
+    ],
+    [
+      "سمن",
+      "ghee"
+    ],
+    [
+      "butter",
+      "butter"
+    ],
+    [
+      "زبده",
+      "butter"
+    ],
+    [
+      "egg",
+      "egg"
+    ],
+    [
+      "eggs",
+      "egg"
+    ],
+    [
+      "بيض",
+      "egg"
+    ],
+    [
+      "pita",
+      "pita"
+    ],
+    [
+      "tortilla",
+      "tortilla"
+    ],
+    [
+      "bread",
+      "bread"
+    ],
+    [
+      "toast",
+      "bread"
+    ],
+    [
+      "خبز",
+      "bread"
+    ],
+    [
+      "توست",
+      "bread"
+    ],
+    [
+      "kataifi",
+      "kataifi"
+    ],
+    [
+      "kunafa",
+      "kataifi"
+    ],
+    [
+      "كنافه",
+      "kataifi"
+    ],
+    [
+      "mayonnaise",
+      "mayonnaise"
+    ],
+    [
+      "mayo",
+      "mayonnaise"
+    ],
+    [
+      "مايونيز",
+      "mayonnaise"
+    ],
+    [
+      "ketchup",
+      "ketchup"
+    ],
+    [
+      "كاتشب",
+      "ketchup"
+    ],
+    [
+      "pesto",
+      "pesto"
+    ],
+    [
+      "بيستو",
+      "pesto"
+    ],
+    [
+      "tahini",
+      "tahini"
+    ],
+    [
+      "طحينه",
+      "tahini"
+    ],
+    [
+      "oil",
+      "olive-oil"
+    ],
+    [
+      "زيت",
+      "olive-oil"
+    ],
+    [
+      "peas",
+      "peas"
+    ],
+    [
+      "pea",
+      "peas"
+    ],
+    [
+      "بازلاء",
+      "peas"
+    ],
+    [
+      "coriander",
+      "coriander"
+    ],
+    [
+      "cilantro",
+      "coriander"
+    ],
+    [
+      "parsley",
+      "coriander"
+    ],
+    [
+      "basil",
+      "coriander"
+    ],
+    [
+      "كزبره",
+      "coriander"
+    ],
+    [
+      "بقدونس",
+      "coriander"
+    ],
+    [
+      "ريحان",
+      "coriander"
+    ],
+    [
+      "mint",
+      "mint"
+    ],
+    [
+      "نعناع",
+      "mint"
+    ],
+    [
+      "ginger",
+      "ginger"
+    ],
+    [
+      "زنجبيل",
+      "ginger"
+    ],
+    [
+      "sugar",
+      "sugar"
+    ],
+    [
+      "سكر",
+      "sugar"
+    ],
+    [
+      "flour",
+      "flour"
+    ],
+    [
+      "دقيق",
+      "flour"
+    ],
+    [
+      "طحين",
+      "flour"
+    ],
+    [
+      "chocolate",
+      "dark-chocolate"
+    ],
+    [
+      "cocoa",
+      "cocoa"
+    ],
+    [
+      "كاكاو",
+      "cocoa"
+    ],
+    [
+      "شوكولاته",
+      "dark-chocolate"
+    ],
+    [
+      "honey",
+      "honey"
+    ],
+    [
+      "عسل",
+      "honey"
+    ],
+    [
+      "jam",
+      "jam"
+    ],
+    [
+      "مربي",
+      "jam"
+    ],
+    [
+      "oats",
+      "oats"
+    ],
+    [
+      "oat",
+      "oats"
+    ],
+    [
+      "شوفان",
+      "oats"
+    ],
+    [
+      "banana",
+      "banana"
+    ],
+    [
+      "موز",
+      "banana"
+    ],
+    [
+      "apple",
+      "apple"
+    ],
+    [
+      "تفاح",
+      "apple"
+    ],
+    [
+      "orange",
+      "orange"
+    ],
+    [
+      "برتقال",
+      "orange"
+    ],
+    [
+      "mango",
+      "mango"
+    ],
+    [
+      "مانجو",
+      "mango"
+    ],
+    [
+      "dates",
+      "dates"
+    ],
+    [
+      "date",
+      "dates"
+    ],
+    [
+      "تمر",
+      "dates"
+    ],
+    [
+      "espresso",
+      "coffee"
+    ],
+    [
+      "coffee",
+      "coffee"
+    ],
+    [
+      "قهوه",
+      "coffee"
+    ],
+    [
+      "اسبريسو",
+      "coffee"
+    ],
+    [
+      "sesame",
+      "sesame"
+    ],
+    [
+      "سمسم",
+      "sesame"
+    ],
+    [
+      "chia",
+      "chia"
+    ],
+    [
+      "شيا",
+      "chia"
+    ],
+    [
+      "nuts",
+      "nuts"
+    ],
+    [
+      "nut",
+      "nuts"
+    ],
+    [
+      "مكسرات",
+      "nuts"
+    ],
+    [
+      "soy",
+      "soy-sauce"
+    ],
+    [
+      "صويا",
+      "soy-sauce"
+    ],
+    [
+      "herb",
+      "coriander"
+    ],
+    [
+      "cumin",
+      "spice"
+    ],
+    [
+      "turmeric",
+      "spice"
+    ],
+    [
+      "paprika",
+      "spice"
+    ],
+    [
+      "cinnamon",
+      "spice"
+    ],
+    [
+      "cardamom",
+      "spice"
+    ],
+    [
+      "oregano",
+      "spice"
+    ],
+    [
+      "thyme",
+      "spice"
+    ],
+    [
+      "masala",
+      "spice"
+    ],
+    [
+      "vanilla",
+      "spice"
+    ],
+    [
+      "nutmeg",
+      "spice"
+    ],
+    [
+      "sumac",
+      "spice"
+    ],
+    [
+      "saffron",
+      "spice"
+    ],
+    [
+      "allspice",
+      "spice"
+    ],
+    [
+      "spice",
+      "spice"
+    ],
+    [
+      "بهارات",
+      "spice"
+    ],
+    [
+      "كمون",
+      "spice"
+    ],
+    [
+      "قرفه",
+      "spice"
+    ],
+    [
+      "هيل",
+      "spice"
+    ],
+    [
+      "كركم",
+      "spice"
+    ],
+    [
+      "بابريكا",
+      "spice"
+    ]
   ],
   "ingredients": {
     "chicken": {
@@ -137,7 +2028,14 @@
       "emoji": "🍗",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [120, 22.5, 0, 2.6, 150, 0],
+      "nu": [
+        120,
+        22.5,
+        0,
+        2.6,
+        150,
+        0
+      ],
       "shelfDays": 2,
       "co2PerKg": 9.9,
       "waterLPerKg": 4325,
@@ -146,7 +2044,10 @@
       "tip": "1-2 days in the fridge. Freeze today if you will not cook it by then.",
       "tipAr": "يوم إلى يومين في الثلاجة. جمّده اليوم إن لن تطبخه.",
       "sub": "chickpeas or lentils for a vegetarian swap",
-      "subAr": "حمص أو عدس كبديل نباتي"
+      "subAr": "حمص أو عدس كبديل نباتي",
+      "unitGrams": {
+        "cup": 140
+      }
     },
     "beef": {
       "name": "Minced beef",
@@ -154,16 +2055,26 @@
       "emoji": "🥩",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [250, 26, 0, 15, 150, 0],
+      "nu": [
+        250,
+        26,
+        0,
+        15,
+        150,
+        0
+      ],
       "shelfDays": 2,
-      "co2PerKg": 60.0,
+      "co2PerKg": 60,
       "waterLPerKg": 15415,
       "gpc": 225,
       "aedPerKg": 49,
       "tip": "Keep coldest on the bottom shelf and cook within 2 days, or freeze flat in a zip bag.",
       "tipAr": "احفظه في أبرد رف بالثلاجة واطبخه خلال يومين أو جمّده مسطّحاً.",
       "sub": "minced lamb, ground turkey, or brown lentils for a plant swap",
-      "subAr": "لحم غنم مفروم أو عدس بني لبديل نباتي"
+      "subAr": "لحم غنم مفروم أو عدس بني لبديل نباتي",
+      "unitGrams": {
+        "cup": 140
+      }
     },
     "lamb": {
       "name": "Minced lamb",
@@ -171,7 +2082,14 @@
       "emoji": "🍖",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [282, 24.7, 0, 19.6, 150, 0],
+      "nu": [
+        282,
+        24.7,
+        0,
+        19.6,
+        150,
+        0
+      ],
       "shelfDays": 2,
       "co2PerKg": 39.7,
       "waterLPerKg": 10412,
@@ -188,7 +2106,14 @@
       "emoji": "🐟",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [208, 20, 0, 13, 160, 0],
+      "nu": [
+        208,
+        20,
+        0,
+        13,
+        160,
+        0
+      ],
       "shelfDays": 2,
       "co2PerKg": 13.6,
       "waterLPerKg": 2000,
@@ -197,7 +2122,10 @@
       "tip": "Pat dry, wrap tightly, and store over ice on the bottom shelf; cook within 2 days.",
       "tipAr": "جفّفه بورق مطبخ ولفّه بإحكام في الرف السفلي واطبخه خلال يومين.",
       "sub": "trout, sea bass, or marinated tofu fillets",
-      "subAr": "سمك سيباس أو تروت أو فيليه توفو متبّل"
+      "subAr": "سمك سيباس أو تروت أو فيليه توفو متبّل",
+      "unitGrams": {
+        "cup": 150
+      }
     },
     "tuna": {
       "name": "Canned tuna",
@@ -205,7 +2133,14 @@
       "emoji": "🐟",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [116, 25.5, 0, 0.8, 0, 160],
+      "nu": [
+        116,
+        25.5,
+        0,
+        0.8,
+        0,
+        160
+      ],
       "shelfDays": 730,
       "co2PerKg": 6.1,
       "waterLPerKg": 1800,
@@ -214,7 +2149,11 @@
       "tip": "Opened tuna must move to a glass airtight box in the fridge and be eaten within 3 days.",
       "tipAr": "بعد فتح العلبة انقلها لوعاء زجاجي محكم بالثلاجة وتُستهلك خلال ٣ أيام.",
       "sub": "crushed chickpeas with nori or flaked poached salmon",
-      "subAr": "حمص مهروس أو سلمون مطهو على البخار"
+      "subAr": "حمص مهروس أو سلمون مطهو على البخار",
+      "unitGrams": {
+        "can": 140,
+        "cup": 150
+      }
     },
     "shrimp": {
       "name": "Shrimp",
@@ -222,7 +2161,14 @@
       "emoji": "🍤",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [99, 24, 0.2, 0.3, 15, 0],
+      "nu": [
+        99,
+        24,
+        0.2,
+        0.3,
+        15,
+        0
+      ],
       "shelfDays": 2,
       "co2PerKg": 26.9,
       "waterLPerKg": 3515,
@@ -239,7 +2185,14 @@
       "emoji": "🧈",
       "cat": "Protein",
       "loc": "Fridge",
-      "nu": [144, 15.8, 2.8, 8.7, 250, 0],
+      "nu": [
+        144,
+        15.8,
+        2.8,
+        8.7,
+        250,
+        0
+      ],
       "shelfDays": 7,
       "co2PerKg": 3.2,
       "waterLPerKg": 2145,
@@ -256,14 +2209,25 @@
       "emoji": "🍚",
       "cat": "Grains & Pasta",
       "loc": "Fridge",
-      "nu": [130, 2.7, 28, 0.3, 0, 0],
+      "nu": [
+        130,
+        2.7,
+        28,
+        0.3,
+        0,
+        0
+      ],
       "shelfDays": 2,
       "co2PerKg": 2.2,
       "waterLPerKg": 1250,
       "gpc": 160,
       "aedPerKg": 10,
       "tip": "Cool quickly and refrigerate within 1 hour; reheat piping hot only once.",
-      "tipAr": "برّده سريعاً وأدخله الثلاجة خلال ساعة وسخّنه جيداً مرة واحدة فقط."
+      "tipAr": "برّده سريعاً وأدخله الثلاجة خلال ساعة وسخّنه جيداً مرة واحدة فقط.",
+      "unitGrams": {
+        "cup": 158,
+        "tbsp": 10
+      }
     },
     "rice": {
       "name": "Basmati rice",
@@ -271,7 +2235,14 @@
       "emoji": "🍚",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [365, 7, 80, 0.6, 0, 0],
+      "nu": [
+        365,
+        7,
+        80,
+        0.6,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 4.45,
       "waterLPerKg": 2497,
@@ -280,7 +2251,11 @@
       "tip": "Airtight, cool, dark. Cooked rice: fridge 1 day, reheat once.",
       "tipAr": "محكم الإغلاق، بارد ومظلم. المطبوخ: يوم بالثلاجة وتسخين واحد.",
       "sub": "pasta or lentils — adjust liquid and time",
-      "subAr": "معكرونة أو عدس مع ضبط السائل والوقت"
+      "subAr": "معكرونة أو عدس مع ضبط السائل والوقت",
+      "unitGrams": {
+        "cup": 190,
+        "tbsp": 12
+      }
     },
     "pasta": {
       "name": "Penne pasta",
@@ -288,14 +2263,25 @@
       "emoji": "🍝",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [371, 13, 75, 1.5, 0, 0],
+      "nu": [
+        371,
+        13,
+        75,
+        1.5,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.57,
       "waterLPerKg": 1849,
       "gpc": 100,
       "aedPerKg": 14.5,
       "tip": "Airtight, away from steam. Cooked pasta keeps 3 days.",
-      "tipAr": "محكم بعيداً عن البخار. المطبوخة تبقى ٣ أيام."
+      "tipAr": "محكم بعيداً عن البخار. المطبوخة تبقى ٣ أيام.",
+      "unitGrams": {
+        "cup": 100,
+        "tbsp": 7
+      }
     },
     "bulgur": {
       "name": "Fine bulgur",
@@ -303,7 +2289,14 @@
       "emoji": "🌾",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [342, 12.3, 75.9, 1.3, 0, 0],
+      "nu": [
+        342,
+        12.3,
+        75.9,
+        1.3,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.4,
       "waterLPerKg": 1827,
@@ -312,7 +2305,11 @@
       "tip": "Store in an airtight jar in a cool cupboard up to a year.",
       "tipAr": "احفظه في برطمان محكم في خزانة باردة حتى سنة.",
       "sub": "quinoa, couscous, or short-grain brown rice",
-      "subAr": "كينوا أو كسكس أو أرز بني"
+      "subAr": "كينوا أو كسكس أو أرز بني",
+      "unitGrams": {
+        "cup": 170,
+        "tbsp": 11
+      }
     },
     "couscous": {
       "name": "Couscous",
@@ -320,7 +2317,14 @@
       "emoji": "🌾",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [376, 12.8, 77.4, 0.6, 0, 0],
+      "nu": [
+        376,
+        12.8,
+        77.4,
+        0.6,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.5,
       "waterLPerKg": 1849,
@@ -329,7 +2333,11 @@
       "tip": "Keep dry and sealed away from kitchen humidity.",
       "tipAr": "احفظه جافاً ومحكماً بعيداً عن رطوبة المطبخ.",
       "sub": "bulgur wheat or quinoa",
-      "subAr": "برغل أو كينوا"
+      "subAr": "برغل أو كينوا",
+      "unitGrams": {
+        "cup": 173,
+        "tbsp": 11
+      }
     },
     "lentil": {
       "name": "Red lentils",
@@ -337,14 +2345,25 @@
       "emoji": "🫘",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [352, 24, 63, 1, 0, 0],
+      "nu": [
+        352,
+        24,
+        63,
+        1,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 0.9,
       "waterLPerKg": 4055,
       "gpc": 200,
       "aedPerKg": 16,
       "tip": "Airtight up to a year. Cooked lentils freeze flat and fast.",
-      "tipAr": "محكم حتى سنة. المطبوخ يتجمّد مسطّحاً بسرعة."
+      "tipAr": "محكم حتى سنة. المطبوخ يتجمّد مسطّحاً بسرعة.",
+      "unitGrams": {
+        "cup": 192,
+        "tbsp": 12
+      }
     },
     "chickpea": {
       "name": "Chickpeas (canned)",
@@ -352,14 +2371,25 @@
       "emoji": "🥫",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [164, 8.9, 27, 2.6, 0, 240],
+      "nu": [
+        164,
+        8.9,
+        27,
+        2.6,
+        0,
+        240
+      ],
       "shelfDays": 540,
       "co2PerKg": 0.8,
       "waterLPerKg": 4177,
       "gpc": 164,
       "aedPerKg": 11,
       "tip": "Opened can: glass box with their liquid, fridge 3-4 days.",
-      "tipAr": "بعد الفتح: علبة زجاجية بسائله، ٣-٤ أيام."
+      "tipAr": "بعد الفتح: علبة زجاجية بسائله، ٣-٤ أيام.",
+      "unitGrams": {
+        "cup": 164,
+        "tbsp": 10
+      }
     },
     "black-beans": {
       "name": "Black beans (canned)",
@@ -367,7 +2397,14 @@
       "emoji": "🫘",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [132, 8.9, 23.7, 0.5, 0, 240],
+      "nu": [
+        132,
+        8.9,
+        23.7,
+        0.5,
+        0,
+        240
+      ],
       "shelfDays": 540,
       "co2PerKg": 0.85,
       "waterLPerKg": 4000,
@@ -376,7 +2413,11 @@
       "tip": "Transfer unused beans with brine to a sealed glass jar; keeps 4 days refrigerated.",
       "tipAr": "انقل الفاصوليا المتبقية لوعاء زجاجي محكم بالثلاجة حتى ٤ أيام.",
       "sub": "kidney beans, pinto beans, or chickpeas",
-      "subAr": "فاصوليا حمراء أو حمص"
+      "subAr": "فاصوليا حمراء أو حمص",
+      "unitGrams": {
+        "cup": 172,
+        "tbsp": 11
+      }
     },
     "tomato-can": {
       "name": "Chopped tomatoes (can)",
@@ -384,14 +2425,24 @@
       "emoji": "🥫",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [32, 1.6, 7, 0.3, 0, 400],
+      "nu": [
+        32,
+        1.6,
+        7,
+        0.3,
+        0,
+        400
+      ],
       "shelfDays": 540,
       "co2PerKg": 1.4,
       "waterLPerKg": 214,
       "gpc": 240,
       "aedPerKg": 9.5,
       "tip": "Opened: glass container, fridge 3-4 days, or freeze in cubes.",
-      "tipAr": "بعد الفتح: وعاء زجاجي ٣-٤ أيام أو جمّده مكعبات."
+      "tipAr": "بعد الفتح: وعاء زجاجي ٣-٤ أيام أو جمّده مكعبات.",
+      "unitGrams": {
+        "cup": 240
+      }
     },
     "coconut-milk": {
       "name": "Coconut milk (can)",
@@ -399,7 +2450,14 @@
       "emoji": "🥥",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [230, 2.3, 6, 24, 0, 400],
+      "nu": [
+        230,
+        2.3,
+        6,
+        24,
+        0,
+        400
+      ],
       "shelfDays": 540,
       "co2PerKg": 1.8,
       "waterLPerKg": 2687,
@@ -408,7 +2466,10 @@
       "tip": "Opened: sealed box, fridge 3 days, or freeze in cubes.",
       "tipAr": "بعد الفتح: علبة محكمة ٣ أيام أو مكعبات بالفريزر.",
       "sub": "milk plus a teaspoon of butter",
-      "subAr": "حليب مع ملعقة صغيرة زبدة"
+      "subAr": "حليب مع ملعقة صغيرة زبدة",
+      "unitGrams": {
+        "cup": 240
+      }
     },
     "onion": {
       "name": "Onions",
@@ -416,14 +2477,24 @@
       "emoji": "🧅",
       "cat": "Produce",
       "loc": "Pantry",
-      "nu": [40, 1.1, 9, 0.1, 110, 0],
+      "nu": [
+        40,
+        1.1,
+        9,
+        0.1,
+        110,
+        0
+      ],
       "shelfDays": 21,
       "co2PerKg": 0.5,
       "waterLPerKg": 272,
       "gpc": 160,
       "aedPerKg": 5.5,
       "tip": "Cool, dark, ventilated, away from potatoes.",
-      "tipAr": "بارد ومظلم وجيد التهوية، بعيداً عن البطاطس."
+      "tipAr": "بارد ومظلم وجيد التهوية، بعيداً عن البطاطس.",
+      "unitGrams": {
+        "cup": 160
+      }
     },
     "garlic": {
       "name": "Garlic bulb",
@@ -431,7 +2502,14 @@
       "emoji": "🧄",
       "cat": "Produce",
       "loc": "Pantry",
-      "nu": [149, 6.4, 33, 0.5, 4, 0],
+      "nu": [
+        149,
+        6.4,
+        33,
+        0.5,
+        4,
+        0
+      ],
       "shelfDays": 60,
       "co2PerKg": 0.6,
       "waterLPerKg": 589,
@@ -446,7 +2524,14 @@
       "emoji": "🍋",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [29, 1.1, 9, 0.3, 60, 0],
+      "nu": [
+        29,
+        1.1,
+        9,
+        0.3,
+        60,
+        0
+      ],
       "shelfDays": 14,
       "co2PerKg": 0.39,
       "waterLPerKg": 642,
@@ -463,14 +2548,24 @@
       "emoji": "🥕",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [41, 0.9, 10, 0.2, 61, 0],
+      "nu": [
+        41,
+        0.9,
+        10,
+        0.2,
+        61,
+        0
+      ],
       "shelfDays": 14,
       "co2PerKg": 0.43,
       "waterLPerKg": 195,
       "gpc": 110,
       "aedPerKg": 7.5,
       "tip": "Remove tops, store in a box of water in the fridge.",
-      "tipAr": "أزل العروش واحفظه بعلبة ماء في الثلاجة."
+      "tipAr": "أزل العروش واحفظه بعلبة ماء في الثلاجة.",
+      "unitGrams": {
+        "cup": 128
+      }
     },
     "pepper": {
       "name": "Bell peppers",
@@ -478,14 +2573,24 @@
       "emoji": "🫑",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [26, 1, 6, 0.3, 120, 0],
+      "nu": [
+        26,
+        1,
+        6,
+        0.3,
+        120,
+        0
+      ],
       "shelfDays": 7,
       "co2PerKg": 1.1,
       "waterLPerKg": 379,
       "gpc": 150,
       "aedPerKg": 12,
       "tip": "Crisper drawer, unwashed. Wrinkled ones are perfect roasted.",
-      "tipAr": "درج الخضار دون غسل. المتغضّن ممتاز للشوي."
+      "tipAr": "درج الخضار دون غسل. المتغضّن ممتاز للشوي.",
+      "unitGrams": {
+        "cup": 149
+      }
     },
     "tomato": {
       "name": "Tomatoes",
@@ -493,7 +2598,14 @@
       "emoji": "🍅",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [18, 0.9, 3.9, 0.2, 120, 0],
+      "nu": [
+        18,
+        0.9,
+        3.9,
+        0.2,
+        120,
+        0
+      ],
       "shelfDays": 5,
       "co2PerKg": 2.09,
       "waterLPerKg": 214,
@@ -502,7 +2614,10 @@
       "tip": "Store stem-side down at room temperature away from sunlight; refrigerate only when very ripe.",
       "tipAr": "احفظها مقلوبة بحرارة الغرفة بعيداً عن الشمس؛ وبالثلاجة فقط عند النضج التام.",
       "sub": "half a can of chopped tomatoes for every 2 fresh",
-      "subAr": "نصف علبة طماطم مقطعة بدل حبتين طازجتين"
+      "subAr": "نصف علبة طماطم مقطعة بدل حبتين طازجتين",
+      "unitGrams": {
+        "cup": 180
+      }
     },
     "spinach": {
       "name": "Baby spinach",
@@ -510,14 +2625,24 @@
       "emoji": "🥬",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [23, 2.9, 3.6, 0.4, 0, 0],
+      "nu": [
+        23,
+        2.9,
+        3.6,
+        0.4,
+        0,
+        0
+      ],
       "shelfDays": 3,
       "co2PerKg": 0.7,
       "waterLPerKg": 292,
       "gpc": 30,
       "aedPerKg": 28,
       "tip": "Sealed box with a paper towel, unwashed. Freeze wilting leaves for soups.",
-      "tipAr": "علبة محكمة مع منديل ورقي، دون غسل. جمّد الأوراق الذابلة للشوربات."
+      "tipAr": "علبة محكمة مع منديل ورقي، دون غسل. جمّد الأوراق الذابلة للشوربات.",
+      "unitGrams": {
+        "cup": 30
+      }
     },
     "eggplant": {
       "name": "Eggplant",
@@ -525,7 +2650,14 @@
       "emoji": "🍆",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [25, 1, 5.9, 0.2, 250, 0],
+      "nu": [
+        25,
+        1,
+        5.9,
+        0.2,
+        250,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.9,
       "waterLPerKg": 362,
@@ -534,7 +2666,10 @@
       "tip": "Keep in the crisper unwashed and cook while skin is taut and glossy.",
       "tipAr": "احفظه في درج الخضار دون غسل واطبخه وهو متماسك اللمعة.",
       "sub": "zucchini or roasted mushrooms",
-      "subAr": "كوسا أو فطر مشوي"
+      "subAr": "كوسا أو فطر مشوي",
+      "unitGrams": {
+        "cup": 82
+      }
     },
     "zucchini": {
       "name": "Zucchini",
@@ -542,7 +2677,14 @@
       "emoji": "🥒",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [17, 1.2, 3.1, 0.3, 180, 0],
+      "nu": [
+        17,
+        1.2,
+        3.1,
+        0.3,
+        180,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.65,
       "waterLPerKg": 353,
@@ -551,7 +2693,10 @@
       "tip": "Store unwashed in a breathable paper bag inside the fridge crisper.",
       "tipAr": "احفظها دون غسل في كيس ورقي جيد التهوية بالثلاجة.",
       "sub": "bell pepper, asparagus, or yellow squash",
-      "subAr": "فلفل حلو أو هليون"
+      "subAr": "فلفل حلو أو هليون",
+      "unitGrams": {
+        "cup": 124
+      }
     },
     "mushrooms": {
       "name": "Mushrooms",
@@ -559,7 +2704,14 @@
       "emoji": "🍄",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [22, 3.1, 3.3, 0.3, 20, 0],
+      "nu": [
+        22,
+        3.1,
+        3.3,
+        0.3,
+        20,
+        0
+      ],
       "shelfDays": 5,
       "co2PerKg": 0.9,
       "waterLPerKg": 450,
@@ -568,7 +2720,10 @@
       "tip": "Never seal mushrooms in wet plastic; store in a paper bag with a dry towel.",
       "tipAr": "لا تحكم إغلاقها بالبلاستيك؛ احفظها بكيس ورقي جاف داخل الثلاجة.",
       "sub": "eggplant or chopped zucchini",
-      "subAr": "باذنجان أو كوسا مقطّعة"
+      "subAr": "باذنجان أو كوسا مقطّعة",
+      "unitGrams": {
+        "cup": 70
+      }
     },
     "sweet-potato": {
       "name": "Sweet potatoes",
@@ -576,7 +2731,14 @@
       "emoji": "🍠",
       "cat": "Produce",
       "loc": "Pantry",
-      "nu": [86, 1.6, 20.1, 0.1, 180, 0],
+      "nu": [
+        86,
+        1.6,
+        20.1,
+        0.1,
+        180,
+        0
+      ],
       "shelfDays": 28,
       "co2PerKg": 0.45,
       "waterLPerKg": 383,
@@ -585,7 +2747,10 @@
       "tip": "Keep dark, cool and airy in a pantry basket; never refrigerate raw sweet potatoes.",
       "tipAr": "في سلة مظلمة باردة وجيدة التهوية؛ لا تضعها في الثلاجة وهي نيئة.",
       "sub": "regular potatoes or butternut squash",
-      "subAr": "بطاطس عادية أو قرع عسلي"
+      "subAr": "بطاطس عادية أو قرع عسلي",
+      "unitGrams": {
+        "cup": 133
+      }
     },
     "milk": {
       "name": "Fresh milk",
@@ -593,7 +2758,14 @@
       "emoji": "🥛",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [61, 3.2, 4.8, 3.3, 0, 0],
+      "nu": [
+        61,
+        3.2,
+        4.8,
+        3.3,
+        0,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 3.15,
       "waterLPerKg": 628,
@@ -602,7 +2774,11 @@
       "tip": "Middle shelf, not the door. Freeze in portions up to 1 month.",
       "tipAr": "الرف الأوسط وليس الباب. جمّده بحصص حتى شهر.",
       "sub": "coconut milk in curries, or oat/almond milk 1:1",
-      "subAr": "حليب جوز الهند في الكاري أو حليب لوز/شوفان ١:١"
+      "subAr": "حليب جوز الهند في الكاري أو حليب لوز/شوفان ١:١",
+      "unitGrams": {
+        "cup": 244,
+        "tbsp": 15
+      }
     },
     "almond-milk": {
       "name": "Unsweetened almond milk",
@@ -610,7 +2786,14 @@
       "emoji": "🥛",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [15, 0.6, 0.6, 1.1, 0, 0],
+      "nu": [
+        15,
+        0.6,
+        0.6,
+        1.1,
+        0,
+        0
+      ],
       "shelfDays": 7,
       "co2PerKg": 0.7,
       "waterLPerKg": 371,
@@ -619,7 +2802,11 @@
       "tip": "Unopened shelf-stable cartons keep for months; once opened keep sealed in the fridge 7 days.",
       "tipAr": "العبوة المغلقة تُحفظ بخزانة باردة، وبعد الفتح بالثلاجة حتى ٧ أيام.",
       "sub": "oat milk, coconut milk, or dairy milk",
-      "subAr": "حليب شوفان أو حليب جوز الهند أو حليب عادي"
+      "subAr": "حليب شوفان أو حليب جوز الهند أو حليب عادي",
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15
+      }
     },
     "yogurt": {
       "name": "Greek yogurt",
@@ -627,7 +2814,14 @@
       "emoji": "🥣",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [97, 9, 3.9, 5, 0, 0],
+      "nu": [
+        97,
+        9,
+        3.9,
+        5,
+        0,
+        0
+      ],
       "shelfDays": 10,
       "co2PerKg": 2.9,
       "waterLPerKg": 650,
@@ -636,7 +2830,11 @@
       "tip": "Often keeps a week past its date; trust smell and look.",
       "tipAr": "غالباً يبقى أسبوعاً بعد التاريخ؛ اعتمد على الرائحة والمظهر.",
       "sub": "sour cream, or coconut yogurt for dairy-free",
-      "subAr": "قشدة حامضة أو زبادي جوز الهند"
+      "subAr": "قشدة حامضة أو زبادي جوز الهند",
+      "unitGrams": {
+        "cup": 245,
+        "tbsp": 15
+      }
     },
     "egg": {
       "name": "Eggs",
@@ -644,7 +2842,14 @@
       "emoji": "🥚",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [143, 12.6, 0.7, 9.5, 50, 0],
+      "nu": [
+        143,
+        12.6,
+        0.7,
+        9.5,
+        50,
+        0
+      ],
       "shelfDays": 21,
       "co2PerKg": 4.67,
       "waterLPerKg": 3265,
@@ -661,7 +2866,14 @@
       "emoji": "🧀",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [321, 25, 2.6, 24, 0, 0],
+      "nu": [
+        321,
+        25,
+        2.6,
+        24,
+        0,
+        0
+      ],
       "shelfDays": 14,
       "co2PerKg": 11.5,
       "waterLPerKg": 3178,
@@ -670,7 +2882,10 @@
       "tip": "Keep in brine or parchment in a box. Grills well from frozen.",
       "tipAr": "في محلوله أو ورق زبدة داخل علبة. يُشوى من المجمّد.",
       "sub": "feta (saltier, crumbles) or firm tofu, pan-seared",
-      "subAr": "فيتا (أمالح ويتفتّت) أو توفو متماسك مشوي"
+      "subAr": "فيتا (أمالح ويتفتّت) أو توفو متماسك مشوي",
+      "unitGrams": {
+        "slice": 30
+      }
     },
     "feta": {
       "name": "Feta",
@@ -678,7 +2893,14 @@
       "emoji": "🧀",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [264, 14, 4, 21, 0, 0],
+      "nu": [
+        264,
+        14,
+        4,
+        21,
+        0,
+        0
+      ],
       "shelfDays": 10,
       "co2PerKg": 10.8,
       "waterLPerKg": 3178,
@@ -687,7 +2909,11 @@
       "tip": "Submerge in salted water or olive oil so it does not dry out.",
       "tipAr": "اغمره بماء مملّح أو زيت زيتون كي لا يجف.",
       "sub": "halloumi or any salty white cheese",
-      "subAr": "حلوم أو أي جبنة بيضاء مالحة"
+      "subAr": "حلوم أو أي جبنة بيضاء مالحة",
+      "unitGrams": {
+        "cup": 150,
+        "tbsp": 9
+      }
     },
     "mozzarella": {
       "name": "Mozzarella",
@@ -695,7 +2921,14 @@
       "emoji": "🧀",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [280, 22, 3, 20, 125, 0],
+      "nu": [
+        280,
+        22,
+        3,
+        20,
+        125,
+        0
+      ],
       "shelfDays": 10,
       "co2PerKg": 11.2,
       "waterLPerKg": 3178,
@@ -704,7 +2937,12 @@
       "tip": "Keep sealed in its whey or wrapped tight in the fridge up to 10 days.",
       "tipAr": "احفظها مغلقة في مائها أو ملفوفة جيداً بالثلاجة حتى ١٠ أيام.",
       "sub": "akkawi, cheddar, or provolone for the same melt",
-      "subAr": "جبنة عكاوي أو شيدر لنفس الذوبان"
+      "subAr": "جبنة عكاوي أو شيدر لنفس الذوبان",
+      "unitGrams": {
+        "cup": 113,
+        "tbsp": 7,
+        "slice": 25
+      }
     },
     "parmesan": {
       "name": "Parmesan",
@@ -712,7 +2950,14 @@
       "emoji": "🧀",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [431, 38, 4, 29, 0, 0],
+      "nu": [
+        431,
+        38,
+        4,
+        29,
+        0,
+        0
+      ],
       "shelfDays": 45,
       "co2PerKg": 16.5,
       "waterLPerKg": 3500,
@@ -721,7 +2966,12 @@
       "tip": "Wrap in baking paper inside an airtight container; keeps for weeks in the fridge.",
       "tipAr": "لفّها بورق زبدة داخل علبة محكمة بالثلاجة لتدوم أسابيع.",
       "sub": "pecorino, aged cheddar, or nutritional yeast",
-      "subAr": "بيكورينو أو شيدر معتّق"
+      "subAr": "بيكورينو أو شيدر معتّق",
+      "unitGrams": {
+        "cup": 100,
+        "tbsp": 5,
+        "tsp": 1.7
+      }
     },
     "cream": {
       "name": "Heavy cream",
@@ -729,7 +2979,14 @@
       "emoji": "🥛",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [292, 2.1, 3.3, 30, 0, 0],
+      "nu": [
+        292,
+        2.1,
+        3.3,
+        30,
+        0,
+        0
+      ],
       "shelfDays": 7,
       "co2PerKg": 5.2,
       "waterLPerKg": 2100,
@@ -738,7 +2995,11 @@
       "tip": "Keep cold at the back of the fridge and use within a week of opening.",
       "tipAr": "احفظها في الجزء الخلفي الأبرد من الثلاجة واستخدمها خلال أسبوع من الفتح.",
       "sub": "evaporated milk, coconut milk, or Greek yogurt off the heat",
-      "subAr": "حليب مبخر أو حليب جوز الهند أو زبادي خارج النار"
+      "subAr": "حليب مبخر أو حليب جوز الهند أو زبادي خارج النار",
+      "unitGrams": {
+        "cup": 238,
+        "tbsp": 15
+      }
     },
     "mascarpone": {
       "name": "Mascarpone",
@@ -746,7 +3007,14 @@
       "emoji": "🧀",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [429, 4.8, 3.6, 44, 0, 0],
+      "nu": [
+        429,
+        4.8,
+        3.6,
+        44,
+        0,
+        0
+      ],
       "shelfDays": 10,
       "co2PerKg": 8.4,
       "waterLPerKg": 2800,
@@ -755,7 +3023,11 @@
       "tip": "Keep sealed and very cold; stir gently before whipping so it stays silky.",
       "tipAr": "احفظها باردة ومحكمة، وحرّكها برفق قبل الخفق.",
       "sub": "whipped cream cheese with a splash of heavy cream",
-      "subAr": "جبنة كريمية مخفوقة مع قليل كريمة"
+      "subAr": "جبنة كريمية مخفوقة مع قليل كريمة",
+      "unitGrams": {
+        "cup": 230,
+        "tbsp": 14.5
+      }
     },
     "butter": {
       "name": "Butter",
@@ -763,7 +3035,14 @@
       "emoji": "🧈",
       "cat": "Dairy & Eggs",
       "loc": "Fridge",
-      "nu": [717, 0.9, 0.1, 81, 0, 0],
+      "nu": [
+        717,
+        0.9,
+        0.1,
+        81,
+        0,
+        0
+      ],
       "shelfDays": 60,
       "co2PerKg": 11.5,
       "waterLPerKg": 5553,
@@ -772,7 +3051,12 @@
       "tip": "Wrapped in the fridge, or freeze up to 6 months.",
       "tipAr": "ملفوفة بالثلاجة أو مجمّدة حتى ٦ أشهر.",
       "sub": "olive oil at three quarters the amount",
-      "subAr": "زيت زيتون بثلاثة أرباع الكمية"
+      "subAr": "زيت زيتون بثلاثة أرباع الكمية",
+      "unitGrams": {
+        "cup": 227,
+        "tbsp": 14.2,
+        "tsp": 4.7
+      }
     },
     "olive-oil": {
       "name": "Olive oil",
@@ -780,14 +3064,26 @@
       "emoji": "🫒",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [884, 0, 0, 100, 0, 0],
+      "nu": [
+        884,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
       "shelfDays": 540,
       "co2PerKg": 5.4,
       "waterLPerKg": 4400,
       "gpc": 216,
       "aedPerKg": 42,
       "tip": "Dark cupboard away from the hob. Light turns it rancid.",
-      "tipAr": "خزانة مظلمة بعيداً عن الموقد. الضوء يفسده."
+      "tipAr": "خزانة مظلمة بعيداً عن الموقد. الضوء يفسده.",
+      "unitGrams": {
+        "cup": 216,
+        "tbsp": 13.5,
+        "tsp": 4.5
+      }
     },
     "peas": {
       "name": "Frozen peas",
@@ -795,14 +3091,24 @@
       "emoji": "🫛",
       "cat": "Frozen",
       "loc": "Freezer",
-      "nu": [81, 5.4, 14, 0.4, 0, 0],
+      "nu": [
+        81,
+        5.4,
+        14,
+        0.4,
+        0,
+        0
+      ],
       "shelfDays": 240,
       "co2PerKg": 0.98,
       "waterLPerKg": 595,
       "gpc": 145,
       "aedPerKg": 18,
       "tip": "Frozen 8+ months. No thawing needed.",
-      "tipAr": "مجمّدة ٨ أشهر فأكثر. لا تحتاج إذابة."
+      "tipAr": "مجمّدة ٨ أشهر فأكثر. لا تحتاج إذابة.",
+      "unitGrams": {
+        "cup": 145
+      }
     },
     "cucumber": {
       "name": "Cucumber",
@@ -810,7 +3116,14 @@
       "emoji": "🥒",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [15, 0.7, 3.6, 0.1, 200, 0],
+      "nu": [
+        15,
+        0.7,
+        3.6,
+        0.1,
+        200,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.5,
       "waterLPerKg": 353,
@@ -819,7 +3132,10 @@
       "tip": "Fridge wrapped in paper. Pickle tired ones.",
       "tipAr": "بالثلاجة ملفوفاً بورق. تخلّل الذابل.",
       "sub": "carrot ribbons or pepper for the same crunch",
-      "subAr": "شرائح جزر أو فلفل لنفس القرمشة"
+      "subAr": "شرائح جزر أو فلفل لنفس القرمشة",
+      "unitGrams": {
+        "cup": 104
+      }
     },
     "potato": {
       "name": "Potatoes",
@@ -827,14 +3143,24 @@
       "emoji": "🥔",
       "cat": "Produce",
       "loc": "Pantry",
-      "nu": [77, 2, 17, 0.1, 150, 0],
+      "nu": [
+        77,
+        2,
+        17,
+        0.1,
+        150,
+        0
+      ],
       "shelfDays": 30,
       "co2PerKg": 0.46,
       "waterLPerKg": 287,
       "gpc": 150,
       "aedPerKg": 6.75,
       "tip": "Dark and cool in a paper bag.",
-      "tipAr": "مظلم وبارد في كيس ورقي."
+      "tipAr": "مظلم وبارد في كيس ورقي.",
+      "unitGrams": {
+        "cup": 150
+      }
     },
     "pita": {
       "name": "Pita bread",
@@ -842,7 +3168,14 @@
       "emoji": "🫓",
       "cat": "Bakery",
       "loc": "Fridge",
-      "nu": [275, 9, 55, 1.2, 60, 0],
+      "nu": [
+        275,
+        9,
+        55,
+        1.2,
+        60,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 1.3,
       "waterLPerKg": 1608,
@@ -851,7 +3184,10 @@
       "tip": "Freeze the day you buy; toast straight from frozen.",
       "tipAr": "جمّده يوم الشراء؛ حمّصه من المجمّد مباشرة.",
       "sub": "tortillas, or toast any bread and tear it",
-      "subAr": "تورتيلا أو أي خبز محمّص مفتّت"
+      "subAr": "تورتيلا أو أي خبز محمّص مفتّت",
+      "unitGrams": {
+        "slice": 60
+      }
     },
     "tortilla": {
       "name": "Tortilla wraps",
@@ -859,14 +3195,24 @@
       "emoji": "🌮",
       "cat": "Bakery",
       "loc": "Fridge",
-      "nu": [306, 8, 51, 7, 45, 0],
+      "nu": [
+        306,
+        8,
+        51,
+        7,
+        45,
+        0
+      ],
       "shelfDays": 10,
       "co2PerKg": 1.4,
       "waterLPerKg": 1400,
       "gpc": 120,
       "aedPerKg": 18,
       "tip": "Sealed in the fridge, or freeze between paper sheets.",
-      "tipAr": "محكمة بالثلاجة أو مجمّدة بين أوراق."
+      "tipAr": "محكمة بالثلاجة أو مجمّدة بين أوراق.",
+      "unitGrams": {
+        "slice": 45
+      }
     },
     "soy-sauce": {
       "name": "Soy sauce",
@@ -874,7 +3220,14 @@
       "emoji": "🍶",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [53, 8, 4.9, 0.6, 0, 0],
+      "nu": [
+        53,
+        8,
+        4.9,
+        0.6,
+        0,
+        0
+      ],
       "shelfDays": 540,
       "co2PerKg": 1.8,
       "waterLPerKg": 1200,
@@ -889,7 +3242,14 @@
       "emoji": "🫚",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [80, 1.8, 18, 0.8, 15, 0],
+      "nu": [
+        80,
+        1.8,
+        18,
+        0.8,
+        15,
+        0
+      ],
       "shelfDays": 21,
       "co2PerKg": 0.9,
       "waterLPerKg": 400,
@@ -904,14 +3264,25 @@
       "emoji": "🧂",
       "cat": "Herbs & Spices",
       "loc": "Pantry",
-      "nu": [250, 10, 40, 5, 0, 0],
+      "nu": [
+        250,
+        10,
+        40,
+        5,
+        0,
+        0
+      ],
       "shelfDays": 730,
       "co2PerKg": 1.5,
       "waterLPerKg": 900,
       "gpc": 8,
       "aedPerKg": 35,
       "tip": "Airtight, dark, away from steam.",
-      "tipAr": "محكم، مظلم، بعيداً عن البخار."
+      "tipAr": "محكم، مظلم، بعيداً عن البخار.",
+      "unitGrams": {
+        "tbsp": 6,
+        "tsp": 2
+      }
     },
     "sugar": {
       "name": "Sugar",
@@ -919,7 +3290,14 @@
       "emoji": "🍬",
       "cat": "Baking",
       "loc": "Pantry",
-      "nu": [387, 0, 100, 0, 0, 0],
+      "nu": [
+        387,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
       "shelfDays": 730,
       "co2PerKg": 3.2,
       "waterLPerKg": 1782,
@@ -928,7 +3306,12 @@
       "tip": "Airtight jar. Brown sugar: add a bread slice.",
       "tipAr": "برطمان محكم. السكر البني: أضف شريحة خبز.",
       "sub": "honey at three quarters the amount",
-      "subAr": "عسل بثلاثة أرباع الكمية"
+      "subAr": "عسل بثلاثة أرباع الكمية",
+      "unitGrams": {
+        "cup": 200,
+        "tbsp": 12.5,
+        "tsp": 4.2
+      }
     },
     "flour": {
       "name": "Plain flour",
@@ -936,7 +3319,14 @@
       "emoji": "🌾",
       "cat": "Baking",
       "loc": "Pantry",
-      "nu": [364, 10, 76, 1, 0, 0],
+      "nu": [
+        364,
+        10,
+        76,
+        1,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.57,
       "waterLPerKg": 1827,
@@ -945,7 +3335,12 @@
       "tip": "Airtight, cool. Wholegrain lives longer in the fridge.",
       "tipAr": "محكم وبارد. الأسمر أطول عمراً بالثلاجة.",
       "sub": "oats blended to a powder",
-      "subAr": "شوفان مطحون ناعماً"
+      "subAr": "شوفان مطحون ناعماً",
+      "unitGrams": {
+        "cup": 120,
+        "tbsp": 8,
+        "tsp": 2.7
+      }
     },
     "cocoa": {
       "name": "Cocoa powder",
@@ -953,14 +3348,26 @@
       "emoji": "🍫",
       "cat": "Baking",
       "loc": "Pantry",
-      "nu": [228, 20, 58, 14, 0, 0],
+      "nu": [
+        228,
+        20,
+        58,
+        14,
+        0,
+        0
+      ],
       "shelfDays": 730,
-      "co2PerKg": 19.0,
+      "co2PerKg": 19,
       "waterLPerKg": 17196,
       "gpc": 85,
       "aedPerKg": 54,
       "tip": "Airtight and dark. It absorbs smells.",
-      "tipAr": "محكم ومظلم؛ يمتص الروائح."
+      "tipAr": "محكم ومظلم؛ يمتص الروائح.",
+      "unitGrams": {
+        "cup": 86,
+        "tbsp": 5.4,
+        "tsp": 1.8
+      }
     },
     "honey": {
       "name": "Honey",
@@ -968,7 +3375,14 @@
       "emoji": "🍯",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [304, 0.3, 82, 0, 0, 0],
+      "nu": [
+        304,
+        0.3,
+        82,
+        0,
+        0,
+        0
+      ],
       "shelfDays": 730,
       "co2PerKg": 1.8,
       "waterLPerKg": 500,
@@ -977,7 +3391,12 @@
       "tip": "Room temperature, sealed. Never fridge it.",
       "tipAr": "حرارة الغرفة ومحكم. لا تضعه بالثلاجة.",
       "sub": "maple syrup, or sugar dissolved in warm water",
-      "subAr": "شراب القيقب أو سكر مذاب بماء دافئ"
+      "subAr": "شراب القيقب أو سكر مذاب بماء دافئ",
+      "unitGrams": {
+        "cup": 340,
+        "tbsp": 21,
+        "tsp": 7
+      }
     },
     "oats": {
       "name": "Rolled oats",
@@ -985,14 +3404,26 @@
       "emoji": "🥣",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [389, 17, 66, 7, 0, 0],
+      "nu": [
+        389,
+        17,
+        66,
+        7,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 2.48,
       "waterLPerKg": 1788,
       "gpc": 90,
       "aedPerKg": 22,
       "tip": "Airtight jar up to a year.",
-      "tipAr": "برطمان محكم حتى سنة."
+      "tipAr": "برطمان محكم حتى سنة.",
+      "unitGrams": {
+        "cup": 90,
+        "tbsp": 6,
+        "tsp": 2
+      }
     },
     "banana": {
       "name": "Bananas",
@@ -1000,7 +3431,14 @@
       "emoji": "🍌",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [89, 1.1, 23, 0.3, 118, 0],
+      "nu": [
+        89,
+        1.1,
+        23,
+        0.3,
+        118,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.86,
       "waterLPerKg": 790,
@@ -1009,7 +3447,10 @@
       "tip": "Room temp until ripe, then fridge. Peel and freeze for baking.",
       "tipAr": "حرارة الغرفة حتى ينضج ثم الثلاجة. قشّره وجمّده للخبز.",
       "sub": "apple sauce in baking, or extra yogurt",
-      "subAr": "صوص تفاح في الخبز أو زبادي إضافي"
+      "subAr": "صوص تفاح في الخبز أو زبادي إضافي",
+      "unitGrams": {
+        "cup": 150
+      }
     },
     "apple": {
       "name": "Apples",
@@ -1017,14 +3458,24 @@
       "emoji": "🍎",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [52, 0.3, 13.8, 0.2, 180, 0],
+      "nu": [
+        52,
+        0.3,
+        13.8,
+        0.2,
+        180,
+        0
+      ],
       "shelfDays": 21,
       "co2PerKg": 0.43,
       "waterLPerKg": 822,
       "gpc": 125,
       "aedPerKg": 9,
       "tip": "Keep cold in the crisper drawer away from bananas so neither over-ripens early.",
-      "tipAr": "احفظه في درج الثلاجة بعيداً عن الموز كي لا ينضج سريعاً."
+      "tipAr": "احفظه في درج الثلاجة بعيداً عن الموز كي لا ينضج سريعاً.",
+      "unitGrams": {
+        "cup": 125
+      }
     },
     "orange": {
       "name": "Oranges",
@@ -1032,14 +3483,24 @@
       "emoji": "🍊",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [47, 0.9, 11.8, 0.1, 140, 0],
+      "nu": [
+        47,
+        0.9,
+        11.8,
+        0.1,
+        140,
+        0
+      ],
       "shelfDays": 18,
       "co2PerKg": 0.39,
       "waterLPerKg": 560,
       "gpc": 180,
       "aedPerKg": 7,
       "tip": "Store loose in the crisper drawer to prevent mold for up to 3 weeks.",
-      "tipAr": "احفظه في درج الخضار مفكوكاً ليصمد حتى ٣ أسابيع."
+      "tipAr": "احفظه في درج الخضار مفكوكاً ليصمد حتى ٣ أسابيع.",
+      "unitGrams": {
+        "cup": 180
+      }
     },
     "mango": {
       "name": "Mangoes",
@@ -1047,14 +3508,24 @@
       "emoji": "🥭",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [60, 0.8, 15, 0.4, 200, 0],
+      "nu": [
+        60,
+        0.8,
+        15,
+        0.4,
+        200,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.7,
       "waterLPerKg": 1800,
       "gpc": 165,
       "aedPerKg": 14,
       "tip": "Ripen at room temperature, then move to the fridge for up to 5 days or freeze cubed.",
-      "tipAr": "ينضج بحرارة الغرفة ثم بالثلاجة ٥ أيام أو يتجمّد مكعبات."
+      "tipAr": "ينضج بحرارة الغرفة ثم بالثلاجة ٥ أيام أو يتجمّد مكعبات.",
+      "unitGrams": {
+        "cup": 165
+      }
     },
     "dates": {
       "name": "Dates",
@@ -1062,7 +3533,14 @@
       "emoji": "🌴",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [282, 2.5, 75, 0.4, 8, 0],
+      "nu": [
+        282,
+        2.5,
+        75,
+        0.4,
+        8,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 0.8,
       "waterLPerKg": 2277,
@@ -1071,7 +3549,10 @@
       "tip": "Airtight, cool and dark. They freeze beautifully.",
       "tipAr": "محكم وبارد ومظلم. يتجمّد ممتازاً.",
       "sub": "chopped raisins or dried apricots",
-      "subAr": "زبيب مقطّع أو مشمش مجفف"
+      "subAr": "زبيب مقطّع أو مشمش مجفف",
+      "unitGrams": {
+        "cup": 147
+      }
     },
     "tahini": {
       "name": "Tahini",
@@ -1079,7 +3560,14 @@
       "emoji": "🥜",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [595, 17, 21, 54, 0, 0],
+      "nu": [
+        595,
+        17,
+        21,
+        54,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 2.1,
       "waterLPerKg": 5500,
@@ -1088,7 +3576,12 @@
       "tip": "Stir the oil back in. Fridge after opening.",
       "tipAr": "أعد خلط الزيت. بالثلاجة بعد الفتح.",
       "sub": "peanut butter, or Greek yogurt for a tangy version",
-      "subAr": "زبدة فول سوداني أو زبادي يوناني"
+      "subAr": "زبدة فول سوداني أو زبادي يوناني",
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15,
+        "tsp": 5
+      }
     },
     "nuts": {
       "name": "Pistachios & mixed nuts",
@@ -1096,7 +3589,14 @@
       "emoji": "🥜",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [560, 20, 28, 45, 0, 0],
+      "nu": [
+        560,
+        20,
+        28,
+        45,
+        0,
+        0
+      ],
       "shelfDays": 180,
       "co2PerKg": 0.43,
       "waterLPerKg": 9063,
@@ -1105,7 +3605,11 @@
       "tip": "Fridge or freezer — their oils go rancid fast.",
       "tipAr": "ثلاجة أو فريزر — زيوتها تفسد سريعاً.",
       "sub": "toasted oats or seeds for the same crunch",
-      "subAr": "شوفان محمّص أو بذور"
+      "subAr": "شوفان محمّص أو بذور",
+      "unitGrams": {
+        "cup": 140,
+        "tbsp": 9
+      }
     },
     "walnuts": {
       "name": "Walnuts",
@@ -1113,7 +3617,14 @@
       "emoji": "🌰",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [654, 15.2, 13.7, 65.2, 0, 0],
+      "nu": [
+        654,
+        15.2,
+        13.7,
+        65.2,
+        0,
+        0
+      ],
       "shelfDays": 180,
       "co2PerKg": 0.43,
       "waterLPerKg": 9280,
@@ -1122,7 +3633,11 @@
       "tip": "Keep walnuts airtight inside the fridge or freezer to preserve omega-3 fats.",
       "tipAr": "احفظ الجوز محكماً في الثلاجة أو الفريزر لحماية دهون أوميغا ٣.",
       "sub": "pecans, almonds, or pumpkin seeds",
-      "subAr": "لوز أو بذور اليقطين"
+      "subAr": "لوز أو بذور اليقطين",
+      "unitGrams": {
+        "cup": 120,
+        "tbsp": 8
+      }
     },
     "berries": {
       "name": "Berries",
@@ -1130,14 +3645,24 @@
       "emoji": "🫐",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [32, 0.7, 7.7, 0.3, 0, 0],
+      "nu": [
+        32,
+        0.7,
+        7.7,
+        0.3,
+        0,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 1.53,
       "waterLPerKg": 413,
       "gpc": 150,
       "aedPerKg": 42,
       "tip": "Do not wash until you eat them. Paper towel in the box.",
-      "tipAr": "لا تغسلها حتى الأكل. منديل ورقي بالعلبة."
+      "tipAr": "لا تغسلها حتى الأكل. منديل ورقي بالعلبة.",
+      "unitGrams": {
+        "cup": 148
+      }
     },
     "vine-leaves": {
       "name": "Vine leaves (jar)",
@@ -1145,7 +3670,14 @@
       "emoji": "🌿",
       "cat": "Canned & Jarred",
       "loc": "Pantry",
-      "nu": [93, 5.6, 17, 2.1, 0, 400],
+      "nu": [
+        93,
+        5.6,
+        17,
+        2.1,
+        0,
+        400
+      ],
       "shelfDays": 365,
       "co2PerKg": 0.9,
       "waterLPerKg": 600,
@@ -1162,7 +3694,14 @@
       "emoji": "🫙",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [250, 0.5, 62, 0.2, 0, 0],
+      "nu": [
+        250,
+        0.5,
+        62,
+        0.2,
+        0,
+        0
+      ],
       "shelfDays": 540,
       "co2PerKg": 1.2,
       "waterLPerKg": 850,
@@ -1171,7 +3710,11 @@
       "tip": "Store in a cool dark cupboard; refrigerate after opening to keep the tang bright.",
       "tipAr": "في خزانة مظلمة باردة، وبالثلاجة بعد الفتح للحفاظ على النكهة.",
       "sub": "lemon juice mixed with a touch of honey or balsamic glaze",
-      "subAr": "عصير ليمون مع لمسة عسل أو دبس عنب"
+      "subAr": "عصير ليمون مع لمسة عسل أو دبس عنب",
+      "unitGrams": {
+        "cup": 310,
+        "tbsp": 20
+      }
     },
     "quinoa": {
       "name": "Quinoa",
@@ -1179,7 +3722,14 @@
       "emoji": "🌾",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [368, 14, 64, 6, 0, 0],
+      "nu": [
+        368,
+        14,
+        64,
+        6,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.4,
       "waterLPerKg": 1644,
@@ -1188,7 +3738,11 @@
       "tip": "Airtight jar in a cool cupboard up to a year; rinse well just before cooking.",
       "tipAr": "برطمان محكم في خزانة باردة حتى سنة؛ اغسلها جيداً قبل الطبخ.",
       "sub": "bulgur wheat, couscous, or brown rice",
-      "subAr": "برغل أو كسكس أو أرز بني"
+      "subAr": "برغل أو كسكس أو أرز بني",
+      "unitGrams": {
+        "cup": 170,
+        "tbsp": 11
+      }
     },
     "avocado": {
       "name": "Avocado",
@@ -1196,7 +3750,14 @@
       "emoji": "🥑",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [160, 2, 8.5, 14.7, 150, 0],
+      "nu": [
+        160,
+        2,
+        8.5,
+        14.7,
+        150,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 2.5,
       "waterLPerKg": 1981,
@@ -1205,7 +3766,10 @@
       "tip": "Ripen at room temp, then move to the fridge to hold for 3-4 days. Sprinkle cut halves with lemon.",
       "tipAr": "ينضج بحرارة الغرفة ثم بالثلاجة ٣-٤ أيام. اعصر ليموناً على النصف المتبقي.",
       "sub": "hummus or a drizzle of extra virgin olive oil for creaminess",
-      "subAr": "حمص أو رشة زيت زيتون بكر لقوام كريمي"
+      "subAr": "حمص أو رشة زيت زيتون بكر لقوام كريمي",
+      "unitGrams": {
+        "cup": 150
+      }
     },
     "broccoli": {
       "name": "Broccoli",
@@ -1213,7 +3777,14 @@
       "emoji": "🥦",
       "cat": "Produce",
       "loc": "Fridge",
-      "nu": [34, 2.8, 7, 0.4, 200, 0],
+      "nu": [
+        34,
+        2.8,
+        7,
+        0.4,
+        200,
+        0
+      ],
       "shelfDays": 6,
       "co2PerKg": 0.6,
       "waterLPerKg": 285,
@@ -1222,7 +3793,10 @@
       "tip": "Wrap loosely in a damp paper towel in the crisper drawer for up to 6 days.",
       "tipAr": "لفّه برفق بمنديل رطب في درج الخضار حتى ٦ أيام.",
       "sub": "green beans, asparagus, or cauliflower florets",
-      "subAr": "فاصوليا خضراء أو قرنبيط"
+      "subAr": "فاصوليا خضراء أو قرنبيط",
+      "unitGrams": {
+        "cup": 91
+      }
     },
     "chia": {
       "name": "Chia seeds",
@@ -1230,7 +3804,14 @@
       "emoji": "🌱",
       "cat": "Grains & Pasta",
       "loc": "Pantry",
-      "nu": [486, 16.5, 42, 30.7, 0, 0],
+      "nu": [
+        486,
+        16.5,
+        42,
+        30.7,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 1.1,
       "waterLPerKg": 1400,
@@ -1239,7 +3820,12 @@
       "tip": "Airtight glass jar in a cool dark pantry or fridge up to a year.",
       "tipAr": "برطمان زجاجي محكم في خزانة مظلمة أو الثلاجة حتى سنة.",
       "sub": "flaxseeds or extra rolled oats",
-      "subAr": "بذور الكتان أو شوفان إضافي"
+      "subAr": "بذور الكتان أو شوفان إضافي",
+      "unitGrams": {
+        "cup": 160,
+        "tbsp": 12,
+        "tsp": 4
+      }
     },
     "mint": {
       "name": "Fresh mint",
@@ -1247,7 +3833,14 @@
       "emoji": "🌿",
       "cat": "Herbs & Spices",
       "loc": "Fridge",
-      "nu": [44, 3.3, 8.4, 0.7, 0, 0],
+      "nu": [
+        44,
+        3.3,
+        8.4,
+        0.7,
+        0,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 0.6,
       "waterLPerKg": 280,
@@ -1262,7 +3855,14 @@
       "emoji": "🌿",
       "cat": "Herbs & Spices",
       "loc": "Fridge",
-      "nu": [23, 2.1, 3.7, 0.5, 0, 0],
+      "nu": [
+        23,
+        2.1,
+        3.7,
+        0.5,
+        0,
+        0
+      ],
       "shelfDays": 4,
       "co2PerKg": 0.6,
       "waterLPerKg": 280,
@@ -1279,7 +3879,14 @@
       "emoji": "☕",
       "cat": "Pantry Staples",
       "loc": "Pantry",
-      "nu": [2, 0.3, 0, 0, 0, 0],
+      "nu": [
+        2,
+        0.3,
+        0,
+        0,
+        0,
+        0
+      ],
       "shelfDays": 365,
       "co2PerKg": 28.5,
       "waterLPerKg": 15897,
@@ -1296,7 +3903,14 @@
       "emoji": "🥐",
       "cat": "Baking",
       "loc": "Fridge",
-      "nu": [330, 7.5, 62, 5.5, 0, 0],
+      "nu": [
+        330,
+        7.5,
+        62,
+        5.5,
+        0,
+        0
+      ],
       "shelfDays": 30,
       "co2PerKg": 1.6,
       "waterLPerKg": 1600,
@@ -1306,6 +3920,1930 @@
       "tipAr": "بالثلاجة لعدة أيام أو بالفريزر ملفوفة بإحكام حتى ٣ أشهر.",
       "sub": "finely shredded phyllo pastry or crushed vermicelli",
       "subAr": "عجينة فيلو مقطّعة ناعماً أو شعيرية محمصة"
+    },
+    "water": {
+      "name": "Water",
+      "nameAr": "ماء",
+      "emoji": "💧",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 0.01,
+      "waterLPerKg": 1,
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "salt": {
+      "name": "Salt",
+      "nameAr": "ملح",
+      "emoji": "🧂",
+      "cat": "Herbs & Spices",
+      "loc": "Pantry",
+      "nu": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "shelfDays": 1825,
+      "co2PerKg": 0.2,
+      "waterLPerKg": 5,
+      "unitGrams": {
+        "tbsp": 18,
+        "tsp": 6
+      }
+    },
+    "broth": {
+      "name": "Chicken or vegetable broth",
+      "nameAr": "مرق طبخ",
+      "emoji": "🍲",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        15,
+        1.5,
+        1,
+        0.5,
+        0,
+        400
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.2,
+      "waterLPerKg": 300,
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15
+      }
+    },
+    "vinegar": {
+      "name": "Vinegar",
+      "nameAr": "خل",
+      "emoji": "🍾",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        18,
+        0,
+        0.4,
+        0,
+        0,
+        0
+      ],
+      "shelfDays": 730,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 300,
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "lemon-juice": {
+      "name": "Lemon juice",
+      "nameAr": "عصير ليمون",
+      "emoji": "🍋",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        22,
+        0.4,
+        6.9,
+        0.2,
+        45,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 0.4,
+      "waterLPerKg": 642,
+      "unitGrams": {
+        "cup": 244,
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "mustard": {
+      "name": "Mustard",
+      "nameAr": "خردل",
+      "emoji": "🟡",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        66,
+        4.4,
+        5.3,
+        3.3,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.2,
+      "waterLPerKg": 500,
+      "unitGrams": {
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "hot-sauce": {
+      "name": "Hot sauce",
+      "nameAr": "صلصة حارة",
+      "emoji": "🌶️",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        11,
+        0.5,
+        1.8,
+        0.4,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 350,
+      "unitGrams": {
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "baking-powder": {
+      "name": "Baking powder",
+      "nameAr": "بيكنغ باودر",
+      "emoji": "🧁",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        53,
+        0,
+        27.7,
+        0,
+        0,
+        0
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 0.8,
+      "waterLPerKg": 150,
+      "unitGrams": {
+        "tbsp": 14,
+        "tsp": 4.6
+      }
+    },
+    "chicken-thigh": {
+      "name": "Chicken thigh",
+      "nameAr": "فخذ دجاج",
+      "emoji": "🍗",
+      "cat": "Protein",
+      "loc": "Fridge",
+      "nu": [
+        177,
+        19.7,
+        0,
+        10.2,
+        130,
+        0
+      ],
+      "shelfDays": 2,
+      "co2PerKg": 9.9,
+      "waterLPerKg": 4325,
+      "unitGrams": {
+        "cup": 140
+      }
+    },
+    "turkey": {
+      "name": "Turkey breast",
+      "nameAr": "صدر ديك رومي",
+      "emoji": "🦃",
+      "cat": "Protein",
+      "loc": "Fridge",
+      "nu": [
+        135,
+        24.6,
+        0,
+        3.2,
+        150,
+        0
+      ],
+      "shelfDays": 2,
+      "co2PerKg": 10.9,
+      "waterLPerKg": 4300,
+      "unitGrams": {
+        "slice": 28,
+        "cup": 140
+      }
+    },
+    "steak": {
+      "name": "Beef steak",
+      "nameAr": "ستيك لحم",
+      "emoji": "🥩",
+      "cat": "Protein",
+      "loc": "Fridge",
+      "nu": [
+        217,
+        26.1,
+        0,
+        11.8,
+        200,
+        0
+      ],
+      "shelfDays": 2,
+      "co2PerKg": 60,
+      "waterLPerKg": 15415,
+      "unitGrams": {
+        "cup": 145
+      }
+    },
+    "cod": {
+      "name": "White fish / Cod fillet",
+      "nameAr": "سمك فيليه أبيض",
+      "emoji": "🐟",
+      "cat": "Protein",
+      "loc": "Fridge",
+      "nu": [
+        82,
+        17.8,
+        0,
+        0.7,
+        150,
+        0
+      ],
+      "shelfDays": 2,
+      "co2PerKg": 5.5,
+      "waterLPerKg": 1800,
+      "unitGrams": {
+        "cup": 150
+      }
+    },
+    "sardines": {
+      "name": "Sardines",
+      "nameAr": "سردين",
+      "emoji": "🐟",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        208,
+        24.6,
+        0,
+        11.5,
+        24,
+        120
+      ],
+      "shelfDays": 730,
+      "co2PerKg": 5,
+      "waterLPerKg": 1500,
+      "unitGrams": {
+        "can": 120
+      }
+    },
+    "egg-white": {
+      "name": "Egg white",
+      "nameAr": "بياض البيض",
+      "emoji": "🥚",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        52,
+        10.9,
+        0.7,
+        0.2,
+        33,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 4.2,
+      "waterLPerKg": 2800,
+      "unitGrams": {
+        "cup": 243,
+        "tbsp": 15
+      }
+    },
+    "tempeh": {
+      "name": "Tempeh",
+      "nameAr": "تمبيه",
+      "emoji": "🌱",
+      "cat": "Protein",
+      "loc": "Fridge",
+      "nu": [
+        192,
+        20.3,
+        7.6,
+        10.8,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 2,
+      "waterLPerKg": 2100,
+      "unitGrams": {
+        "cup": 166
+      }
+    },
+    "whey-protein": {
+      "name": "Whey protein powder",
+      "nameAr": "بروتين واي بودرة",
+      "emoji": "💪",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        400,
+        80,
+        8,
+        5,
+        30,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 14,
+      "waterLPerKg": 2400,
+      "unitGrams": {
+        "scoop": 30,
+        "tbsp": 8,
+        "cup": 120
+      }
+    },
+    "edamame": {
+      "name": "Edamame",
+      "nameAr": "إدامامي",
+      "emoji": "🫛",
+      "cat": "Frozen",
+      "loc": "Freezer",
+      "nu": [
+        121,
+        11.9,
+        8.9,
+        5.2,
+        0,
+        0
+      ],
+      "shelfDays": 240,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 1800,
+      "unitGrams": {
+        "cup": 155
+      }
+    },
+    "hummus": {
+      "name": "Hummus",
+      "nameAr": "حمص بالطحينة",
+      "emoji": "🥣",
+      "cat": "Canned & Jarred",
+      "loc": "Fridge",
+      "nu": [
+        166,
+        7.9,
+        14.3,
+        9.6,
+        0,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 1.1,
+      "waterLPerKg": 2600,
+      "unitGrams": {
+        "tbsp": 15,
+        "cup": 246
+      }
+    },
+    "pasta-cooked": {
+      "name": "Cooked pasta",
+      "nameAr": "معكرونة مطبوخة",
+      "emoji": "🍝",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        131,
+        5,
+        25,
+        1.1,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 750,
+      "unitGrams": {
+        "cup": 140,
+        "tbsp": 9
+      }
+    },
+    "quinoa-cooked": {
+      "name": "Cooked quinoa",
+      "nameAr": "كينوا مطبوخة",
+      "emoji": "🌾",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        120,
+        4.4,
+        21.3,
+        1.9,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.6,
+      "waterLPerKg": 650,
+      "unitGrams": {
+        "cup": 185,
+        "tbsp": 12
+      }
+    },
+    "lentil-cooked": {
+      "name": "Cooked lentils",
+      "nameAr": "عدس مطبوخ",
+      "emoji": "🫘",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        116,
+        9,
+        20.1,
+        0.4,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.45,
+      "waterLPerKg": 1400,
+      "unitGrams": {
+        "cup": 198,
+        "tbsp": 12
+      }
+    },
+    "couscous-cooked": {
+      "name": "Cooked couscous",
+      "nameAr": "كسكس مطبوخ",
+      "emoji": "🌾",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        112,
+        3.8,
+        23.2,
+        0.2,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.65,
+      "waterLPerKg": 750,
+      "unitGrams": {
+        "cup": 157,
+        "tbsp": 10
+      }
+    },
+    "oats-cooked": {
+      "name": "Cooked oatmeal",
+      "nameAr": "شوفان مطبوخ",
+      "emoji": "🥣",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        71,
+        2.5,
+        12,
+        1.5,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 500,
+      "unitGrams": {
+        "cup": 234,
+        "tbsp": 15
+      }
+    },
+    "bread": {
+      "name": "Bread slice / Toast",
+      "nameAr": "شريحة خبز توست",
+      "emoji": "🍞",
+      "cat": "Bakery",
+      "loc": "Pantry",
+      "nu": [
+        265,
+        9,
+        49,
+        3.2,
+        30,
+        0
+      ],
+      "shelfDays": 5,
+      "co2PerKg": 1.4,
+      "waterLPerKg": 1608,
+      "unitGrams": {
+        "slice": 30
+      }
+    },
+    "brioche": {
+      "name": "Brioche bread",
+      "nameAr": "خبز بريوش",
+      "emoji": "🍞",
+      "cat": "Bakery",
+      "loc": "Pantry",
+      "nu": [
+        346,
+        9.6,
+        51,
+        11.4,
+        35,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 2.2,
+      "waterLPerKg": 1900,
+      "unitGrams": {
+        "slice": 35
+      }
+    },
+    "puff-pastry": {
+      "name": "Puff pastry",
+      "nameAr": "عجينة بف باستري",
+      "emoji": "🥐",
+      "cat": "Baking",
+      "loc": "Freezer",
+      "nu": [
+        558,
+        7.4,
+        45.7,
+        38.5,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 3.4,
+      "waterLPerKg": 2400,
+      "unitGrams": {
+        "slice": 45
+      }
+    },
+    "ladyfingers": {
+      "name": "Ladyfinger biscuits",
+      "nameAr": "بسكويت سافويار",
+      "emoji": "🍪",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        365,
+        10.6,
+        59.7,
+        9.2,
+        12,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.9,
+      "waterLPerKg": 1800,
+      "unitGrams": {
+        "slice": 12
+      }
+    },
+    "noodles": {
+      "name": "Cooked noodles",
+      "nameAr": "نودلز مطبوخة",
+      "emoji": "🍜",
+      "cat": "Grains & Pasta",
+      "loc": "Fridge",
+      "nu": [
+        138,
+        4.5,
+        25.2,
+        2.1,
+        0,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.8,
+      "waterLPerKg": 800,
+      "unitGrams": {
+        "cup": 160
+      }
+    },
+    "breadcrumbs": {
+      "name": "Breadcrumbs",
+      "nameAr": "بقسماط",
+      "emoji": "🍞",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        395,
+        13.4,
+        72,
+        5.3,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.5,
+      "waterLPerKg": 1600,
+      "unitGrams": {
+        "cup": 108,
+        "tbsp": 7,
+        "tsp": 2.3
+      }
+    },
+    "cornstarch": {
+      "name": "Cornstarch",
+      "nameAr": "نشا الذرة",
+      "emoji": "🌽",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        381,
+        0.3,
+        91.3,
+        0.1,
+        0,
+        0
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 1.1,
+      "waterLPerKg": 1200,
+      "unitGrams": {
+        "cup": 128,
+        "tbsp": 8,
+        "tsp": 2.7
+      }
+    },
+    "semolina": {
+      "name": "Semolina",
+      "nameAr": "سميد",
+      "emoji": "🌾",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        360,
+        12.7,
+        72.8,
+        1.1,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.5,
+      "waterLPerKg": 1827,
+      "unitGrams": {
+        "cup": 167,
+        "tbsp": 10
+      }
+    },
+    "kidney-beans": {
+      "name": "Red kidney beans",
+      "nameAr": "فاصوليا حمراء",
+      "emoji": "🫘",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        127,
+        8.7,
+        22.8,
+        0.5,
+        0,
+        240
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 0.85,
+      "waterLPerKg": 4000,
+      "unitGrams": {
+        "cup": 177
+      }
+    },
+    "white-beans": {
+      "name": "White beans",
+      "nameAr": "فاصوليا بيضاء",
+      "emoji": "🫘",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        139,
+        9.7,
+        25.1,
+        0.4,
+        0,
+        240
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 0.85,
+      "waterLPerKg": 4000,
+      "unitGrams": {
+        "cup": 179
+      }
+    },
+    "corn": {
+      "name": "Sweet corn",
+      "nameAr": "ذرة حلوة",
+      "emoji": "🌽",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        86,
+        3.3,
+        18.7,
+        1.4,
+        90,
+        285
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 1222,
+      "unitGrams": {
+        "cup": 164,
+        "tbsp": 10
+      }
+    },
+    "cheddar": {
+      "name": "Cheddar cheese",
+      "nameAr": "جبنة شيدر",
+      "emoji": "🧀",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        403,
+        24.9,
+        1.3,
+        33.1,
+        28,
+        0
+      ],
+      "shelfDays": 30,
+      "co2PerKg": 15,
+      "waterLPerKg": 3500,
+      "unitGrams": {
+        "slice": 25,
+        "cup": 113,
+        "tbsp": 7
+      }
+    },
+    "cream-cheese": {
+      "name": "Cream cheese",
+      "nameAr": "جبنة كريمية",
+      "emoji": "🧀",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        342,
+        5.9,
+        4.1,
+        34.2,
+        0,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 9.5,
+      "waterLPerKg": 2900,
+      "unitGrams": {
+        "tbsp": 14.5,
+        "tsp": 4.8,
+        "cup": 232
+      }
+    },
+    "cottage-cheese": {
+      "name": "Cottage cheese / Quraish",
+      "nameAr": "جبنة قريش",
+      "emoji": "🥣",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        98,
+        11.1,
+        3.4,
+        4.3,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 7.5,
+      "waterLPerKg": 2200,
+      "unitGrams": {
+        "cup": 226,
+        "tbsp": 14
+      }
+    },
+    "ricotta": {
+      "name": "Ricotta cheese",
+      "nameAr": "جبنة ريكوتا",
+      "emoji": "🧀",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        174,
+        11.3,
+        3,
+        13,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 8.2,
+      "waterLPerKg": 2500,
+      "unitGrams": {
+        "cup": 246,
+        "tbsp": 15
+      }
+    },
+    "greek-yogurt": {
+      "name": "Greek yogurt",
+      "nameAr": "زبادي يوناني",
+      "emoji": "🥣",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        97,
+        9,
+        3.9,
+        5,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 2.9,
+      "waterLPerKg": 650,
+      "unitGrams": {
+        "cup": 245,
+        "tbsp": 15
+      }
+    },
+    "qishta": {
+      "name": "Qishta / Clotted cream",
+      "nameAr": "قشطة",
+      "emoji": "🥛",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        255,
+        4.2,
+        4.5,
+        24.5,
+        0,
+        170
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 5.2,
+      "waterLPerKg": 2100,
+      "unitGrams": {
+        "tbsp": 15,
+        "cup": 240,
+        "can": 170
+      }
+    },
+    "oat-milk": {
+      "name": "Oat milk",
+      "nameAr": "حليب الشوفان",
+      "emoji": "🥛",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        48,
+        1,
+        6.7,
+        1.5,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 48,
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15
+      }
+    },
+    "soy-milk": {
+      "name": "Soy milk",
+      "nameAr": "حليب الصويا",
+      "emoji": "🥛",
+      "cat": "Dairy & Eggs",
+      "loc": "Fridge",
+      "nu": [
+        43,
+        3.3,
+        3,
+        1.8,
+        0,
+        0
+      ],
+      "shelfDays": 10,
+      "co2PerKg": 1,
+      "waterLPerKg": 28,
+      "unitGrams": {
+        "cup": 240,
+        "tbsp": 15
+      }
+    },
+    "ghee": {
+      "name": "Ghee (clarified butter)",
+      "nameAr": "سمن بلدي",
+      "emoji": "🧈",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        900,
+        0,
+        0,
+        99.5,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 12,
+      "waterLPerKg": 5553,
+      "unitGrams": {
+        "tbsp": 14,
+        "tsp": 4.7,
+        "cup": 205
+      }
+    },
+    "condensed-milk": {
+      "name": "Sweetened condensed milk",
+      "nameAr": "حليب مكثف محلى",
+      "emoji": "🥛",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        321,
+        7.9,
+        54.4,
+        8.7,
+        0,
+        395
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 5.8,
+      "waterLPerKg": 1800,
+      "unitGrams": {
+        "tbsp": 19,
+        "cup": 306,
+        "can": 395
+      }
+    },
+    "ice-cream": {
+      "name": "Ice cream",
+      "nameAr": "آيس كريم",
+      "emoji": "🍨",
+      "cat": "Frozen",
+      "loc": "Freezer",
+      "nu": [
+        207,
+        3.5,
+        23.6,
+        11,
+        0,
+        0
+      ],
+      "shelfDays": 90,
+      "co2PerKg": 5.2,
+      "waterLPerKg": 2200,
+      "unitGrams": {
+        "cup": 132,
+        "scoop": 66
+      }
+    },
+    "lettuce": {
+      "name": "Lettuce",
+      "nameAr": "خس",
+      "emoji": "🥬",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        15,
+        1.4,
+        2.9,
+        0.2,
+        200,
+        0
+      ],
+      "shelfDays": 6,
+      "co2PerKg": 0.6,
+      "waterLPerKg": 237,
+      "unitGrams": {
+        "cup": 36
+      }
+    },
+    "cabbage": {
+      "name": "Cabbage",
+      "nameAr": "ملفوف",
+      "emoji": "🥬",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        25,
+        1.3,
+        5.8,
+        0.1,
+        700,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 0.4,
+      "waterLPerKg": 237,
+      "unitGrams": {
+        "cup": 89
+      }
+    },
+    "kale": {
+      "name": "Kale",
+      "nameAr": "كيل",
+      "emoji": "🥬",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        35,
+        2.9,
+        4.4,
+        1.5,
+        0,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.5,
+      "waterLPerKg": 280,
+      "unitGrams": {
+        "cup": 21
+      }
+    },
+    "cauliflower": {
+      "name": "Cauliflower",
+      "nameAr": "قرنبيط",
+      "emoji": "🥦",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        25,
+        1.9,
+        5,
+        0.3,
+        575,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.5,
+      "waterLPerKg": 285,
+      "unitGrams": {
+        "cup": 107
+      }
+    },
+    "green-beans": {
+      "name": "Green beans",
+      "nameAr": "فاصوليا خضراء",
+      "emoji": "🫛",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        31,
+        1.8,
+        7,
+        0.2,
+        0,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 560,
+      "unitGrams": {
+        "cup": 100
+      }
+    },
+    "celery": {
+      "name": "Celery",
+      "nameAr": "كرفس",
+      "emoji": "🥬",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        14,
+        0.7,
+        3,
+        0.2,
+        40,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 0.4,
+      "waterLPerKg": 220,
+      "unitGrams": {
+        "cup": 101
+      }
+    },
+    "asparagus": {
+      "name": "Asparagus",
+      "nameAr": "هليون",
+      "emoji": "🥦",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        20,
+        2.2,
+        3.9,
+        0.1,
+        16,
+        0
+      ],
+      "shelfDays": 5,
+      "co2PerKg": 1.2,
+      "waterLPerKg": 1400,
+      "unitGrams": {
+        "cup": 134
+      }
+    },
+    "beetroot": {
+      "name": "Beetroot",
+      "nameAr": "شمندر",
+      "emoji": "🫜",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        43,
+        1.6,
+        9.6,
+        0.2,
+        82,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 0.4,
+      "waterLPerKg": 220,
+      "unitGrams": {
+        "cup": 136
+      }
+    },
+    "butternut-squash": {
+      "name": "Butternut squash",
+      "nameAr": "قرع العسل",
+      "emoji": "🎃",
+      "cat": "Produce",
+      "loc": "Pantry",
+      "nu": [
+        45,
+        1,
+        11.7,
+        0.1,
+        900,
+        0
+      ],
+      "shelfDays": 30,
+      "co2PerKg": 0.45,
+      "waterLPerKg": 350,
+      "unitGrams": {
+        "cup": 140
+      }
+    },
+    "pumpkin": {
+      "name": "Pumpkin",
+      "nameAr": "يقطين",
+      "emoji": "🎃",
+      "cat": "Produce",
+      "loc": "Pantry",
+      "nu": [
+        26,
+        1,
+        6.5,
+        0.1,
+        900,
+        425
+      ],
+      "shelfDays": 30,
+      "co2PerKg": 0.4,
+      "waterLPerKg": 336,
+      "unitGrams": {
+        "cup": 116
+      }
+    },
+    "watermelon": {
+      "name": "Watermelon",
+      "nameAr": "بطيخ",
+      "emoji": "🍉",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        30,
+        0.6,
+        7.6,
+        0.2,
+        0,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.35,
+      "waterLPerKg": 235,
+      "unitGrams": {
+        "cup": 152
+      }
+    },
+    "grapes": {
+      "name": "Grapes",
+      "nameAr": "عنب",
+      "emoji": "🍇",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        69,
+        0.7,
+        18.1,
+        0.2,
+        5,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 1.4,
+      "waterLPerKg": 608,
+      "unitGrams": {
+        "cup": 151
+      }
+    },
+    "strawberry": {
+      "name": "Strawberries",
+      "nameAr": "فراولة",
+      "emoji": "🍓",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        32,
+        0.7,
+        7.7,
+        0.3,
+        12,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 1.5,
+      "waterLPerKg": 347,
+      "unitGrams": {
+        "cup": 152
+      }
+    },
+    "blueberry": {
+      "name": "Blueberries",
+      "nameAr": "توت أزرق",
+      "emoji": "🫐",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        57,
+        0.7,
+        14.5,
+        0.3,
+        0,
+        0
+      ],
+      "shelfDays": 6,
+      "co2PerKg": 1.5,
+      "waterLPerKg": 845,
+      "unitGrams": {
+        "cup": 148
+      }
+    },
+    "peach": {
+      "name": "Peach",
+      "nameAr": "خوخ",
+      "emoji": "🍑",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        39,
+        0.9,
+        9.5,
+        0.3,
+        150,
+        0
+      ],
+      "shelfDays": 5,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 910,
+      "unitGrams": {
+        "cup": 154
+      }
+    },
+    "pear": {
+      "name": "Pear",
+      "nameAr": "كمثرى",
+      "emoji": "🍐",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        57,
+        0.4,
+        15.2,
+        0.1,
+        178,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.45,
+      "waterLPerKg": 922,
+      "unitGrams": {
+        "cup": 140
+      }
+    },
+    "pineapple": {
+      "name": "Pineapple",
+      "nameAr": "أناناس",
+      "emoji": "🍍",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        50,
+        0.5,
+        13.1,
+        0.1,
+        900,
+        400
+      ],
+      "shelfDays": 5,
+      "co2PerKg": 0.9,
+      "waterLPerKg": 255,
+      "unitGrams": {
+        "cup": 165
+      }
+    },
+    "kiwi": {
+      "name": "Kiwi",
+      "nameAr": "كيوي",
+      "emoji": "🥝",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        61,
+        1.1,
+        14.7,
+        0.5,
+        75,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 514,
+      "unitGrams": {
+        "cup": 180
+      }
+    },
+    "figs": {
+      "name": "Figs",
+      "nameAr": "تين",
+      "emoji": "🫒",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        74,
+        0.8,
+        19.2,
+        0.3,
+        50,
+        0
+      ],
+      "shelfDays": 4,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 3350,
+      "unitGrams": {
+        "cup": 149
+      }
+    },
+    "raisins": {
+      "name": "Raisins",
+      "nameAr": "زبيب",
+      "emoji": "🍇",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        299,
+        3.1,
+        79.2,
+        0.5,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.6,
+      "waterLPerKg": 2433,
+      "unitGrams": {
+        "cup": 145,
+        "tbsp": 9
+      }
+    },
+    "olives": {
+      "name": "Olives",
+      "nameAr": "زيتون",
+      "emoji": "🫒",
+      "cat": "Canned & Jarred",
+      "loc": "Fridge",
+      "nu": [
+        115,
+        0.8,
+        6.3,
+        10.7,
+        4,
+        0
+      ],
+      "shelfDays": 60,
+      "co2PerKg": 1.2,
+      "waterLPerKg": 3015,
+      "unitGrams": {
+        "cup": 134,
+        "tbsp": 8.4
+      }
+    },
+    "pomegranate-seeds": {
+      "name": "Pomegranate seeds",
+      "nameAr": "حب الرمان",
+      "emoji": "🍓",
+      "cat": "Produce",
+      "loc": "Fridge",
+      "nu": [
+        83,
+        1.7,
+        18.7,
+        1.2,
+        0,
+        0
+      ],
+      "shelfDays": 7,
+      "co2PerKg": 0.7,
+      "waterLPerKg": 1200,
+      "unitGrams": {
+        "cup": 174,
+        "tbsp": 11
+      }
+    },
+    "peanut-butter": {
+      "name": "Peanut butter",
+      "nameAr": "زبدة الفول السوداني",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        588,
+        25.1,
+        20,
+        50.4,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 2.8,
+      "waterLPerKg": 3200,
+      "unitGrams": {
+        "tbsp": 16,
+        "tsp": 5.3,
+        "cup": 258
+      }
+    },
+    "almond-butter": {
+      "name": "Almond butter",
+      "nameAr": "زبدة اللوز",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        614,
+        21,
+        18.8,
+        55.5,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 2.3,
+      "waterLPerKg": 10200,
+      "unitGrams": {
+        "tbsp": 16,
+        "tsp": 5.3,
+        "cup": 250
+      }
+    },
+    "peanuts": {
+      "name": "Peanuts",
+      "nameAr": "فول سوداني",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        567,
+        25.8,
+        16.1,
+        49.2,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 2.5,
+      "waterLPerKg": 2782,
+      "unitGrams": {
+        "cup": 146,
+        "tbsp": 9
+      }
+    },
+    "almonds": {
+      "name": "Almonds",
+      "nameAr": "لوز",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        579,
+        21.2,
+        21.6,
+        49.9,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 2.1,
+      "waterLPerKg": 10240,
+      "unitGrams": {
+        "cup": 143,
+        "tbsp": 9
+      }
+    },
+    "cashews": {
+      "name": "Cashews",
+      "nameAr": "كاجو",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        553,
+        18.2,
+        30.2,
+        43.9,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 2.4,
+      "waterLPerKg": 14218,
+      "unitGrams": {
+        "cup": 137,
+        "tbsp": 9
+      }
+    },
+    "pistachios": {
+      "name": "Pistachios",
+      "nameAr": "فستق حلبي",
+      "emoji": "🥜",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        560,
+        20.2,
+        27.2,
+        45.3,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.9,
+      "waterLPerKg": 11363,
+      "unitGrams": {
+        "cup": 123,
+        "tbsp": 8
+      }
+    },
+    "sesame": {
+      "name": "Sesame seeds",
+      "nameAr": "سمسم",
+      "emoji": "🌰",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        573,
+        17.7,
+        23.4,
+        49.7,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.8,
+      "waterLPerKg": 9371,
+      "unitGrams": {
+        "tbsp": 9,
+        "tsp": 3,
+        "cup": 144
+      }
+    },
+    "flaxseed": {
+      "name": "Flaxseed",
+      "nameAr": "بذور الكتان",
+      "emoji": "🌱",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        534,
+        18.3,
+        28.9,
+        42.2,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.2,
+      "waterLPerKg": 2800,
+      "unitGrams": {
+        "tbsp": 10,
+        "tsp": 3.4,
+        "cup": 168
+      }
+    },
+    "sunflower-seeds": {
+      "name": "Sunflower seeds",
+      "nameAr": "بذور دوار الشمس",
+      "emoji": "🌻",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        584,
+        20.8,
+        20,
+        51.5,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.6,
+      "waterLPerKg": 3366,
+      "unitGrams": {
+        "cup": 140,
+        "tbsp": 9
+      }
+    },
+    "dark-chocolate": {
+      "name": "Dark chocolate",
+      "nameAr": "شوكولاتة داكنة",
+      "emoji": "🍫",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        546,
+        4.9,
+        61.2,
+        31.3,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 19,
+      "waterLPerKg": 17196,
+      "unitGrams": {
+        "tbsp": 10,
+        "cup": 170
+      }
+    },
+    "milk-chocolate": {
+      "name": "Milk chocolate",
+      "nameAr": "شوكولاتة بالحليب",
+      "emoji": "🍫",
+      "cat": "Baking",
+      "loc": "Pantry",
+      "nu": [
+        535,
+        7.7,
+        59.4,
+        29.7,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 16,
+      "waterLPerKg": 14500,
+      "unitGrams": {
+        "tbsp": 10,
+        "cup": 170
+      }
+    },
+    "maple-syrup": {
+      "name": "Maple syrup",
+      "nameAr": "شراب القيقب",
+      "emoji": "🍁",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        260,
+        0,
+        67,
+        0.1,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.5,
+      "waterLPerKg": 500,
+      "unitGrams": {
+        "tbsp": 20,
+        "tsp": 6.7,
+        "cup": 315
+      }
+    },
+    "jam": {
+      "name": "Fruit jam",
+      "nameAr": "مربى",
+      "emoji": "🍓",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        250,
+        0.4,
+        65,
+        0.1,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.6,
+      "waterLPerKg": 1100,
+      "unitGrams": {
+        "tbsp": 20,
+        "tsp": 6.7
+      }
+    },
+    "mayonnaise": {
+      "name": "Mayonnaise",
+      "nameAr": "مايونيز",
+      "emoji": "🫙",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        680,
+        1,
+        0.6,
+        75,
+        0,
+        0
+      ],
+      "shelfDays": 90,
+      "co2PerKg": 3.4,
+      "waterLPerKg": 2800,
+      "unitGrams": {
+        "tbsp": 14,
+        "tsp": 4.7,
+        "cup": 220
+      }
+    },
+    "ketchup": {
+      "name": "Ketchup",
+      "nameAr": "كاتشب",
+      "emoji": "🍅",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        112,
+        1.7,
+        25.8,
+        0.3,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.4,
+      "waterLPerKg": 550,
+      "unitGrams": {
+        "tbsp": 17,
+        "tsp": 5.7
+      }
+    },
+    "coconut-oil": {
+      "name": "Coconut oil",
+      "nameAr": "زيت جوز الهند",
+      "emoji": "🥥",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        862,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 2.5,
+      "waterLPerKg": 2687,
+      "unitGrams": {
+        "tbsp": 13.6,
+        "tsp": 4.5,
+        "cup": 218
+      }
+    },
+    "vegetable-oil": {
+      "name": "Vegetable or canola oil",
+      "nameAr": "زيت نباتي",
+      "emoji": "🌻",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        884,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "shelfDays": 540,
+      "co2PerKg": 3.8,
+      "waterLPerKg": 3200,
+      "unitGrams": {
+        "tbsp": 13.6,
+        "tsp": 4.5,
+        "cup": 218
+      }
+    },
+    "sesame-oil": {
+      "name": "Sesame oil",
+      "nameAr": "زيت السمسم",
+      "emoji": "🌰",
+      "cat": "Pantry Staples",
+      "loc": "Pantry",
+      "nu": [
+        884,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 4,
+      "waterLPerKg": 9371,
+      "unitGrams": {
+        "tbsp": 13.6,
+        "tsp": 4.5
+      }
+    },
+    "pesto": {
+      "name": "Basil pesto",
+      "nameAr": "صلصة بيستو",
+      "emoji": "🌿",
+      "cat": "Canned & Jarred",
+      "loc": "Fridge",
+      "nu": [
+        420,
+        5,
+        6,
+        42,
+        0,
+        0
+      ],
+      "shelfDays": 14,
+      "co2PerKg": 3.6,
+      "waterLPerKg": 2400,
+      "unitGrams": {
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    "tomato-paste": {
+      "name": "Tomato paste",
+      "nameAr": "معجون طماطم",
+      "emoji": "🍅",
+      "cat": "Canned & Jarred",
+      "loc": "Pantry",
+      "nu": [
+        82,
+        4.3,
+        18.9,
+        0.5,
+        0,
+        170
+      ],
+      "shelfDays": 365,
+      "co2PerKg": 1.8,
+      "waterLPerKg": 400,
+      "unitGrams": {
+        "tbsp": 16,
+        "tsp": 5.3,
+        "can": 170
+      }
+    },
+    "bbq-sauce": {
+      "name": "BBQ sauce",
+      "nameAr": "صلصة باربكيو",
+      "emoji": "🍖",
+      "cat": "Pantry Staples",
+      "loc": "Fridge",
+      "nu": [
+        172,
+        0.8,
+        40.8,
+        0.6,
+        0,
+        0
+      ],
+      "shelfDays": 180,
+      "co2PerKg": 1.6,
+      "waterLPerKg": 600,
+      "unitGrams": {
+        "tbsp": 17,
+        "tsp": 5.7
+      }
     }
   },
   "itemTranslationsAr": {
@@ -1380,10 +5918,95 @@
     "Mangoes": "مانجو",
     "Mango, diced": "مانجو مكعبات",
     "Dates": "تمر",
-    "Pistachios": "فستق",
+    "Pistachios": "فستق حلبي",
     "Walnuts": "جوز",
     "Strawberries": "فراولة",
     "Tahini": "طحينة",
-    "Unsweetened almond milk": "حليب لوز غير محلّى"
+    "Unsweetened almond milk": "حليب لوز غير محلّى",
+    "Water": "ماء",
+    "Salt": "ملح",
+    "Chicken or vegetable broth": "مرق طبخ",
+    "Vinegar": "خل",
+    "Lemon juice": "عصير ليمون",
+    "Mustard": "خردل",
+    "Hot sauce": "صلصة حارة",
+    "Baking powder": "بيكنغ باودر",
+    "Chicken thigh": "فخذ دجاج",
+    "Turkey breast": "صدر ديك رومي",
+    "Beef steak": "ستيك لحم",
+    "White fish / Cod fillet": "سمك فيليه أبيض",
+    "Sardines": "سردين",
+    "Egg white": "بياض البيض",
+    "Tempeh": "تمبيه",
+    "Whey protein powder": "بروتين واي بودرة",
+    "Edamame": "إدامامي",
+    "Hummus": "حمص بالطحينة",
+    "Cooked pasta": "معكرونة مطبوخة",
+    "Cooked quinoa": "كينوا مطبوخة",
+    "Cooked lentils": "عدس مطبوخ",
+    "Cooked couscous": "كسكس مطبوخ",
+    "Cooked oatmeal": "شوفان مطبوخ",
+    "Bread slice / Toast": "شريحة خبز توست",
+    "Brioche bread": "خبز بريوش",
+    "Puff pastry": "عجينة بف باستري",
+    "Ladyfinger biscuits": "بسكويت سافويار",
+    "Cooked noodles": "نودلز مطبوخة",
+    "Breadcrumbs": "بقسماط",
+    "Cornstarch": "نشا الذرة",
+    "Semolina": "سميد",
+    "Red kidney beans": "فاصوليا حمراء",
+    "White beans": "فاصوليا بيضاء",
+    "Sweet corn": "ذرة حلوة",
+    "Cheddar cheese": "جبنة شيدر",
+    "Cream cheese": "جبنة كريمية",
+    "Cottage cheese / Quraish": "جبنة قريش",
+    "Ricotta cheese": "جبنة ريكوتا",
+    "Qishta / Clotted cream": "قشطة",
+    "Oat milk": "حليب الشوفان",
+    "Soy milk": "حليب الصويا",
+    "Ghee (clarified butter)": "سمن بلدي",
+    "Sweetened condensed milk": "حليب مكثف محلى",
+    "Ice cream": "آيس كريم",
+    "Lettuce": "خس",
+    "Cabbage": "ملفوف",
+    "Kale": "كيل",
+    "Cauliflower": "قرنبيط",
+    "Green beans": "فاصوليا خضراء",
+    "Celery": "كرفس",
+    "Asparagus": "هليون",
+    "Beetroot": "شمندر",
+    "Butternut squash": "قرع العسل",
+    "Pumpkin": "يقطين",
+    "Watermelon": "بطيخ",
+    "Grapes": "عنب",
+    "Blueberries": "توت أزرق",
+    "Peach": "خوخ",
+    "Pear": "كمثرى",
+    "Pineapple": "أناناس",
+    "Kiwi": "كيوي",
+    "Figs": "تين",
+    "Raisins": "زبيب",
+    "Olives": "زيتون",
+    "Pomegranate seeds": "حب الرمان",
+    "Peanut butter": "زبدة الفول السوداني",
+    "Almond butter": "زبدة اللوز",
+    "Peanuts": "فول سوداني",
+    "Almonds": "لوز",
+    "Cashews": "كاجو",
+    "Sesame seeds": "سمسم",
+    "Flaxseed": "بذور الكتان",
+    "Sunflower seeds": "بذور دوار الشمس",
+    "Dark chocolate": "شوكولاتة داكنة",
+    "Milk chocolate": "شوكولاتة بالحليب",
+    "Maple syrup": "شراب القيقب",
+    "Fruit jam": "مربى",
+    "Mayonnaise": "مايونيز",
+    "Ketchup": "كاتشب",
+    "Coconut oil": "زيت جوز الهند",
+    "Vegetable or canola oil": "زيت نباتي",
+    "Sesame oil": "زيت السمسم",
+    "Basil pesto": "صلصة بيستو",
+    "Tomato paste": "معجون طماطم",
+    "BBQ sauce": "صلصة باربكيو"
   }
 }
