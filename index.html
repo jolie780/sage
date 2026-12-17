@@ -1403,21 +1403,8 @@ function photoHTML(r){var g=GR[r.cuisine]||GR.Any;var custom=assets.photos[r.id]
   return '<div class="ph" style="background:'+grad(r.cuisine)+'"><span class="fb">'+dishArt(r.art||'bowl',g[0],g[1])+'</span>'+
   (u[0]?'<img src="'+esc(u[0])+'" data-alts="'+esc(u.slice(1).join('|'))+'" alt="'+esc(L(r,'name'))+'" loading="lazy" onerror="sagePhotoError(this)">':'')+'</div>';}
 function thumb(r,c){return '<span class="'+(c||'th')+'">'+photoHTML(r)+'</span>';}
-var Uu=function(i){return 'https://images.unsplash.com/photo-'+i+'?auto=format&fit=crop&w=800&q=70';};
-var Px=function(i){return 'https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w=800';};
-var PHOTOS={r1:[Uu('1585937421612-70a008356fbe'),Px(1624487)],r2:[Uu('1547592166-23ac45744acd'),Px(539451)],r3:[Uu('1541518763669-27fef04b14ea'),Px(1640774)],
-r4:[Uu('1512058564366-18510be2db19'),Px(1640772)],r5:[Uu('1590412200988-a436970781fa'),Px(5938)],r6:[Uu('1473093295043-cdd812d0e601'),Px(1279330)],
-r7:[Uu('1621996346565-e3dbc646d9a9'),Px(1435904)],r8:[Uu('1585937421612-70a008356fbe'),Px(2474667)],r9:[Uu('1546833999-b9f581a1996d'),Px(539451)],
-r10:[Uu('1603133872878-684f208fb84b'),Px(1640777)],r11:[Uu('1512058564366-18510be2db19'),Px(1640770)],r12:[Uu('1540189549336-e6e99c3679fe'),Px(1640773)],
-r13:[Uu('1512621776951-a57141f2eefd'),Px(1640777)],r14:[Uu('1565299585323-38d6b0865b47'),Px(2092507)],r15:[Uu('1598103442097-8b74394b95c6'),Px(1063438)],
-r16:[Uu('1603894584373-5ac82b2ae398'),Px(2474661)],r17:[Uu('1574894709920-11b28e7367e3'),Px(4079520)],r18:[Uu('1541518763669-27fef04b14ea'),Px(6275141)],
-r19:[Uu('1529006557810-274b9b2fc783'),Px(5779368)],r20:[Uu('1555939594-58d7cb561ad1'),Px(2233729)],r21:[Uu('1603360946369-dc9bb6258143'),Px(262959)],
-r22:[Uu('1563379091339-03b21ab4a4f8'),Px(1624487)],
-h1:[Uu('1467003909585-2f8a72700288'),Px(262959)],h2:[Uu('1546069901-ba9599a7e63c'),Px(1640777)],h3:[Uu('1512621776951-a57141f2eefd'),Px(1640773)],
-h4:[Px(7655878),Px(1092730)],h5:[Uu('1532550907401-a500c9a57435'),Px(2338407)],h6:[Uu('1547592166-23ac45744acd'),Px(539451)],
-d1:[Uu('1488477181946-6428a0291777'),Px(1099680)],d2:[Uu('1606313564200-e75d5e30476c'),Px(291528)],d3:[Uu('1488477181946-6428a0291777'),Px(1092730)],
-d4:[Uu('1499636136210-6f4ee915583e'),Px(230325)],d5:[Uu('1578985545062-69928b1d9587'),Px(1055272)],d6:[Uu('1609501676725-7186f017a4b7'),Px(699953)],
-d7:[Uu('1571877227200-a0d98ea607e9'),Px(6880219)],d8:[Uu('1579372786545-d24232daf58c'),Px(7474201)]};
+var PHOTOS={};
+(function(){var i;for(i=1;i<=34;i++)PHOTOS['r'+i]=['images/recipes/r'+i+'.jpg'];for(i=1;i<=16;i++)PHOTOS['h'+i]=['images/recipes/h'+i+'.jpg'];for(i=1;i<=10;i++)PHOTOS['d'+i]=['images/recipes/d'+i+'.jpg'];})();
 var PLIB=['r1','r5','r6','r13','r14','r17','r18','r20','h1','d2','d4','d5'];
 var NU={chicken:[120,22.5,0,2.6,150,0],beef:[250,26,0,15,150,0],salmon:[208,20,0,13,160,0],'rice-cooked':[130,2.7,28,.3,0,0],rice:[365,7,80,.6,0,0],pasta:[371,13,75,1.5,0,0],lentil:[352,24,63,1,0,0],
 chickpea:[164,8.9,27,2.6,0,240],'tomato-can':[32,1.6,7,.3,0,400],'coconut-milk':[230,2.3,6,24,0,400],onion:[40,1.1,9,.1,110,0],garlic:[149,6.4,33,.5,4,0],

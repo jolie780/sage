@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sage-mobile-v1';
+const CACHE_NAME = 'sage-mobile-v2';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  if (url.pathname.startsWith('/vendor/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/vendor/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/images/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

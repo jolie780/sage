@@ -94,7 +94,7 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('Service-Worker-Allowed', '/');
   } else if (pathname.startsWith('/data/') || pathname === '/manifest.webmanifest') {
     res.setHeader('Cache-Control', 'public, max-age=3600');
-  } else if (pathname.startsWith('/vendor/') || pathname.startsWith('/icons/')) {
+  } else if (pathname.startsWith('/vendor/') || pathname.startsWith('/icons/') || pathname.startsWith('/images/')) {
     res.setHeader('Cache-Control', 'public, max-age=86400');
   }
   fs.createReadStream(filePath).pipe(res);
