@@ -21,7 +21,7 @@
 ### Phase 1: Foundation & Scientific Datasets (Completed)
 - **USDA FoodData Central Nutrition Dataset (`data/nutrition_co2_dataset.json`):** `72` canonical kitchen ingredients with per-100g kcal, protein, carbs, fat, piece/can conversion weights, and bilingual EN/AR storage/substitution tips.
 - **Lifecycle Carbon & Water Dataset:** Poore & Nemecek (2018, *Science*) greenhouse gas (`co2PerKg`) and freshwater withdrawal (`waterLPerKg`) coefficients powering real-time CO2e & water badges across every recipe card and analytics chart.
-- **Bilingual Culinary Knowledge Base (`data/recipes_dataset.json`):** `42` curated English & Arabic dishes across `8` renowned culinary styles (`Gordon Ramsay`, `Nick DiGiovanni`, `Chef Abu Julia`, `CZN Burak`, `Abir El Saghir`, `Manal Al Alem`, `Jamie Oliver`, `Joshua Weissman`), including `17+` **Healthy (`صحي`)** dishes with nutritional benefit summaries.
+- **Bilingual Culinary Knowledge Base (`data/recipes_dataset.json`):** `60` curated English & Arabic dishes (`5–7` detailed cooking steps each) across `8` renowned culinary styles (`Gordon Ramsay`, `Nick DiGiovanni`, `Chef Abu Julia`, `CZN Burak`, `Abir El Saghir`, `Manal Al Alem`, `Jamie Oliver`, `Joshua Weissman`), including `24` **Healthy (`صحي`)** dishes with nutritional benefit summaries.
 
 ### Phase 2: Multimodal Perception & Live Open APIs (Completed)
 - **Camera AI Vision (`api/vision.js`):** Live `getUserMedia` camera capture and photo upload routed to **Gemini 4 Hydrogen** (`response_format` strict JSON schema) in three modes:

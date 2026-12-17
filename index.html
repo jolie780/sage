@@ -1807,11 +1807,11 @@ function seed(){
   plan:pl,list:[{id:uid(),name:'Tahini',key:'tahini',emoji:'🥜',qty:1,unit:'pcs',est:17,src:'Date Tahini Bites',checked:false}],
   savedViews:[{id:uid(),name:'Expiring soon',nameAr:'قارب على الانتهاء',cat:'All',status:'soon',sort:'expiry',q:''}],chat:[],
   streak:{count:5,best:9,last:dISO(-1),total:23,days:[dISO(-6),dISO(-5),dISO(-4),dISO(-3),dISO(-2),dISO(-1)]},
-  controls:{cuisine:'Any',servings:2,chef:'all',maxTime:60,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false}};}
+  controls:{cuisine:'Any',servings:2,chef:'all',maxTime:75,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false}};}
 function norm(p){var wasOld=!p.v||p.v<8;p.v=8;if(!p.lang)p.lang='en';if(!p.myRecipes)p.myRecipes=[];if(p.geminiKey===undefined)p.geminiKey='';
   (p.pantry||[]).forEach(function(it){if(!it.expType)it.expType=defaultExpType(it.key,it.cat);if(!it.expConf)it.expConf='estimated';if(it.opened===undefined)it.opened=false;});
   if(!p.prefs)p.prefs=seed().prefs;if(!p.prefs.kcalTarget)p.prefs.kcalTarget=2000;
-  if(!p.controls)p.controls=seed().controls;if(!p.controls.maxKcal)p.controls.maxKcal=900;
+  if(!p.controls)p.controls=seed().controls;if(!p.controls.maxKcal)p.controls.maxKcal=900;if(!p.controls.maxTime||p.controls.maxTime===60)p.controls.maxTime=75;
   if(p.controls.healthyOnly===undefined)p.controls.healthyOnly=false;
   var validChefs=CHEFS.map(function(c){return c.id;});
   if(wasOld)p.chefs=['c1','c2','c3'];
@@ -1878,8 +1878,13 @@ function hydrateDatasets(){
   fetch('/data/recipes_dataset.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!Array.isArray(d.recipes))return;
     if(d.photos)Object.keys(d.photos).forEach(function(id){PHOTOS[id]=d.photos[id];});
-    var haveIds={};BASE.forEach(function(r){haveIds[r.id]=1;});
-    d.recipes.forEach(function(r){if(!haveIds[r.id])BASE.push(r);});
+    var byId={};BASE.forEach(function(r){byId[r.id]=r;});
+    var fields=['steps','stepsAr','ing','time','serv','benefit','benefitAr','diet'];
+    d.recipes.forEach(function(r){
+      var cur=byId[r.id];
+      if(cur){fields.forEach(function(f){if(r[f]!==undefined)cur[f]=r[f];});}
+      else{BASE.push(r);}
+    });
     if(state&&state.user)render();
   }).catch(function(){});
 }
@@ -2588,7 +2593,7 @@ function viewRecipes(){var c=state.controls;function fl(v,a,b){return ((v-a)/(b-
   '<div class="cr-group"><label>'+t('people')+'</label><div class="stepper"><button data-action="serv" data-d="-1">−</button><span class="sv num" id="serv-v">'+c.servings+'</span><button data-action="serv" data-d="1">＋</button></div></div>'+
   '<div class="cr-group"><label>'+t('meal')+'</label><select class="f-in" data-input="rc-meal">'+MEALS.map(function(x){return '<option value="'+x+'"'+(c.meal===x?' selected':'')+'>'+mealL(x)+'</option>';}).join('')+'</select></div>'+
   '<div class="cr-group wide"><label>'+t('maxKcal')+' <output id="o-kcal">'+(c.maxKcal>=900?t('any'):c.maxKcal)+'</output></label><input class="kcal" type="range" min="150" max="900" step="25" value="'+c.maxKcal+'" data-input="rc-kcal" style="--fill:'+fl(c.maxKcal,150,900)+'"></div>'+
-  '<div class="cr-group wide"><label>'+t('maxTime')+' <output id="o-time">'+c.maxTime+'</output></label><input type="range" min="5" max="60" step="5" value="'+c.maxTime+'" data-input="rc-time" style="--fill:'+fl(c.maxTime,5,60)+'"></div>'+
+  '<div class="cr-group wide"><label>'+t('maxTime')+' <output id="o-time">'+c.maxTime+'</output></label><input type="range" min="5" max="75" step="5" value="'+c.maxTime+'" data-input="rc-time" style="--fill:'+fl(c.maxTime,5,75)+'"></div>'+
   '<div class="cr-group wide"><div class="toggle-row"><span>⏳ '+t('expFirst')+'</span><span class="tgl '+(c.expiringFirst?'on':'')+'" data-action="rc-tog" data-k="expiringFirst"></span></div>'+
   '<div class="toggle-row"><span>🥗 '+t('healthyOnly')+'</span><span class="tgl '+(c.healthyOnly?'on':'')+'" data-action="rc-tog" data-k="healthyOnly"></span></div>'+
   '<div class="toggle-row"><span>🌱 '+t('veg')+'</span><span class="tgl '+(c.veg?'on':'')+'" data-action="rc-tog" data-k="veg"></span></div>'+
@@ -3313,7 +3318,7 @@ document.addEventListener('click',function(e){
   case 'rc-tog':{var k=t2.getAttribute('data-k');state.controls[k]=!state.controls[k];save();render();SND.tap();break;}
   case 'rc-sweet':state.controls.sweetOnly=!state.controls.sweetOnly;if(state.controls.sweetOnly)state.controls.healthyOnly=false;save();render();SND.tap();break;
   case 'rc-healthy':state.controls.healthyOnly=!state.controls.healthyOnly;if(state.controls.healthyOnly)state.controls.sweetOnly=false;save();render();SND.tap();break;
-  case 'rc-reset':state.controls={cuisine:'Any',servings:state.prefs.servings,chef:'all',maxTime:60,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false};save();render();break;
+  case 'rc-reset':state.controls={cuisine:'Any',servings:state.prefs.servings,chef:'all',maxTime:75,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false};save();render();break;
   case 'rc-surprise':{var ls=ranked();if(ls.length)recipeDrawer(ls[Math.floor(Math.random()*Math.min(5,ls.length))].r.id);else toast(t('noRecipes'),{icon:'🎛️'});break;}
   case 'open-recipe':recipeDrawer(id);SND.tap();break;
   case 'r-missing':{var rr=rById(id);if(rr)addMissing(rr);break;}
@@ -3417,7 +3422,7 @@ document.addEventListener('input',function(e){var el=e.target;
   case 'mi-name':{var em=$('#mi-emo');if(em)em.textContent=emo(gKey(el.value));break;}
   case 're-photo':if(ui.editor){ui.editor.photo=el.value;var pv=$('#modal .ed-photo');if(pv)pv.innerHTML=photoHTML({id:'preview-x',name:ui.editor.name||'',cuisine:ui.editor.cuisine,art:ui.editor.art,photo:el.value});}break;
   case 'rc-kcal':state.controls.maxKcal=parseInt(el.value);$('#o-kcal').textContent=(el.value>=900?t('any'):el.value);el.style.setProperty('--fill',((el.value-150)/750*100)+'%');refreshR();save();break;
-  case 'rc-time':state.controls.maxTime=parseInt(el.value);$('#o-time').textContent=el.value;el.style.setProperty('--fill',((el.value-5)/55*100)+'%');refreshR();save();break;
+  case 'rc-time':state.controls.maxTime=parseInt(el.value);$('#o-time').textContent=el.value;el.style.setProperty('--fill',((el.value-5)/70*100)+'%');refreshR();save();break;
   case 'kcal-target':state.prefs.kcalTarget=parseInt(el.value);el.style.setProperty('--fill',((el.value-1200)/2000*100)+'%');
     {var o1=$('#o-target');if(o1)o1.textContent=el.value;var o2=$('#p-kcal');if(o2)o2.textContent=el.value;}save();refreshPlan();break;
   case 'plan-serv':state.controls.servings=parseInt(el.value);{var o3=$('#o-pserv');if(o3)o3.textContent=el.value;}el.style.setProperty('--fill',((el.value-1)/7*100)+'%');save();break;

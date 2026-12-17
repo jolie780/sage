@@ -16,7 +16,7 @@ For the multi-phase competition strategy and live 5-minute demo script, see [ROA
   - **Go Green E-Receipts:** Upload digital PDF, HTML, TXT, CSV, or receipt screenshots—or paste store e-receipt links—without wasting thermal paper.
 - **Scientific Datasets (`/data/*.json`):**
   - **72 Ingredients (`data/nutrition_co2_dataset.json`):** USDA FoodData Central macros, USDA FoodKeeper shelf life, Poore & Nemecek (2018, *Science*) `kg CO2e/kg` & freshwater `L/kg`, bilingual tips, and eco swaps.
-  - **42 Curated Bilingual Recipes (`data/recipes_dataset.json`):** Featuring `8` culinary styles (`Gordon Ramsay`, `Nick DiGiovanni`, `Chef Abu Julia`, `CZN Burak`, `Abir El Saghir`, `Manal Al Alem`, `Jamie Oliver`, `Joshua Weissman`), **Healthy (`صحي`)** filters, and global dishes.
+  - **60 Curated Bilingual Recipes (`data/recipes_dataset.json`):** Featuring `8` culinary styles (`Gordon Ramsay`, `Nick DiGiovanni`, `Chef Abu Julia`, `CZN Burak`, `Abir El Saghir`, `Manal Al Alem`, `Jamie Oliver`, `Joshua Weissman`), **Healthy (`صحي`)** filters (`24` healthy dishes), and detailed `5–7` step kitchen instructions.
 - **Live Global Recipe Search (`/api/recipes`):** Search thousands of additional international recipes via **TheMealDB API**, automatically scored for USDA calories, pantry match `%`, and `kg CO2e/serving` with 1-tap saving to **My Kitchen**.
 - **Sustainability & Health Impact Dashboard (`Impact` view):** Real-time Sustainability Score (`0–100`), prevented `CO2e kg` & equivalent driving km avoided, freshwater liters saved, AED money saved, expiring waste alerts, and **UN SDG 2, 3, 12, and 13** mapping.
 - **Hands-Free Voice Cook Mode:** Step-by-step Speech Synthesis read-aloud and continuous voice commands (*next, back, timer, read, finish*) in English and Arabic.
@@ -35,7 +35,7 @@ sage/
 ├── ROADMAP.md                        # Competition roadmap & 5-min judge script
 ├── data/
 │   ├── nutrition_co2_dataset.json    # 72 ingredients (USDA macros, FoodKeeper, CO2e, Water)
-│   └── recipes_dataset.json          # 42 bilingual EN/AR recipes & 8 chef profiles
+│   └── recipes_dataset.json          # 60 bilingual EN/AR recipes (5–7 steps) & 8 chef profiles
 └── api/
     ├── _lib/dataset.js               # Shared dataset loader, macro/CO2 math & TheMealDB adapter
     ├── agent.js                      # Gemini 4 Hydrogen tool-calling agent + offline fallback
