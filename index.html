@@ -799,6 +799,47 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
   .stat-row{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Sage 2.0: Camera Vision, Barcode, Impact Dashboard, Global Search, Voice Cook & Agent Trace */
+.cam-modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cam-modes button{flex:1;min-width:92px;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;color:var(--ink-soft);transition:.15s}
+.cam-modes button.on{background:var(--mint-soft);border-color:var(--leaf);color:var(--leaf-deep)}
+.cam-wrap{position:relative;border-radius:16px;overflow:hidden;background:#1A1514;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:10px;border:1px solid var(--line-strong)}
+.cam-video{width:100%;height:100%;object-fit:cover;display:block}
+.cam-idle{padding:26px 16px;text-align:center;color:#E7E2D4;font-size:13px;font-weight:600}
+.cam-idle b{display:block;font-size:28px;margin-bottom:6px}
+.cam-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.bar-row{display:flex;gap:8px;margin-bottom:10px}
+.bar-row .f-in{flex:1}
+.bar-samples{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.bar-card{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:15px;width:100%;text-align:start}
+.bar-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.bar-top img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1px solid var(--line)}
+.score-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;font-size:11px;font-weight:800;margin-inline-end:5px}
+.score-pill.good{background:rgba(94,140,74,.18);color:var(--leaf-deep)}
+.score-pill.mid{background:rgba(229,163,60,.22);color:var(--amber-deep)}
+.score-pill.high{background:rgba(222,91,103,.16);color:var(--flame)}
+.impact-hero{background:linear-gradient(135deg,var(--mint-soft),var(--paper));border:1px solid var(--line-strong);border-radius:20px;padding:20px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+.imp-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.imp-card .v{font-size:28px;font-weight:900;color:var(--leaf-deep);margin:4px 0}
+.imp-card .l{font-size:12px;color:var(--ink-soft);font-weight:700}
+.imp-card .s{font-size:11.5px;color:var(--ink-faint);margin-top:4px;line-height:1.45}
+.sdg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.sdg-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.sdg-tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:7px;background:var(--mint-soft);color:var(--leaf-deep)}
+.co2-bars{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.co2-row{display:grid;grid-template-columns:130px 1fr 78px;gap:10px;align-items:center;font-size:12.5px;font-weight:700;margin:8px 0}
+.co2-track{height:10px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.co2-track i{display:block;height:100%;border-radius:99px}
+.global-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.global-bar .f-in{flex:1;min-width:200px}
+.global-res{margin-bottom:20px;padding:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:18px}
+.cm-voice{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cm-vbtn{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.cm-vbtn.on{background:var(--mint-soft);border-color:var(--leaf);color:var(--leaf-deep)}
+.ai-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.ai-trace{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
+.ai-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(123,119,232,.14);color:#5A55D6}
 </style>
 </head>
 <body>
@@ -876,6 +917,7 @@ input[type=range].kcal::-webkit-slider-thumb{border-color:var(--amber)}
 <input type="file" id="photo-file" accept="image/*" style="display:none">
 <input type="file" id="logo-file" accept="image/*" style="display:none">
 <input type="file" id="ereceipt-file" accept=".pdf,.txt,.csv,.html,.htm,.json,image/*" style="display:none">
+<input type="file" id="cam-file" accept="image/*" capture="environment" style="display:none">
 <script>
 (function(){
 'use strict';
@@ -1015,7 +1057,28 @@ slots:['Breakfast','Lunch','Dinner'],
 cats:['Produce','Dairy & Eggs','Protein','Grains & Pasta','Canned & Jarred','Herbs & Spices','Bakery','Frozen','Baking','Pantry Staples'],
 locs:['Fridge','Pantry','Freezer'],
 cuis:['Any','Healthy','Emirati','Levantine','Italian','Indian','East Asian','Mediterranean','Mexican','Sweets'],
-meals:['Any','Breakfast','Lunch','Dinner','Dessert']
+meals:['Any','Breakfast','Lunch','Dinner','Dessert'],
+impact:'Impact',k_impact:'CO2e, water & savings',
+cameraScan:'Camera AI',barcodeScan:'Barcode',cameraStart:'Open camera',cameraStop:'Stop camera',cameraUpload:'Upload photo',
+captureAnalyze:'Capture & analyze',scanModeReceipt:'Receipt',scanModeFridge:'Fridge / Items',scanModeMeal:'Meal / Calories',
+camIdle:'Point camera at your receipt, open fridge, or plate',
+camAnalyzing:'Gemini 4 Hydrogen is analyzing your image…',
+camDenied:'Camera permission denied or unavailable — upload a photo below instead.',
+barcodeTitle:'Open Food Facts Barcode Lookup',barcodePh:'Enter EAN/UPC barcode (e.g. 3017620422003)',lookupBarcode:'Look up',
+barcodeDetect:'Scan barcode with camera',barcodeSamples:'Try sample barcodes:',addBarcodeItem:'Add item to pantry',
+nutriScore:'Nutri-Score',ecoScore:'Eco-Score',
+globalPh:'Search global recipes via TheMealDB API (e.g. shakshuka, salmon, curry)…',globalBtn:'Search Global API',
+globalTitle:'Global API Matches',globalSave:'Save to My Kitchen',globalSaved:'{n} saved to My Recipes',searchingGlobal:'Searching live global recipes…',
+impactTitle:'Sustainability &',impactTitle2:'Health Impact',impactSub:'Tracked from USDA nutrition data, Poore & Nemecek lifecycle CO2e, and household waste prevention.',
+co2Saved:'CO2e prevented',waterSaved:'Freshwater saved',moneySaved:'Money saved',sustScore:'Sustainability score',
+healthyRate:'Healthy meals share',greenReceiptsN:'Go Green e-receipts',atRiskCo2:'{k} kg CO2e across {n} expiring pantry items — cook them first!',
+sdgTitle:'UN Sustainable Development Alignment',dataMethodology:'Verified Scientific Datasets',
+co2CompTitle:'Carbon footprint comparison (kg CO2e per kg)',
+voiceRead:'Read step aloud',voiceMic:'Voice commands',voiceListening:'Listening (next, back, timer, read, finish)…',voiceUnsupported:'Voice control not supported in this browser.',
+aiKeyTitle:'AI Copilot (Gemini 4 Hydrogen)',aiKeySub:'Serverless AI runs with Vercel GEMINI_API_KEY, or add an optional personal Gemini key for this browser:',
+aiKeyPh:'Paste Gemini API key (optional)',aiKeySave:'Save AI key',aiKeySaved:'AI key saved locally',
+aiAgentBadge:'Gemini 4 Hydrogen',aiFallbackBadge:'Dataset Fallback',co2Unit:'kg CO2e',mealLogged:'{n} logged ({k} kcal)',mealLogBtn:'Log meal nutrition',
+mealAnalyzeResult:'Dish nutrition & footprint'
 };
 var AR={
 today:'اليوم',pantry:'المؤن',scan:'مسح',scanFull:'مسح الفاتورة',recipes:'الوصفات',plan:'خطة الأسبوع',chefs:'الطهاة',list:'قائمة التسوق',chat:'اسأل سيج',settings:'الإعدادات',menu:'القائمة',
@@ -1140,7 +1203,28 @@ slots:['فطور','غداء','عشاء'],
 cats:['خضار وفواكه','ألبان وبيض','بروتين','حبوب ومعكرونة','معلبات','أعشاب وبهارات','مخبوزات','مجمّدات','خبز وحلويات','أساسيات المؤن'],
 locs:['الثلاجة','المؤن','الفريزر'],
 cuis:['الكل','صحي','إماراتي','شامي','إيطالي','هندي','آسيوي','متوسطي','مكسيكي','حلويات'],
-meals:['الكل','فطور','غداء','عشاء','تحلية']
+meals:['الكل','فطور','غداء','عشاء','تحلية'],
+impact:'الأثر البيئي',k_impact:'الكربون والماء والتوفير',
+cameraScan:'كاميرا ذكية',barcodeScan:'باركود',cameraStart:'تشغيل الكاميرا',cameraStop:'إيقاف الكاميرا',cameraUpload:'رفع صورة',
+captureAnalyze:'التقاط وتحليل',scanModeReceipt:'فاتورة',scanModeFridge:'مكوّنات الثلاجة',scanModeMeal:'تحليل وجبة',
+camIdle:'وجّه الكاميرا نحو الفاتورة أو الثلاجة المفتوحة أو طبقك',
+camAnalyzing:'يقوم نموذج Gemini 4 Hydrogen بتحليل الصورة…',
+camDenied:'الكاميرا غير متاحة — يمكنك رفع صورة من جهازك بدلاً منها.',
+barcodeTitle:'فحص الباركود من Open Food Facts',barcodePh:'أدخل رقم الباركود (مثال: 3017620422003)',lookupBarcode:'بحث',
+barcodeDetect:'مسح الباركود بالكاميرا',barcodeSamples:'جرّب باركوداً جاهزاً:',addBarcodeItem:'أضف إلى المخزون',
+nutriScore:'التقييم الغذائي',ecoScore:'التقييم البيئي',
+globalPh:'ابحث في الوصفات العالمية عبر TheMealDB API (مثال: pasta, curry)…',globalBtn:'بحث عالمي',
+globalTitle:'نتائج الوصفات العالمية',globalSave:'احفظ في وصفاتي',globalSaved:'تم حفظ {n} في وصفاتك',searchingGlobal:'جارٍ البحث في قاعدة البيانات العالمية…',
+impactTitle:'الأثر البيئي',impactTitle2:'والصحي',impactSub:'محسوب بناءً على بيانات التغذية USDA ومعاملات الانبعاثات Poore & Nemecek ومنع هدر الطعام.',
+co2Saved:'انبعاثات موفّرة',waterSaved:'مياه عذبة موفّرة',moneySaved:'توفير مالي',sustScore:'مؤشر الاستدامة',
+healthyRate:'نسبة الوجبات الصحية',greenReceiptsN:'فواتير إلكترونية خضراء',atRiskCo2:'{k} كجم CO2e في {n} مكوّن قارب على الانتهاء — اطبخها أولاً!',
+sdgTitle:'التوافق مع أهداف التنمية المستدامة',dataMethodology:'قواعد البيانات العلمية المعتمدة',
+co2CompTitle:'مقارنة البصمة الكربونية (كجم CO2e لكل كجم)',
+voiceRead:'اقرأ الخطوة صوتياً',voiceMic:'أوامر صوتية',voiceListening:'يستمع (التالي، السابق، مؤقت، اقرأ، إنهاء)…',voiceUnsupported:'التحكم الصوتي غير مدعوم في هذا المتصفح.',
+aiKeyTitle:'المساعد الذكي (Gemini 4 Hydrogen)',aiKeySub:'يعمل الذكاء الاصطناعي عبر خادم Vercel، أو أضف مفتاح Gemini شخصياً اختيارياً لهذا المتصفح:',
+aiKeyPh:'الصق مفتاح Gemini API (اختياري)',aiKeySave:'حفظ المفتاح',aiKeySaved:'تم حفظ المفتاح محلياً',
+aiAgentBadge:'Gemini 4 Hydrogen',aiFallbackBadge:'وضع البيانات المحلي',co2Unit:'كجم CO2e',mealLogged:'تم تسجيل {n} ({k} سعرة)',mealLogBtn:'سجّل سعرات الوجبة',
+mealAnalyzeResult:'تحليل تغذية وبصمة الطبق'
 };
 function t(k,v){var d=state&&state.lang==='ar'?AR:EN;var s=(d[k]!==undefined?d[k]:EN[k]);if(typeof s!=='string')return s==null?k:s;
   if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1255,7 +1339,8 @@ out:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="current
 user:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
 heart:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20Z"/></svg>',
 ref:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg>',
-fire:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.6-2.4-.6-2.4 2.4 1.4 3.6 3.4 3.6 5.4a6 6 0 1 1-12 0C6 8.5 12 7 12 2Z"/></svg>'
+fire:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.6-2.4-.6-2.4 2.4 1.4 3.6 3.4 3.6 5.4a6 6 0 1 1-12 0C6 8.5 12 7 12 2Z"/></svg>',
+impact:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c2-4.5 5-6 8.5-6-1 4-3 7.5-8.5 6Z"/><path d="M8.5 14.5 7 17"/></svg>'
 };
 function dishArt(kind,c1,c2){var id='g'+Math.random().toString(36).slice(2,7);
   var g='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>';
@@ -1274,7 +1359,7 @@ function grad(c){var g=GR[c]||GR.Any;return 'linear-gradient(135deg,'+g[0]+','+g
 window.sagePhotoError=function(img){var a=(img.getAttribute('data-alts')||'').split('|').filter(Boolean);
   if(a.length){img.setAttribute('data-alts',a.slice(1).join('|'));img.src=a[0];}else img.style.display='none';};
 function photoHTML(r){var g=GR[r.cuisine]||GR.Any;var custom=assets.photos[r.id];
-  var u=(custom?[custom]:(r.photo?[r.photo]:(PHOTOS[r.id]||[]))).slice();
+  var u=(custom?[custom]:(r.photo?[r.photo]:(r.thumbUrl?[r.thumbUrl]:(PHOTOS[r.id]||[])))).slice();
   return '<div class="ph" style="background:'+grad(r.cuisine)+'"><span class="fb">'+dishArt(r.art||'bowl',g[0],g[1])+'</span>'+
   (u[0]?'<img src="'+esc(u[0])+'" data-alts="'+esc(u.slice(1).join('|'))+'" alt="'+esc(L(r,'name'))+'" loading="lazy" onerror="sagePhotoError(this)">':'')+'</div>';}
 function thumb(r,c){return '<span class="'+(c||'th')+'">'+photoHTML(r)+'</span>';}
@@ -1331,14 +1416,30 @@ function ingName(i){return isAr()?arName(i.n,i.k):i.n;}
 function itemName(p){return isAr()?arName(p.name,p.key):p.name;}
 var KW=[['vine leaves','vine-leaves'],['warak enab','vine-leaves'],['minced beef','beef'],['ground beef','beef'],['pomegranate molasses','pomegranate'],['chia seeds','chia'],['cooking cream','cream'],['heavy cream','cream'],['sour cream','yogurt'],['salmon fillet','salmon'],['coconut milk','coconut-milk'],['chopped tomato','tomato-can'],['canned tomato','tomato-can'],['tomato paste','tomato-can'],['tomato sauce','tomato-can'],['olive oil','olive-oil'],['soy sauce','soy-sauce'],['spinach','spinach'],['tomato','tomato'],['milk','milk'],['chicken','chicken'],['beef','beef'],['lamb','beef'],['salmon','salmon'],['mozzarella','mozzarella'],['akkawi','mozzarella'],['parmesan','parmesan'],['mascarpone','mascarpone'],['cream','cream'],['quinoa','quinoa'],['avocado','avocado'],['broccoli','broccoli'],['chia','chia'],['espresso','coffee'],['coffee','coffee'],['kataifi','kataifi'],['kunafa','kataifi'],['pomegranate','pomegranate'],['yogurt','yogurt'],['yoghurt','yogurt'],['labneh','yogurt'],['egg','egg'],['halloumi','halloumi'],['feta','feta'],['basmati','rice'],['rice','rice'],['lasagna','pasta'],['penne','pasta'],['pasta','pasta'],['lentil','lentil'],['chickpea','chickpea'],['coconut','coconut-milk'],['onion','onion'],['garlic','garlic'],['lemon','lemon'],['lime','lemon'],['carrot','carrot'],['pepper','pepper'],['coriander','coriander'],['parsley','coriander'],['basil','coriander'],['mint','mint'],['herb','coriander'],['pita','pita'],['bread','pita'],['butter','butter'],['oil','olive-oil'],['peas','peas'],['cucumber','cucumber'],['potato','potato'],['tortilla','tortilla'],['soy','soy-sauce'],['ginger','ginger'],['sugar','sugar'],['ladyfinger','flour'],['flour','flour'],['cocoa','cocoa'],['chocolate','cocoa'],['honey','honey'],['oat','oats'],['banana','banana'],['date','dates'],['tahini','tahini'],['pistachio','nuts'],['almond','nuts'],['nut','nuts'],['berr','berries'],['strawberr','berries'],['cumin','spice'],['turmeric','spice'],['paprika','spice'],['cinnamon','spice'],['cardamom','spice'],['oregano','spice'],['thyme','spice'],['spice','spice'],['salt','spice'],['masala','spice'],['vanilla','spice'],['baking','spice']];
 function gKey(n){var s=String(n).toLowerCase();for(var i=0;i<KW.length;i++)if(s.indexOf(KW[i][0])>-1)return KW[i][1];return s.split(/\s+/)[0].replace(/[^a-z-]/g,'')||'item';}
-function gCat(k){if(['spinach','tomato','onion','garlic','lemon','carrot','pepper','cucumber','potato','ginger','banana','berries','avocado','broccoli'].indexOf(k)>-1)return 'Produce';
-  if(['milk','yogurt','egg','halloumi','feta','mozzarella','parmesan','cream','mascarpone','butter'].indexOf(k)>-1)return 'Dairy & Eggs';if(['chicken','beef','salmon'].indexOf(k)>-1)return 'Protein';
-  if(['rice','pasta','lentil','oats','quinoa','chia'].indexOf(k)>-1)return 'Grains & Pasta';if(['chickpea','tomato-can','coconut-milk','vine-leaves'].indexOf(k)>-1)return 'Canned & Jarred';
+function gCat(k){if(typeof ITEMCAT!=='undefined'&&ITEMCAT[k])return ITEMCAT[k];
+  if(['spinach','tomato','onion','garlic','lemon','carrot','pepper','cucumber','potato','ginger','banana','berries','avocado','broccoli','eggplant','zucchini','mushrooms','sweet-potato','apple','orange','mango'].indexOf(k)>-1)return 'Produce';
+  if(['milk','almond-milk','yogurt','egg','halloumi','feta','mozzarella','parmesan','cream','mascarpone','butter'].indexOf(k)>-1)return 'Dairy & Eggs';if(['chicken','beef','lamb','salmon','shrimp','tofu'].indexOf(k)>-1)return 'Protein';
+  if(['rice','pasta','lentil','oats','quinoa','chia','bulgur','couscous'].indexOf(k)>-1)return 'Grains & Pasta';if(['chickpea','black-beans','tuna','tomato-can','coconut-milk','vine-leaves'].indexOf(k)>-1)return 'Canned & Jarred';
   if(['coriander','mint','spice'].indexOf(k)>-1)return 'Herbs & Spices';if(['pita','tortilla'].indexOf(k)>-1)return 'Bakery';if(k==='peas')return 'Frozen';
   if(['sugar','flour','cocoa','kataifi'].indexOf(k)>-1)return 'Baking';return 'Pantry Staples';}
-function gLoc(k){if(k==='peas')return 'Freezer';
-  if(['spinach','tomato','milk','chicken','beef','salmon','yogurt','egg','halloumi','feta','mozzarella','parmesan','cream','mascarpone','butter','pepper','coriander','mint','cucumber','carrot','pita','tortilla','ginger','banana','berries','avocado','broccoli','kataifi'].indexOf(k)>-1)return 'Fridge';return 'Pantry';}
+function gLoc(k){if(typeof ITEMLOC!=='undefined'&&ITEMLOC[k])return ITEMLOC[k];
+  if(k==='peas')return 'Freezer';
+  if(['spinach','tomato','milk','almond-milk','chicken','beef','lamb','salmon','shrimp','tofu','yogurt','egg','halloumi','feta','mozzarella','parmesan','cream','mascarpone','butter','pepper','coriander','mint','cucumber','carrot','pita','tortilla','ginger','banana','berries','avocado','broccoli','kataifi','eggplant','zucchini','mushrooms','apple','orange','mango'].indexOf(k)>-1)return 'Fridge';return 'Pantry';}
 function emo(k){return EMO[k]||'🛒';}
+var CO2KG={chicken:9.9,beef:60,lamb:39.7,salmon:13.6,tuna:6.1,shrimp:26.9,tofu:3.2,'rice-cooked':2.2,rice:4.45,pasta:1.57,bulgur:1.4,couscous:1.5,lentil:0.9,chickpea:0.8,'black-beans':0.85,'tomato-can':1.4,'coconut-milk':1.8,onion:0.5,garlic:0.6,lemon:0.39,carrot:0.43,pepper:1.1,tomato:2.09,spinach:0.7,eggplant:0.9,zucchini:0.65,mushrooms:0.9,'sweet-potato':0.45,milk:3.15,'almond-milk':0.7,yogurt:2.9,egg:4.67,halloumi:11.5,feta:10.8,mozzarella:11.2,parmesan:16.5,cream:5.2,mascarpone:8.4,butter:11.5,'olive-oil':5.4,peas:0.98,cucumber:0.5,potato:0.46,pita:1.3,tortilla:1.4,'soy-sauce':1.8,ginger:0.9,spice:1.5,sugar:3.2,flour:1.57,cocoa:19,honey:1.8,oats:2.48,banana:0.86,apple:0.43,orange:0.39,mango:0.7,dates:0.8,tahini:2.1,nuts:0.43,walnuts:0.43,berries:1.53,'vine-leaves':0.9,pomegranate:1.2,quinoa:1.4,avocado:2.5,broccoli:0.6,chia:1.1,mint:0.6,coriander:0.6,coffee:28.5,kataifi:1.6};
+var WATERKG={chicken:4325,beef:15415,lamb:10412,salmon:2000,tuna:1800,shrimp:3515,tofu:2145,'rice-cooked':1250,rice:2497,pasta:1849,bulgur:1827,couscous:1849,lentil:4055,chickpea:4177,'black-beans':4000,'tomato-can':214,'coconut-milk':2687,onion:272,garlic:589,lemon:642,carrot:195,pepper:379,tomato:214,spinach:292,eggplant:362,zucchini:353,mushrooms:450,'sweet-potato':383,milk:628,'almond-milk':371,yogurt:650,egg:3265,halloumi:3178,feta:3178,mozzarella:3178,parmesan:3500,cream:2100,mascarpone:2800,butter:5553,'olive-oil':4400,peas:595,cucumber:353,potato:287,pita:1608,tortilla:1400,'soy-sauce':1200,ginger:400,spice:900,sugar:1782,flour:1827,cocoa:17196,honey:500,oats:1788,banana:790,apple:822,orange:560,mango:1800,dates:2277,tahini:5500,nuts:9063,walnuts:9280,berries:413,'vine-leaves':600,pomegranate:850,quinoa:1644,avocado:1981,broccoli:285,chia:1400,mint:280,coriander:280,coffee:15897,kataifi:1600};
+var ITEMCAT={},ITEMLOC={};
+function recipeCO2(r){var tC=0,tW=0;(r.ing||[]).forEach(function(i){if(!i||(!i.n&&!i.k))return;var k=i.nk||i.k||gKey(i.n);var kg=grams(i,i.q)/1000;tC+=kg*(CO2KG[k]||1.5);tW+=kg*(WATERKG[k]||1000);});
+  var s=Math.max(1,r.serv||1);return {totalKg:Math.round(tC*100)/100,perServingKg:Math.round(tC/s*100)/100,waterLPerServing:Math.round(tW/s)};}
+function calcImpactSummary(){var expC=0,expd=0,riskCo2=0,savedCo2=0,savedWater=0,hlCook=0;
+  state.pantry.forEach(function(p){var d=daysLeft(p.expires);if(d<0)expd++;else if(d<=soonD()){expC++;riskCo2+=(grams({k:p.key,u:p.unit},p.qty)/1000)*(CO2KG[p.key]||1.8);}});
+  state.cooked.forEach(function(c){var r=rById(c.rid);if(!r)return;var cc=recipeCO2(r);savedCo2+=Math.max(.45,cc.totalKg*.35);savedWater+=Math.round(cc.waterLPerServing*(r.serv||2)*.25);if(isHealthy(r))hlCook++;});
+  var greenN=state.receipts.filter(function(r){return r.green;}).length;
+  savedCo2+=greenN*0.04+(state.streak.total||0)*0.12;savedWater+=(state.streak.total||0)*60;
+  var moneySaved=Math.round((state.cooked.length*22+greenN*2+(state.streak.total||0)*4)*10)/10;
+  var sust=clamp(Math.round(42+state.cooked.length*7+greenN*5-expd*8),0,100);
+  var hlPct=state.cooked.length?Math.round(hlCook/state.cooked.length*100):0;
+  return {co2Kg:Math.round(savedCo2*100)/100,waterL:Math.round(savedWater),moneyAed:moneySaved,sust:sust,hlPct:hlPct,greenN:greenN,expC:expC,riskCo2Kg:Math.round(riskCo2*100)/100};}
 var TIPS={spinach:'Sealed box with a paper towel, unwashed. Freeze wilting leaves for soups.',tomato:'Store stem-side down at room temperature away from sunlight; refrigerate only when very ripe.',milk:'Middle shelf, not the door. Freeze in portions up to 1 month.',chicken:'1–2 days in the fridge. Freeze today if you will not cook it by then.',beef:'Keep coldest on the bottom shelf and cook within 2 days, or freeze flat in a zip bag.',salmon:'Pat dry, wrap tightly, and store over ice on the bottom shelf; cook within 2 days.',yogurt:'Often keeps a week past its date; trust smell and look.',egg:'Float test: sinks means fresh. Keep in the carton on a shelf.',halloumi:'Keep in brine or parchment in a box. Grills well from frozen.',feta:'Submerge in salted water or olive oil so it does not dry out.',mozzarella:'Keep sealed in its whey or wrapped tight in the fridge up to 10 days.',parmesan:'Wrap in baking paper inside an airtight container; keeps for weeks in the fridge.',cream:'Keep cold at the back of the fridge and use within a week of opening.',mascarpone:'Keep sealed and very cold; stir gently before whipping so it stays silky.',rice:'Airtight, cool, dark. Cooked rice: fridge 1 day, reheat once.',pasta:'Airtight, away from steam. Cooked pasta keeps 3 days.',lentil:'Airtight up to a year. Cooked lentils freeze flat and fast.',chickpea:'Opened can: glass box with their liquid, fridge 3–4 days.','tomato-can':'Opened: glass container, fridge 3–4 days, or freeze in cubes.','coconut-milk':'Opened: sealed box, fridge 3 days, or freeze in cubes.','vine-leaves':'Keep unopened jars in a cool cupboard; refrigerate leftover leaves submerged in their brine.',pomegranate:'Store in a cool dark cupboard; refrigerate after opening to keep the tang bright.',quinoa:'Airtight jar in a cool cupboard up to a year; rinse well just before cooking.',avocado:'Ripen at room temp, then move to the fridge to hold for 3–4 days. Sprinkle cut halves with lemon.',broccoli:'Wrap loosely in a damp paper towel in the crisper drawer for up to 6 days.',chia:'Airtight glass jar in a cool dark pantry or fridge up to a year.',coffee:'Keep beans or grounds airtight away from light, heat, and moisture.',kataifi:'Keep chilled in the fridge for a few days or freeze tightly wrapped up to 3 months.',onion:'Cool, dark, ventilated, away from potatoes.',garlic:'Dry dark basket for bulbs. Peeled cloves freeze well.',lemon:'Fridge doubles their life. Freeze the zest before juicing.',carrot:'Remove tops, store in a box of water in the fridge.',pepper:'Crisper drawer, unwashed. Wrinkled ones are perfect roasted.',coriander:'Stems in a glass of water, bag over the top, fridge.',mint:'Stems in water, or freeze whole leaves for tea.',pita:'Freeze the day you buy; toast straight from frozen.',butter:'Wrapped in the fridge, or freeze up to 6 months.','olive-oil':'Dark cupboard away from the hob. Light turns it rancid.',peas:'Frozen 8+ months. No thawing needed.',cucumber:'Fridge wrapped in paper. Pickle tired ones.',potato:'Dark and cool in a paper bag.',tortilla:'Sealed in the fridge, or freeze between paper sheets.','soy-sauce':'Cool cupboard is fine; fridge keeps flavour longer.',ginger:'Freeze whole and grate from frozen.',spice:'Airtight, dark, away from steam.',sugar:'Airtight jar. Brown sugar: add a bread slice.',flour:'Airtight, cool. Wholegrain lives longer in the fridge.',cocoa:'Airtight and dark. It absorbs smells.',honey:'Room temperature, sealed. Never fridge it.',oats:'Airtight jar up to a year.',banana:'Room temp until ripe, then fridge. Peel and freeze for baking.',dates:'Airtight, cool and dark. They freeze beautifully.',tahini:'Stir the oil back in. Fridge after opening.',nuts:'Fridge or freezer — their oils go rancid fast.',berries:'Do not wash until you eat them. Paper towel in the box.'};
 var TIPS_AR={spinach:'علبة محكمة مع منديل ورقي، دون غسل. جمّد الأوراق الذابلة للشوربات.',tomato:'احفظها مقلوبة بحرارة الغرفة بعيداً عن الشمس؛ وبالثلاجة فقط عند النضج التام.',milk:'الرف الأوسط وليس الباب. جمّده بحصص حتى شهر.',chicken:'يوم إلى يومين في الثلاجة. جمّده اليوم إن لن تطبخه.',beef:'احفظه في أبرد رف بالثلاجة واطبخه خلال يومين أو جمّده مسطّحاً.',salmon:'جفّفه بورق مطبخ ولفّه بإحكام في الرف السفلي واطبخه خلال يومين.',yogurt:'غالباً يبقى أسبوعاً بعد التاريخ؛ اعتمد على الرائحة والمظهر.',egg:'اختبار الطفو: يغوص يعني طازج. احفظه بالكرتون على رف.',halloumi:'في محلوله أو ورق زبدة داخل علبة. يُشوى من المجمّد.',feta:'اغمره بماء مملّح أو زيت زيتون كي لا يجف.',mozzarella:'احفظها مغلقة في مائها أو ملفوفة جيداً بالثلاجة حتى ١٠ أيام.',parmesan:'لفّها بورق زبدة داخل علبة محكمة بالثلاجة لتدوم أسابيع.',cream:'احفظها في الجزء الخلفي الأبرد من الثلاجة واستخدمها خلال أسبوع من الفتح.',mascarpone:'احفظها باردة ومحكمة، وحرّكها برفق قبل الخفق.',rice:'محكم الإغلاق، بارد ومظلم. المطبوخ: يوم بالثلاجة وتسخين واحد.',pasta:'محكم بعيداً عن البخار. المطبوخة تبقى ٣ أيام.',lentil:'محكم حتى سنة. المطبوخ يتجمّد مسطّحاً بسرعة.',chickpea:'بعد الفتح: علبة زجاجية بسائله، ٣–٤ أيام.','tomato-can':'بعد الفتح: وعاء زجاجي ٣–٤ أيام أو جمّده مكعبات.','coconut-milk':'بعد الفتح: علبة محكمة ٣ أيام أو مكعبات بالفريزر.','vine-leaves':'المرطبان المغلق في خزانة باردة، والباقي بالثلاجة مغموراً بالمحلول.',pomegranate:'في خزانة مظلمة باردة، وبالثلاجة بعد الفتح للحفاظ على النكهة.',quinoa:'برطمان محكم في خزانة باردة حتى سنة؛ اغسلها جيداً قبل الطبخ.',avocado:'ينضج بحرارة الغرفة ثم بالثلاجة ٣–٤ أيام. اعصر ليموناً على النصف المتبقي.',broccoli:'لفّه برفق بمنديل رطب في درج الخضار حتى ٦ أيام.',chia:'برطمان زجاجي محكم في خزانة مظلمة أو الثلاجة حتى سنة.',coffee:'في علبة محكمة بعيداً عن الضوء والحرارة والرطوبة.',kataifi:'بالثلاجة لعدة أيام أو بالفريزر ملفوفة بإحكام حتى ٣ أشهر.',onion:'بارد ومظلم وجيد التهوية، بعيداً عن البطاطس.',garlic:'سلة جافة مظلمة. الفصوص المقشّرة تتجمّد جيداً.',lemon:'الثلاجة تضاعف عمره. جمّد القشر قبل العصر.',carrot:'أزل العروش واحفظه بعلبة ماء في الثلاجة.',pepper:'درج الخضار دون غسل. المتغضّن ممتاز للشوي.',coriander:'السيقان في كوب ماء وكيس فوقها، بالثلاجة.',mint:'سيقان في ماء، أو جمّد الأوراق للشاي.',pita:'جمّده يوم الشراء؛ حمّصه من المجمّد مباشرة.',butter:'ملفوفة بالثلاجة أو مجمّدة حتى ٦ أشهر.','olive-oil':'خزانة مظلمة بعيداً عن الموقد. الضوء يفسده.',peas:'مجمّدة ٨ أشهر فأكثر. لا تحتاج إذابة.',cucumber:'بالثلاجة ملفوفاً بورق. تخلّل الذابل.',potato:'مظلم وبارد في كيس ورقي.',tortilla:'محكمة بالثلاجة أو مجمّدة بين أوراق.','soy-sauce':'خزانة باردة تكفي؛ الثلاجة تحفظ النكهة أطول.',ginger:'جمّده كاملاً وابشره من المجمّد.',spice:'محكم، مظلم، بعيداً عن البخار.',sugar:'برطمان محكم. السكر البني: أضف شريحة خبز.',flour:'محكم وبارد. الأسمر أطول عمراً بالثلاجة.',cocoa:'محكم ومظلم؛ يمتص الروائح.',honey:'حرارة الغرفة ومحكم. لا تضعه بالثلاجة.',oats:'برطمان محكم حتى سنة.',banana:'حرارة الغرفة حتى ينضج ثم الثلاجة. قشّره وجمّده للخبز.',dates:'محكم وبارد ومظلم. يتجمّد ممتازاً.',tahini:'أعد خلط الزيت. بالثلاجة بعد الفتح.',nuts:'ثلاجة أو فريزر — زيوتها تفسد سريعاً.',berries:'لا تغسلها حتى الأكل. منديل ورقي بالعلبة.'};
 function tip(k){return isAr()?(TIPS_AR[k]||TIPS[k]):TIPS[k];}
@@ -1571,7 +1672,7 @@ function seed(){
   function P(n,k,q,u,e,p){return {id:uid(),name:n,key:k,emoji:emo(k),qty:q,unit:u,cat:gCat(k),loc:gLoc(k),added:dISO(e-(SHELF[k]||14)),expires:dISO(e),price:p,src:'Lulu Hypermarket',notes:''};}
   var pl={};pl[dk(new Date().getDay())]={Breakfast:'r5',Dinner:'r9'};
   pl[dk((new Date().getDay()+1)%7)]={Dinner:'r6',Lunch:'r13'};pl[dk((new Date().getDay()+2)%7)]={Dinner:'r1'};
-  return {v:8,user:null,lang:'en',theme:'light',sound:true,onboarded:false,joined:dISO(-23),
+  return {v:8,user:null,lang:'en',theme:'light',sound:true,onboarded:false,joined:dISO(-23),geminiKey:'',
   prefs:{servings:2,cuisine:'Any',soonDays:3,motion:true,units:'metric',kcalTarget:2000},
   chefs:['c1','c2','c3'],myRecipes:[],
   pantry:[P('Baby spinach','spinach',200,'g',1,6.75),P('Cherry tomatoes','tomato',400,'g',2,8.95),P('Fresh milk 1L','milk',1,'L',2,6.5),
@@ -1597,7 +1698,7 @@ function seed(){
   savedViews:[{id:uid(),name:'Expiring soon',nameAr:'قارب على الانتهاء',cat:'All',status:'soon',sort:'expiry',q:''}],chat:[],
   streak:{count:5,best:9,last:dISO(-1),total:23,days:[dISO(-6),dISO(-5),dISO(-4),dISO(-3),dISO(-2),dISO(-1)]},
   controls:{cuisine:'Any',servings:2,chef:'all',maxTime:60,maxKcal:900,expiringFirst:true,veg:false,dairyFree:false,meal:'Any',sweetOnly:false,healthyOnly:false}};}
-function norm(p){var wasOld=!p.v||p.v<8;p.v=8;if(!p.lang)p.lang='en';if(!p.myRecipes)p.myRecipes=[];
+function norm(p){var wasOld=!p.v||p.v<8;p.v=8;if(!p.lang)p.lang='en';if(!p.myRecipes)p.myRecipes=[];if(p.geminiKey===undefined)p.geminiKey='';
   if(!p.prefs)p.prefs=seed().prefs;if(!p.prefs.kcalTarget)p.prefs.kcalTarget=2000;
   if(!p.controls)p.controls=seed().controls;if(!p.controls.maxKcal)p.controls.maxKcal=900;
   if(p.controls.healthyOnly===undefined)p.controls.healthyOnly=false;
@@ -1646,7 +1747,31 @@ function clearImages(){assets.photos={};assetsVolatile=false;warned=false;lastAs
   persist();render();SND.del();toast(t('imagesCleared'),{icon:'🧹'});}
 load();
 var ui={view:'today',authTab:'in',pf:{cat:'All',status:'all',sort:'expiry',q:''},sel:[],cf:{q:'',cuisine:'Any',followingOnly:false,sort:'match'},
-scanTab:'sample',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,drawer:null,busy:false,dragId:null,planDrag:null,cups:[],cook:null,timer:null,left:0,editor:null,photoTarget:null,logoSlot:'light'};
+scanTab:'camera',scanStage:'idle',scanLines:[],scanTok:0,scanSrc:null,camMode:'fridge',camBusy:false,camStream:null,camError:'',barcodeQuery:'',barcodeBusy:false,barcodeRes:null,mealScanRes:null,
+globalQ:'',globalBusy:false,globalResults:[],interactionId:null,listening:false,speechRec:null,
+drawer:null,busy:false,dragId:null,planDrag:null,cups:[],cook:null,timer:null,left:0,editor:null,photoTarget:null,logoSlot:'light'};
+function hydrateDatasets(){
+  if(typeof fetch!=='function')return;
+  fetch('/data/nutrition_co2_dataset.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.ingredients)return;
+    if(Array.isArray(d.aliases)&&d.aliases.length)KW=d.aliases;
+    if(d.itemTranslationsAr)Object.keys(d.itemTranslationsAr).forEach(function(k){ARN[k]=d.itemTranslationsAr[k];});
+    Object.keys(d.ingredients).forEach(function(k){var it=d.ingredients[k];
+      if(it.nu)NU[k]=it.nu;if(it.shelfDays)SHELF[k]=it.shelfDays;if(it.emoji)EMO[k]=it.emoji;
+      if(it.nameAr)ARK[k]=it.nameAr;if(it.co2PerKg!=null)CO2KG[k]=it.co2PerKg;if(it.waterLPerKg!=null)WATERKG[k]=it.waterLPerKg;
+      if(it.gpc)GPC[k]=it.gpc;if(it.tip)TIPS[k]=it.tip;if(it.tipAr)TIPS_AR[k]=it.tipAr;
+      if(it.sub)SUBS[k]=it.sub;if(it.subAr)SUBS_AR[k]=it.subAr;
+      if(it.cat)ITEMCAT[k]=it.cat;if(it.loc)ITEMLOC[k]=it.loc;});
+    if(state&&state.user)render();
+  }).catch(function(){});
+  fetch('/data/recipes_dataset.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!Array.isArray(d.recipes))return;
+    if(d.photos)Object.keys(d.photos).forEach(function(id){PHOTOS[id]=d.photos[id];});
+    var haveIds={};BASE.forEach(function(r){haveIds[r.id]=1;});
+    d.recipes.forEach(function(r){if(!haveIds[r.id])BASE.push(r);});
+    if(state&&state.user)render();
+  }).catch(function(){});
+}
 function allR(){return BASE.concat(state.myRecipes);}
 function rById(id){var a=allR();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
 function chefR(id){return allR().filter(function(r){return r.chef===id;});}
@@ -1716,7 +1841,7 @@ function unitSeg(){return '<span class="unit-seg"><button class="'+(state.prefs.
 function plannedN(){var n=0;Object.keys(state.plan).forEach(function(k){Object.keys(state.plan[k]).forEach(function(s){if(state.plan[k][s])n++;});});return n;}
 function openListN(){return state.list.filter(function(l){return !l.checked;}).length;}
 var VIEWS=[{id:'today',ic:IC.today},{id:'pantry',ic:IC.pantry},{id:'scan',ic:IC.scan},{id:'recipes',ic:IC.recipes},
-{id:'plan',ic:IC.plan},{id:'chefs',ic:IC.chefs},{id:'list',ic:IC.list},{id:'chat',ic:IC.ai},{id:'settings',ic:IC.gear}];
+{id:'plan',ic:IC.plan},{id:'chefs',ic:IC.chefs},{id:'impact',ic:IC.impact},{id:'list',ic:IC.list},{id:'chat',ic:IC.ai},{id:'settings',ic:IC.gear}];
 function vLabel(id){return id==='scan'?t('scanFull'):t(id);}
 function renderNav(){
   $('#side-nav').innerHTML=VIEWS.map(function(v){var b='';
@@ -1731,7 +1856,7 @@ function renderNav(){
   var mn=[{id:'today',ic:IC.today},{id:'pantry',ic:IC.pantry},{id:'scan'},{id:'recipes',ic:IC.recipes},{id:'menu',ic:IC.grid}];
   $('#mobilenav').innerHTML=mn.map(function(v){
     if(v.id==='scan')return '<button class="mn" data-action="nav" data-view="scan" aria-label="'+t('scanFull')+'"><span class="mn-scan">'+IC.scan+'</span></button>';
-    var on=ui.view===v.id||(v.id==='menu'&&['plan','chefs','list','chat','settings','menu'].indexOf(ui.view)>-1);
+    var on=ui.view===v.id||(v.id==='menu'&&['plan','chefs','impact','list','chat','settings','menu'].indexOf(ui.view)>-1);
     var b=(v.id==='pantry'&&soonN())?'<span class="mn-badge">'+soonN()+'</span>':'';
     return '<button class="mn '+(on?'on':'')+'" data-action="nav" data-view="'+v.id+'">'+v.ic+'<span>'+t(v.id)+'</span>'+b+'</button>';}).join('');
   $('#crumb').textContent=ui.view==='menu'?t('menu'):vLabel(ui.view);
@@ -1785,14 +1910,45 @@ function viewToday(){
   '<div class="card tonight"><div class="tc-ph">'+photoHTML(pick)+'<span class="kcal-tag"><b class="num">'+pn.kcal+'</b><span>'+t('kcalServing')+'</span></span></div>'+
   '<div class="tc-in"><h3>'+esc(L(pick,'name'))+'</h3>'+
   '<div class="chef-line" data-action="open-chef" data-id="'+pc.id+'" style="margin-bottom:9px">'+chefAv(pc,38)+'<span><span class="t">'+esc(L(pc,'name'))+'</span><br><span class="s">'+esc(L(pc,'style'))+'</span></span></div>'+
-  '<div class="tc-meta"><span class="badge b-fresh">'+t('inPantry',{n:ps.pct})+'</span><span class="badge b-kcal">'+IC.fire+' '+pn.kcal+'</span>'+(ps.missing.length?'<span class="badge b-soon">'+t('toBuy',{n:ps.missing.length})+'</span>':'<span class="badge b-info">'+t('nothingToBuy')+' ✨</span>')+'</div>'+
+  '<div class="tc-meta"><span class="badge b-fresh">'+t('inPantry',{n:ps.pct})+'</span><span class="badge b-kcal">'+IC.fire+' '+pn.kcal+'</span><span class="badge b-info">🌱 '+recipeCO2(pick).perServingKg+' kg CO2</span>'+(ps.missing.length?'<span class="badge b-soon">'+t('toBuy',{n:ps.missing.length})+'</span>':'<span class="badge b-info">'+t('nothingToBuy')+' ✨</span>')+'</div>'+
   '<button class="btn btn-primary btn-block" data-action="cook-start" data-id="'+pick.id+'">'+t('startCooking')+'</button></div></div></section>'+
   '<section class="sec" style="order:6"><div class="sec-title">✨ '+t('spotlight')+'</div>'+
   '<div class="card spotlight"><div class="sp-top">'+chefAv(sp,48)+'<div><h3>'+esc(L(sp,'name'))+'</h3><div style="font-size:11.5px;color:var(--ink-soft);font-weight:700">'+cuisL(sp.cuisine)+' · '+t('recipesN',{n:chefR(sp.id).length})+'</div></div></div>'+
   '<div class="sp-bio">'+esc(L(sp,'bio'))+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="follow-btn '+(isF(sp.id)?'on':'')+'" data-action="follow" data-id="'+sp.id+'">'+(isF(sp.id)?'♥ '+t('followingBtn'):'♡ '+t('follow'))+'</button>'+(spTop?'<button class="btn btn-ghost btn-sm" data-action="open-recipe" data-id="'+spTop.r.id+'">'+t('topDish')+'</button>':'')+'</div></div></section>'+
   '</div></div></div>';}
+function viewImpact(){
+  var im=calcImpactSummary(),kmEq=Math.round(im.co2Kg*4.1*10)/10;
+  var bars=[
+    {n:isAr()?'عدس وحمص وبقوليات':'Lentils & Chickpeas',v:0.9,c:'#5E8C4A'},
+    {n:isAr()?'أرز ودجاج':'Basmati Rice & Chicken',v:7.2,c:'#E5A33C'},
+    {n:isAr()?'فيليه سلمون':'Salmon Fillet',v:13.6,c:'#5FA8D3'},
+    {n:isAr()?'لحم بقري مفروم':'Minced Beef',v:60.0,c:'#DE5B67'}
+  ];
+  return '<div class="view"><div class="v-head"><div><h1 class="v-title">'+t('impactTitle')+' <em>'+t('impactTitle2')+'</em></h1><p class="v-sub">'+t('impactSub')+'</p></div>'+
+  '<div class="v-actions"><button class="btn btn-primary btn-sm" data-action="nav" data-view="chat">✨ '+t('askSage')+'</button></div></div>'+
+  '<div class="impact-hero"><div><div style="font-size:12px;font-weight:800;color:var(--leaf-deep)">🌍 '+t('sustScore')+'</div>'+
+  '<div style="font-size:38px;font-weight:900;line-height:1.1;margin:4px 0">'+im.sust+'<small style="font-size:18px;opacity:.7">/100</small></div>'+
+  '<div style="font-size:12.5px;color:var(--ink-soft);font-weight:600">'+(im.expC?t('atRiskCo2',{k:im.riskCo2Kg,n:im.expC}):t('nothingExp'))+'</div></div>'+
+  '<div style="min-width:190px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" data-action="go-healthy">🥗 '+t('healthyOnly')+'</button><button class="btn btn-primary btn-sm" data-action="nav" data-view="pantry">🧺 '+t('openPantry')+'</button></div></div>'+
+  '<div class="impact-grid">'+
+  '<div class="imp-card"><div class="l">🌱 '+t('co2Saved')+'</div><div class="v num">'+im.co2Kg+' kg</div><div class="s">≈ '+kmEq+' km driving avoided</div></div>'+
+  '<div class="imp-card"><div class="l">💧 '+t('waterSaved')+'</div><div class="v num">'+im.waterL+' L</div><div class="s">Poore & Nemecek freshwater</div></div>'+
+  '<div class="imp-card"><div class="l">💰 '+t('moneySaved')+'</div><div class="v num">'+money(im.moneyAed)+'</div><div class="s">Batch cooking + e-receipts</div></div>'+
+  '<div class="imp-card"><div class="l">🥗 '+t('healthyRate')+'</div><div class="v num">'+im.hlPct+'%</div><div class="s">🌿 '+im.greenN+' '+t('greenReceiptsN')+'</div></div></div>'+
+  '<div class="co2-bars"><h3 style="margin:0 0 10px;font-size:15px">'+t('co2CompTitle')+'</h3>'+
+  bars.map(function(b){var pct=Math.max(4,Math.round(b.v/60*100));
+    return '<div class="co2-row"><span>'+esc(b.n)+'</span><div class="co2-track"><i style="width:'+pct+'%;background:'+b.c+'"></i></div><span class="num">'+b.v+' kg</span></div>';}).join('')+'</div>'+
+  '<h3 style="margin:0 0 10px;font-size:15px">'+t('sdgTitle')+'</h3>'+
+  '<div class="sdg-grid">'+
+  '<div class="sdg-card"><span class="sdg-tag">SDG 2 · Nutrition</span><div style="font-weight:800;font-size:13.5px;margin-bottom:4px">'+(isAr()?'الأمن الغذائي والتغذية':'Nutrition & Balanced Diets')+'</div><div style="font-size:12px;color:var(--ink-soft);line-height:1.5">'+(isAr()?'حساب سعرات وبروتين وألياف كل وجبة من جداول USDA.':'Tracks USDA calories, protein, carbs and fat across every household recipe.')+'</div></div>'+
+  '<div class="sdg-card"><span class="sdg-tag">SDG 3 · Health</span><div style="font-weight:800;font-size:13.5px;margin-bottom:4px">'+(isAr()?'الصحة الجيدة والرفاه':'Good Health & Well-Being')+'</div><div style="font-size:12px;color:var(--ink-soft);line-height:1.5">'+(isAr()?'تصفية تلقائية للأطباق الصحية الغنية بأوميغا ٣ والألياف.':'One-tap healthy dish filtering with cardiovascular & gut benefits.')+'</div></div>'+
+  '<div class="sdg-card"><span class="sdg-tag">SDG 12 · Zero Waste</span><div style="font-weight:800;font-size:13.5px;margin-bottom:4px">'+(isAr()?'الاستهلاك والإنتاج المسؤولان':'Responsible Consumption')+'</div><div style="font-size:12px;color:var(--ink-soft);line-height:1.5">'+(isAr()?'إعطاء الأولوية للمكونات القريبة من الانتهاء وفواتير Go Green الإلكترونية.':'Prioritizes soon-to-expire ingredients & paperless Go Green e-receipts.')+'</div></div>'+
+  '<div class="sdg-card"><span class="sdg-tag">SDG 13 · Climate</span><div style="font-weight:800;font-size:13.5px;margin-bottom:4px">'+(isAr()?'العمل المناخي':'Climate Action')+'</div><div style="font-size:12px;color:var(--ink-soft);line-height:1.5">'+(isAr()?'قياس بصمة كل طبق بالكيلوغرام المكافئ لثاني أكسيد الكربون.':'Displays per-serving lifecycle CO2e and water savings on every meal.')+'</div></div></div>'+
+  '<div class="imp-card"><div class="l">📚 '+t('dataMethodology')+'</div><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin-top:6px">USDA FoodData Central (SR Legacy & Foundation Foods) · Poore & Nemecek (2018, Science) Food Lifecycle GHG & Freshwater · USDA FoodKeeper · Open Food Facts API v2 · TheMealDB Open Recipe API · Google Gemini 4 Hydrogen</div></div></div>';
+}
 function viewMenu(){
   var tiles=[
+  {v:'impact',em:'🌍',bg:'rgba(94,140,74,.2)',k:'k_impact',b:0},
   {v:'plan',em:'🗓️',bg:'rgba(94,140,74,.16)',k:'k_plan',b:plannedN()},
   {v:'chefs',em:'👩‍🍳',bg:'rgba(229,163,60,.2)',k:'k_chefs',b:state.chefs.length},
   {v:'list',em:'🛍️',bg:'rgba(222,91,103,.16)',k:'k_list',b:openListN()},
@@ -1976,26 +2132,147 @@ function handleEReceipt(file){if(!file)return;
     toast(lines.length?t('erParsedToast',{n:lines.length}):t('erStarterNote',{s:preset.store}),{icon:'🌿'});};
   rd.onerror=function(){toast(t('erFileReadErr'),{icon:'⚠️'});};
   rd.readAsText(file);}
+function stopCamera(){
+  if(ui.camStream){try{ui.camStream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}ui.camStream=null;}
+}
+function attachCamStream(){
+  var v=$('#cam-video');if(v&&ui.camStream){v.srcObject=ui.camStream;v.play().catch(function(){});}
+}
+function startCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    ui.camError=t('camDenied');refreshScanCam();return;}
+  ui.camError='';
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}})
+    .then(function(st){ui.camStream=st;render();setTimeout(attachCamStream,40);SND.tap();})
+    .catch(function(){ui.camError=t('camDenied');render();});
+}
+function compressImageToJpeg(srcEl,maxDim){
+  var cv=document.createElement('canvas');
+  var w=srcEl.videoWidth||srcEl.naturalWidth||srcEl.width||800;
+  var h=srcEl.videoHeight||srcEl.naturalHeight||srcEl.height||600;
+  var sc=Math.min(1,(maxDim||1024)/Math.max(w,h));
+  cv.width=Math.max(1,Math.round(w*sc));cv.height=Math.max(1,Math.round(h*sc));
+  cv.getContext('2d').drawImage(srcEl,0,0,cv.width,cv.height);
+  return cv.toDataURL('image/jpeg',0.78);
+}
+function analyzeVisionDataUrl(dataUrl){
+  ui.camBusy=true;ui.mealScanRes=null;ui.scanStage='idle';refreshScan();render();
+  var headers={'Content-Type':'application/json'};
+  if(state.geminiKey)headers['x-gemini-key']=state.geminiKey;
+  fetch('/api/vision',{method:'POST',headers:headers,body:JSON.stringify({imageBase64:dataUrl,mimeType:'image/jpeg',mode:ui.camMode,lang:state.lang})})
+    .then(function(r){return r.json();})
+    .then(function(res){
+      ui.camBusy=false;
+      if(!res||!res.ok){
+        toast((res&&res.error)||t('camDenied'),{icon:'✨'});
+        render();setTimeout(attachCamStream,40);return;}
+      if(ui.camMode==='meal'){
+        ui.mealScanRes=res;ui.scanStage='meal';
+        render();SND.ok();return;}
+      var lines=(res.items||[]).map(function(it){return [it.name,it.qty||1,it.unit||'pcs',it.price||6];});
+      if(!lines.length){toast(t('noMatch'),{icon:'📷'});render();return;}
+      beginScan({store:res.store||(ui.camMode==='receipt'?'Camera Receipt':'Fridge Vision Scan'),branch:'Gemini 4 Hydrogen Vision',emoji:'📷',green:!!res.greenReceiptDetected,img:dataUrl,lines:lines});
+    })
+    .catch(function(){ui.camBusy=false;toast(t('camDenied'),{icon:'⚠️'});render();});
+}
+function handleCameraFile(file){
+  if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(ev){
+    var im=new Image();
+    im.onload=function(){analyzeVisionDataUrl(compressImageToJpeg(im,1024));};
+    im.onerror=function(){toast(t('erFileReadErr'),{icon:'⚠️'});};
+    im.src=ev.target.result;
+  };
+  rd.readAsDataURL(file);
+}
+function captureCameraFrame(){
+  var v=$('#cam-video');
+  if(!v||!ui.camStream){toast(t('camDenied'),{icon:'📷'});return;}
+  analyzeVisionDataUrl(compressImageToJpeg(v,1024));
+}
+function lookupBarcode(codeStr){
+  var c=String(codeStr||'').replace(/\D/g,'');
+  if(c.length<4){toast(t('barcodePh'),{icon:'🔢'});return;}
+  ui.barcodeQuery=c;ui.barcodeBusy=true;ui.barcodeRes=null;refreshScan();
+  fetch('/api/barcode?code='+encodeURIComponent(c))
+    .then(function(r){return r.json();})
+    .then(function(res){ui.barcodeBusy=false;ui.barcodeRes=res;ui.scanStage='barcode';render();SND.ok();})
+    .catch(function(){ui.barcodeBusy=false;ui.barcodeRes={ok:false,error:'Network error contacting Open Food Facts'};ui.scanStage='barcode';render();});
+}
+function detectBarcodeCamera(){
+  if(!('BarcodeDetector' in window)){toast(isAr()?'المتصفح لا يدعم BarcodeDetector — أدخل الرقم يدوياً أو اختر مثالاً.':'Browser BarcodeDetector unavailable — enter a code or click a sample below.',{icon:'ℹ️'});return;}
+  var det=new window.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});
+  if(!ui.camStream){startCamera();return;}
+  var v=$('#cam-video');if(!v)return;
+  det.detect(v).then(function(codes){
+    if(codes&&codes.length){lookupBarcode(codes[0].rawValue);}
+    else toast(isAr()?'لم يتم رصد باركود بعد — قرّب الكاميرا.':'No barcode spotted in frame yet — hold steady and retry.',{icon:'📷'});
+  }).catch(function(){toast(t('camDenied'),{icon:'⚠️'});});
+}
+function refreshScanCam(){render();}
 function viewScan(){var h=state.receipts.slice().sort(function(a,b){return b.date.localeCompare(a.date);});
   var greenN=state.receipts.filter(function(r){return r.green;}).length;
   var stores=Object.keys(GREEN_STORES);
+  var leftBody='';
+  if(ui.scanTab==='camera'){
+    leftBody='<div class="cam-modes">'+
+    '<button type="button" class="'+(ui.camMode==='fridge'?'on':'')+'" data-action="cam-mode" data-m="fridge">🥗 '+t('scanModeFridge')+'</button>'+
+    '<button type="button" class="'+(ui.camMode==='receipt'?'on':'')+'" data-action="cam-mode" data-m="receipt">🧾 '+t('scanModeReceipt')+'</button>'+
+    '<button type="button" class="'+(ui.camMode==='meal'?'on':'')+'" data-action="cam-mode" data-m="meal">🍽️ '+t('scanModeMeal')+'</button></div>'+
+    '<div class="cam-wrap">'+(ui.camStream?'<video id="cam-video" class="cam-video" autoplay playsinline muted></video>':'<div class="cam-idle"><b>📷</b>'+t('camIdle')+'</div>')+'</div>'+
+    (ui.camError?'<div style="font-size:12px;color:var(--flame);font-weight:700;margin-bottom:8px">'+esc(ui.camError)+'</div>':'')+
+    '<div class="cam-bar">'+
+    (ui.camStream?'<button class="btn btn-primary" style="flex:1" data-action="cam-capture" '+(ui.camBusy?'disabled':'')+'>✨ '+(ui.camBusy?t('camAnalyzing'):t('captureAnalyze'))+'</button><button class="btn btn-ghost btn-sm" data-action="cam-stop">'+t('cameraStop')+'</button>'
+     :'<button class="btn btn-primary" style="flex:1" data-action="cam-start">📷 '+t('cameraStart')+'</button>')+
+    '<button class="btn btn-ghost btn-sm" data-action="cam-upload">📁 '+t('cameraUpload')+'</button></div>';
+  } else if(ui.scanTab==='barcode'){
+    var samples=[['3017620422003','Nutella'],['3228857000852','Wholemeal Bread'],['3033490004743','Yogurt'],['5449000000996','Sparkling Drink']];
+    leftBody='<div style="font-size:13px;font-weight:800;margin-bottom:8px">🔢 '+t('barcodeTitle')+'</div>'+
+    '<form class="bar-row" data-form="barcode"><input class="f-in" id="bar-in" value="'+esc(ui.barcodeQuery)+'" placeholder="'+t('barcodePh')+'"><button class="btn btn-primary btn-sm" type="submit" '+(ui.barcodeBusy?'disabled':'')+'>'+t('lookupBarcode')+'</button></form>'+
+    '<button class="btn btn-ghost btn-sm btn-block" style="margin-bottom:10px" data-action="bar-detect">📷 '+t('barcodeDetect')+'</button>'+
+    (ui.camStream?'<div class="cam-wrap"><video id="cam-video" class="cam-video" autoplay playsinline muted></video></div>':'')+
+    '<div style="font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-bottom:6px">'+t('barcodeSamples')+'</div>'+
+    '<div class="bar-samples">'+samples.map(function(sp){return '<button class="chip" type="button" data-action="bar-sample" data-code="'+sp[0]+'">'+sp[1]+'</button>';}).join('')+'</div>';
+  } else if(ui.scanTab==='sample'){
+    leftBody='<p style="font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:11px">'+t('pickOne')+'</p>'+
+    RECEIPTS.map(function(r){var tt=r.lines.reduce(function(s,l){return s+l[3]*l[1];},0);
+    return '<div class="receipt-pick" data-action="scan-start" data-id="'+r.id+'"><span class="em">'+r.emoji+'</span><span><span class="t">'+esc(L(r,'store'))+'</span><br><span class="s">'+esc(L(r,'when'))+' · '+r.lines.length+' · '+money(tt)+'</span></span><span class="go badge b-fresh">'+t('scan')+'</span></div>';}).join('');
+  } else {
+    leftBody='<div class="green-banner"><span class="ic">🌿</span><div><div class="gt">'+t('goGreenTitle')+'</div><div class="gs">'+t('goGreenSub',{n:greenN})+'</div></div></div>'+
+    '<div class="green-drop" data-drop-receipt="1"><div class="gd-ic">📩</div><div class="gd-t">'+t('uploadER')+'</div><div class="gd-s">'+t('uploadERSub')+'</div>'+
+    '<button class="btn btn-primary btn-sm" type="button" data-action="er-upload">'+IC.scan+' '+t('chooseFile')+'</button></div>'+
+    '<div class="divider">'+t('erOrLink')+'</div>'+
+    '<form data-form="gogreen"><div class="f-row"><div class="f-group"><label for="er-store">'+t('erStore')+'</label><select class="f-in" id="er-store">'+stores.map(function(k){return '<option value="'+esc(k)+'">'+esc(L(GREEN_STORES[k],'store'))+'</option>';}).join('')+'</select></div>'+
+    '<div class="f-group"><label for="er-ref">'+t('erRefLabel')+'</label><input class="f-in" id="er-ref" placeholder="'+t('erRefPh')+'"></div></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-action="er-demo-link">✨ '+t('erDemoLink')+'</button><button class="btn btn-primary" type="submit" style="flex:1">🌿 '+t('importGreen')+'</button></div></form>';
+  }
   return '<div class="view"><div class="v-head"><div><h1 class="v-title">'+t('scanTitle')+' <em>'+t('scanTitle2')+'</em></h1><p class="v-sub">'+t('scanSub')+'</p></div></div><div class="scan-grid">'+
-  '<div class="card scan-source"><div class="scan-tabs"><button class="'+(ui.scanTab==='sample'?'on':'')+'" data-action="scan-tab" data-tab="sample">🧾 '+t('samples')+'</button><button class="'+(ui.scanTab==='gogreen'?'on':'')+'" data-action="scan-tab" data-tab="gogreen">🌿 '+t('gogreen')+'</button></div>'+
-  (ui.scanTab==='sample'?'<p style="font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:11px">'+t('pickOne')+'</p>'+
-   RECEIPTS.map(function(r){var tt=r.lines.reduce(function(s,l){return s+l[3]*l[1];},0);
-   return '<div class="receipt-pick" data-action="scan-start" data-id="'+r.id+'"><span class="em">'+r.emoji+'</span><span><span class="t">'+esc(L(r,'store'))+'</span><br><span class="s">'+esc(L(r,'when'))+' · '+r.lines.length+' · '+money(tt)+'</span></span><span class="go badge b-fresh">'+t('scan')+'</span></div>';}).join('')
-   :'<div class="green-banner"><span class="ic">🌿</span><div><div class="gt">'+t('goGreenTitle')+'</div><div class="gs">'+t('goGreenSub',{n:greenN})+'</div></div></div>'+
-   '<div class="green-drop" data-drop-receipt="1"><div class="gd-ic">📩</div><div class="gd-t">'+t('uploadER')+'</div><div class="gd-s">'+t('uploadERSub')+'</div>'+
-   '<button class="btn btn-primary btn-sm" type="button" data-action="er-upload">'+IC.scan+' '+t('chooseFile')+'</button></div>'+
-   '<div class="divider">'+t('erOrLink')+'</div>'+
-   '<form data-form="gogreen"><div class="f-row"><div class="f-group"><label for="er-store">'+t('erStore')+'</label><select class="f-in" id="er-store">'+stores.map(function(k){return '<option value="'+esc(k)+'">'+esc(L(GREEN_STORES[k],'store'))+'</option>';}).join('')+'</select></div>'+
-   '<div class="f-group"><label for="er-ref">'+t('erRefLabel')+'</label><input class="f-in" id="er-ref" placeholder="'+t('erRefPh')+'"></div></div>'+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-action="er-demo-link">✨ '+t('erDemoLink')+'</button><button class="btn btn-primary" type="submit" style="flex:1">🌿 '+t('importGreen')+'</button></div></form>')+
+  '<div class="card scan-source"><div class="scan-tabs" style="flex-wrap:wrap"><button class="'+(ui.scanTab==='camera'?'on':'')+'" data-action="scan-tab" data-tab="camera">📷 '+t('cameraScan')+'</button><button class="'+(ui.scanTab==='barcode'?'on':'')+'" data-action="scan-tab" data-tab="barcode">🔢 '+t('barcodeScan')+'</button><button class="'+(ui.scanTab==='gogreen'?'on':'')+'" data-action="scan-tab" data-tab="gogreen">🌿 '+t('gogreen')+'</button><button class="'+(ui.scanTab==='sample'?'on':'')+'" data-action="scan-tab" data-tab="sample">🧾 '+t('samples')+'</button></div>'+
+  leftBody+
   '<div class="dr-sec">'+t('history')+'</div>'+(h.length?h.slice(0,6).map(function(r){
     return '<div class="rh-row"><span class="em">'+(r.green?'🌿':r.emoji)+'</span><span><span class="t">'+esc(r.store)+(r.green?' <span class="rh-green">'+t('erBadge')+'</span>':'')+'</span><span class="s">'+r.date+' · '+r.items+(r.ref?' · '+esc(r.ref):'')+'</span></span><span class="amt num">'+money(r.total)+'</span></div>';}).join(''):'<div style="font-size:13px;color:var(--ink-soft)">'+t('noReceipts')+'</div>')+'</div>'+
   '<div class="card scan-stage" id="scan-stage">'+scanStage()+'</div></div></div>';}
 function scanStage(){
-  if(ui.scanStage==='idle')return '<div class="scan-idle"><div class="big">🧾🌿</div><h3>'+t('ready')+'</h3><p>'+t('readySub')+'</p></div>';
+  if(ui.camBusy)return '<div class="scan-idle"><div class="spinner" style="margin:0 auto 12px"></div><h3>'+t('camAnalyzing')+'</h3><p>'+t('readySub')+'</p></div>';
+  if(ui.scanStage==='meal'&&ui.mealScanRes){var m=ui.mealScanRes;
+    return '<div class="bar-card"><div style="font-size:11.5px;font-weight:800;color:var(--leaf-deep);margin-bottom:4px">✨ '+t('mealAnalyzeResult')+'</div>'+
+    '<h3 style="margin:0 0 6px">'+esc(m.dishName)+'</h3>'+
+    '<div style="margin-bottom:10px"><span class="score-pill good">🔥 '+m.kcalPerServing+' kcal</span><span class="score-pill mid">P '+m.proteinG+'g · C '+m.carbsG+'g · F '+m.fatG+'g</span><span class="score-pill good">🌱 '+m.co2KgEstimate+' kg CO2e</span></div>'+
+    (m.healthNote?'<p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px">'+esc(m.healthNote)+'</p>':'')+
+    '<div class="review-list">'+(m.items||[]).map(function(it){return '<div class="rev-row"><span>'+it.emoji+'</span><span style="flex:1"><b>'+esc(it.name)+'</b></span><span class="num">'+it.qty+' '+esc(it.unit)+'</span></div>';}).join('')+'</div>'+
+    '<div class="review-foot"><button class="btn btn-primary btn-block" data-action="meal-log">🍽️ '+t('mealLogBtn')+'</button></div></div>';}
+  if(ui.scanStage==='barcode'&&ui.barcodeRes){var br=ui.barcodeRes;
+    if(!br.ok||!br.item)return '<div class="scan-idle"><div class="big">📦</div><h3>'+(br.code||'')+'</h3><p>'+esc(br.error||t('noMatch'))+'</p></div>';
+    var bi=br.item;
+    return '<div class="bar-card"><div class="bar-top">'+(bi.imageUrl?'<img src="'+esc(bi.imageUrl)+'" alt="">':'<span style="font-size:40px">'+bi.emoji+'</span>')+
+    '<div><div style="font-size:11.5px;font-weight:700;color:var(--ink-faint)">'+esc(bi.brand||br.source)+' · '+esc(br.code)+'</div><h3 style="margin:2px 0">'+esc(bi.name)+'</h3><div style="font-size:12px;color:var(--ink-soft)">'+esc(bi.quantityLabel||catL(bi.cat))+'</div></div></div>'+
+    '<div style="margin-bottom:10px">'+(bi.nutriscore?'<span class="score-pill '+(['A','B'].indexOf(bi.nutriscore)>-1?'good':bi.nutriscore==='C'?'mid':'high')+'">'+t('nutriScore')+' '+bi.nutriscore+'</span>':'')+
+    (bi.ecoscore?'<span class="score-pill '+(['A','B'].indexOf(bi.ecoscore)>-1?'good':bi.ecoscore==='C'?'mid':'high')+'">'+t('ecoScore')+' '+bi.ecoscore+'</span>':'')+
+    '<span class="score-pill good">🔥 '+bi.kcalPer100g+' kcal/100g</span><span class="score-pill mid">🌱 '+bi.co2PerKg+' kg CO2/kg</span></div>'+
+    '<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px">Protein '+bi.proteinG+'g · Carbs '+bi.carbsG+'g · Fat '+bi.fatG+'g · Est. shelf life '+bi.shelfDays+'d</div>'+
+    '<button class="btn btn-primary btn-block" data-action="bar-add-item">+ '+t('addBarcodeItem')+'</button></div>';}
+  if(ui.scanStage==='idle')return '<div class="scan-idle"><div class="big">📷🧾🌿</div><h3>'+t('ready')+'</h3><p>'+t('readySub')+'</p></div>';
   if(ui.scanStage==='scanning'){var r=ui.scanSrc;
     return '<div class="receipt-paper '+(r.green?'green':'')+'"><div class="laser"></div>'+(r.green?'<div class="rp-green">🌿 GO GREEN · E-RECEIPT</div>':'')+(r.img?'<img class="rp-img" src="'+esc(r.img)+'" alt="">':'')+'<div class="rp-store">'+esc(r.store.toUpperCase())+'</div><div class="rp-sub">'+esc(r.ref||r.branch||'')+'</div><div class="rp-div"></div>'+
     r.lines.map(function(l){return '<div class="rp-line"><span>'+esc(l[0])+(l[1]>1?' ×'+l[1]:'')+'</span><span>'+(l[3]*l[1]).toFixed(2)+'</span></div>';}).join('')+
@@ -2027,12 +2304,29 @@ function commitScan(btn){var ch=ui.scanLines.filter(function(l){return l.on;});
   ui.scanStage='idle';ui.scanLines=[];ui.scanTok++;save();SND.ok();burstAt(btn,12);
   toast(t('scanAdded',{n:ch.length,s:esc(store)})+(sk?' · '+t('dupsSkipped',{n:sk}):''),{icon:'🧾',undo:function(){state.pantry=sn;state.receipts.pop();save();render();}});
   ui.view='pantry';render();window.scrollTo({top:0,behavior:noMotion()?'auto':'smooth'});}
-function rCard(x,i){var r=x.r,s=x.s,c=chefById(r.chef),n=x.n,hl=isHealthy(r),sw=r.cuisine==='Sweets';
+function searchGlobalRecipes(qStr){
+  var q=String(qStr||'').trim();if(!q){toast(t('globalPh'),{icon:'🌍'});return;}
+  ui.globalQ=q;ui.globalBusy=true;ui.globalResults=[];render();
+  fetch('/api/recipes?source=mealdb&q='+encodeURIComponent(q))
+    .then(function(r){return r.json();})
+    .then(function(d){ui.globalBusy=false;ui.globalResults=(d&&d.recipes)||[];render();SND.ok();})
+    .catch(function(){ui.globalBusy=false;toast(t('noSearch'),{icon:'⚠️'});render();});
+}
+function saveGlobalRecipe(gid){
+  var gr=(ui.globalResults||[]).filter(function(x){return x.id===gid;})[0];
+  if(!gr)return;
+  var ex=state.myRecipes.some(function(x){return x.id===gr.id||x.name===gr.name;});
+  if(!ex){
+    var cp=clone(gr);cp.own=true;cp.chef='me';state.myRecipes.unshift(cp);save();
+  }
+  toast(t('globalSaved',{n:esc(gr.name)}),{icon:'🌍'});SND.ok();render();
+}
+function rCard(x,i){var r=x.r,s=x.s,c=chefById(r.chef),n=x.n,hl=isHealthy(r),sw=r.cuisine==='Sweets',cc=recipeCO2(r);
   return '<div class="r-card" data-action="open-recipe" data-id="'+r.id+'" style="animation:fadeUp .32s ease backwards;animation-delay:'+Math.min(i*.04,.4)+'s">'+
   '<div class="rc-photo">'+photoHTML(r)+'<span class="sc"></span><span class="rc-match num">'+s.pct+'%</span><span class="rc-kcal num">'+n.kcal+'</span>'+
   (s.urgent?'<span class="rc-urgent">⏳ '+s.urgent+'</span>':'')+(r.own?'<span class="rc-mine">✎</span>':'')+
   ((sw||hl)?'<span class="rc-btags">'+(sw?'<span class="rc-sweet">🍰</span>':'')+(hl?'<span class="rc-healthy">🥗 '+t('healthyTag')+'</span>':'')+'</span>':'')+'</div>'+
-  '<div class="rc-body"><h3>'+esc(L(r,'name'))+'</h3><div class="rc-meta"><span class="badge b-neutral">'+cuisL(r.cuisine)+'</span><span class="badge b-neutral">⏱ '+r.time+'</span>'+
+  '<div class="rc-body"><h3>'+esc(L(r,'name'))+'</h3><div class="rc-meta"><span class="badge b-neutral">'+cuisL(r.cuisine)+'</span><span class="badge b-neutral">⏱ '+r.time+'</span><span class="badge b-info">🌱 '+cc.perServingKg+' kg</span>'+
   (s.missing.length?'<span class="badge b-soon">'+s.missing.length+'</span>':'<span class="badge b-fresh">✓</span>')+'</div>'+
   '<div class="rc-bar"><i style="width:'+s.pct+'%"></i></div><div class="rc-chef">'+chefAv(c,24)+'<span class="n">'+esc(L(c,'short'))+'</span><span class="fav">'+(isF(c.id)?'♥':'')+'</span></div></div></div>';}
 function rGrid(){var l=ranked();
@@ -2040,8 +2334,18 @@ function rGrid(){var l=ranked();
   var avg=Math.round(l.reduce(function(s,x){return s+x.n.kcal;},0)/l.length);
   return '<div class="results-count">'+t('countLine',{n:l.length,k:avg,s:state.controls.servings})+'</div><div class="recipe-grid">'+l.map(rCard).join('')+'</div>';}
 function viewRecipes(){var c=state.controls;function fl(v,a,b){return ((v-a)/(b-a)*100)+'%';}
+  var extHtml='';
+  if(ui.globalBusy){extHtml='<div class="global-res" style="text-align:center;font-weight:700"><span class="spinner" style="vertical-align:middle;margin-inline-end:8px"></span>'+t('searchingGlobal')+'</div>';}
+  else if(ui.globalResults&&ui.globalResults.length){
+    extHtml='<div class="global-res"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>🌍 '+t('globalTitle')+' ('+ui.globalResults.length+')</b><button class="icon-btn" data-action="global-clear">'+IC.x+'</button></div>'+
+    '<div class="recipe-grid">'+ui.globalResults.slice(0,8).map(function(gr){var n=gr.nutr||nutr(gr),cc=gr.co2||recipeCO2(gr),sc=score(gr);
+      return '<div class="r-card"><div class="rc-photo">'+photoHTML(gr)+'<span class="sc"></span><span class="rc-match num">'+sc.pct+'%</span><span class="rc-kcal num">'+n.kcal+'</span></div>'+
+      '<div class="rc-body"><h3>'+esc(gr.name)+'</h3><div class="rc-meta"><span class="badge b-neutral">TheMealDB</span><span class="badge b-neutral">'+esc(gr.cuisine)+'</span><span class="badge b-info">🌱 '+cc.perServingKg+' kg</span></div>'+
+      '<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-primary btn-sm" style="flex:1" data-action="global-save" data-id="'+gr.id+'">+ '+t('globalSave')+'</button></div></div></div>';}).join('')+'</div></div>';}
   return '<div class="view"><div class="v-head"><div><h1 class="v-title">'+t('cookWhat')+' <em>'+t('cookWhat2')+'</em></h1><p class="v-sub">'+t('recipesSub')+'</p></div>'+
   '<div class="v-actions"><button class="btn btn-ghost" data-action="nav" data-view="chefs">👩‍🍳 '+t('chefs')+'</button><button class="btn btn-primary" data-action="recipe-new">'+IC.plus+' '+t('addRecipe')+'</button></div></div>'+
+  '<form class="global-bar" data-form="global-search"><input class="f-in" id="ext-q" value="'+esc(ui.globalQ)+'" placeholder="'+t('globalPh')+'"><button class="btn btn-ghost btn-sm" type="submit" '+(ui.globalBusy?'disabled':'')+'>🌍 '+t('globalBtn')+'</button></form>'+
+  extHtml+
   '<div class="chip-row"><button class="chip healthy '+(c.healthyOnly?'on':'')+'" data-action="rc-healthy">🥗 '+t('healthyOnly')+'</button><button class="chip sweet '+(c.sweetOnly?'on':'')+'" data-action="rc-sweet">🍰 '+t('sweetsOnly')+'</button>'+unitSeg()+'</div>'+
   '<div class="recipes-layout"><div class="card rail"><div class="cr-title">🎛 '+t('controls')+'</div><div class="cr-grid">'+
   '<div class="cr-group"><label>'+t('cuisine')+'</label><select class="f-in" data-input="rc-cuis">'+CUIS.map(function(x){return '<option value="'+x+'"'+(c.cuisine===x?' selected':'')+'>'+cuisL(x)+'</option>';}).join('')+'</select></div>'+
@@ -2066,6 +2370,7 @@ function recipeDrawer(id){var r=rById(id);if(!r)return;ui.drawer={type:'recipe',
   (r.own?'':'<div style="font-size:11.5px;color:var(--ink-faint);margin:-4px 0 13px;line-height:1.5">'+t('inspired')+'</div>')+
   ((r.benefit||isHealthy(r))?'<div class="health-note"><span>🥗</span><span><b>'+t('healthBenefit')+'</b> '+esc(L(r,'benefit')||t('healthBenefitFallback'))+'</span></div>':'')+
   nutrCard(r,sv)+
+  '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--leaf-deep);margin:8px 0"><span>🌱 '+recipeCO2(r).perServingKg+' '+t('co2Unit')+' / '+t('servings')+'</span><span>💧 '+recipeCO2(r).waterLPerServing+' L</span></div>'+
   '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800"><span>'+t('pantryMatch')+'</span><span style="color:var(--leaf-deep)">'+s.pct+'% · '+s.have+'/'+s.total+'</span></div><div class="match-bar"><i style="width:'+s.pct+'%"></i></div>'+
   '<div class="dr-sec">'+t('ingredients')+'<span class="tail">'+(state.prefs.units==='cups'?t('cupsFirst'):t('gramsFirst'))+'</span></div>'+
   r.ing.map(function(i){var hv=i.s||has(i.k),q=scaleQ(i,r,sv);
@@ -2168,7 +2473,45 @@ function handlePhoto(f){if(!f)return;
 function stepSec(t){var m=t.match(/(\d+)(?:\s*to\s*\d+)?\s*(min|seconds|second|دقيقة|ثانية)/i);if(!m)return 0;
   var v=parseInt(m[1]);return /sec|ثانية/i.test(m[2])?Math.max(10,v):v*60;}
 function openCook(id){var r=rById(id);if(!r)return;closeDrawer();closeModal();ui.cook={rid:id,step:0};$('#cookmode').classList.add('on');renderCook();SND.tap();}
-function closeCook(){stopTimer();ui.cook=null;$('#cookmode').classList.remove('on');$('#cookmode').innerHTML='';}
+function stopCookVoice(){
+  ui.listening=false;
+  if(ui.speechRec){try{ui.speechRec.abort();}catch(e){}ui.speechRec=null;}
+  if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){}}
+}
+function speakCookStep(){
+  if(!ui.cook||!window.speechSynthesis){toast(t('voiceUnsupported'),{icon:'🔊'});return;}
+  var r=rById(ui.cook.rid);if(!r)return;
+  var steps=isAr()&&r.stepsAr?r.stepsAr:r.steps;
+  var txt=steps[ui.cook.step]||'';if(!txt)return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(txt);
+    u.lang=isAr()?'ar-SA':'en-GB';u.rate=0.98;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toggleCookVoice(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast(t('voiceUnsupported'),{icon:'🎙️'});return;}
+  if(ui.listening){stopCookVoice();renderCook();return;}
+  try{
+    var rec=new SR();rec.lang=isAr()?'ar-AE':'en-US';rec.continuous=true;rec.interimResults=false;
+    ui.speechRec=rec;ui.listening=true;
+    rec.onresult=function(ev){
+      var last=ev.results[ev.results.length-1];
+      var tr=last&&last[0]?String(last[0].transcript||'').toLowerCase():'';
+      if(/next|forward|التالي|بعد/.test(tr))cookMove(1);
+      else if(/back|prev|السابق|رجوع/.test(tr))cookMove(-1);
+      else if(/read|repeat|speak|اقرأ|عيد/.test(tr))speakCookStep();
+      else if(/timer|start|مؤقت/.test(tr)){var b=$('#cm-tbtn');if(b)b.click();}
+      else if(/finish|done|انهاء|خلص/.test(tr)){var f=$('[data-action="cook-finish"]');if(f)cookFinish(f);}
+    };
+    rec.onerror=function(){ui.listening=false;renderCook();};
+    rec.onend=function(){if(ui.listening&&ui.cook){try{rec.start();}catch(e){ui.listening=false;renderCook();}}};
+    rec.start();renderCook();toast(t('voiceListening'),{icon:'🎙️'});
+  }catch(e){ui.listening=false;toast(t('voiceUnsupported'),{icon:'⚠️'});}
+}
+function closeCook(){stopTimer();stopCookVoice();ui.cook=null;$('#cookmode').classList.remove('on');$('#cookmode').innerHTML='';}
 function stopTimer(){if(ui.timer){clearInterval(ui.timer);ui.timer=null;}ui.left=0;}
 function renderCook(){if(!ui.cook)return;var r=rById(ui.cook.rid);if(!r){closeCook();render();return;}
   var c=chefById(r.chef),i=ui.cook.step,steps=isAr()&&r.stepsAr?r.stepsAr:r.steps,n=steps.length,s=score(r),sv=state.controls.servings,nu=nutr(r);
@@ -2178,7 +2521,8 @@ function renderCook(){if(!ui.cook)return;var r=rById(ui.cook.rid);if(!r){closeCo
   '<div class="cm-prog"><div class="pl"><span>'+t('step')+' '+(i+1)+' '+t('of')+' '+n+'</span><span>'+pct+'%</span></div><div class="cm-bar"><i style="width:'+pct+'%"></i></div></div></div>'+
   '<div class="cm-body"><div class="cm-main"><div class="cm-num num">'+(i+1<10?'0':'')+(i+1)+'</div><div class="cm-text">'+esc(steps[i])+'</div>'+
   (sec?'<div class="cm-timer"><button class="cm-tbtn '+(ui.timer?'running':'')+'" data-action="cook-timer" data-sec="'+sec+'" id="cm-tbtn">'+(ui.timer?'⏱ '+t('stopTimer'):'⏱ '+t('startTimer',{n:Math.round(sec/60)}))+'</button><span class="cm-clock num" id="cm-clock"></span></div>'
-   :'<div style="margin-top:18px;font-size:12.5px;color:var(--ink-faint);font-weight:700">'+t('noTimer')+'</div>')+'</div>'+
+   :'<div style="margin-top:18px;font-size:12.5px;color:var(--ink-faint);font-weight:700">'+t('noTimer')+'</div>')+
+  '<div class="cm-voice"><button class="cm-vbtn" data-action="cook-speak">🔊 '+t('voiceRead')+'</button><button class="cm-vbtn '+(ui.listening?'on':'')+'" data-action="cook-listen">🎙️ '+(ui.listening?t('voiceListening'):t('voiceMic'))+'</button></div></div>'+
   '<div class="cm-side" id="cm-side">'+nutrCard(r,sv)+'<div class="dr-sec">'+t('ingredients')+' · '+sv+'</div>'+
   r.ing.map(function(ig){var hv=ig.s||has(ig.k),m=measure(ig,scaleQ(ig,r,sv),state.prefs.units);
     return '<div class="cm-ing '+(hv?'':'miss')+'"><span>'+emo(ig.k)+'</span><span>'+esc(ingName(ig))+'</span><span class="q">'+esc(m.main)+(m.alt?'<br>'+esc(m.alt):'')+'</span></div>';}).join('')+
@@ -2349,7 +2693,9 @@ function viewSettings(){var u=state.user,p=state.prefs,kb=usedKB(),pc=photoCount
   '<div class="card set-card"><h3>'+t('appearance')+'</h3><div class="sc-sub">'+t('appearanceSub')+'</div>'+
   '<div class="f-group"><label>'+t('theme')+'</label><div class="seg"><button class="'+(state.theme==='light'?'on':'')+'" data-action="set-theme" data-t="light">🌿 '+t('garden')+'</button><button class="'+(state.theme==='dark'?'on':'')+'" data-action="set-theme" data-t="dark">🌙 '+t('espresso')+'</button></div></div>'+
   '<div class="toggle-row"><span>🔔 '+t('sounds')+'</span><span class="tgl '+(state.sound?'on':'')+'" data-action="toggle-sound"></span></div>'+
-  '<div class="toggle-row"><span>✨ '+t('animations')+'</span><span class="tgl '+(p.motion?'on':'')+'" data-action="motion"></span></div></div></div><div>'+
+  '<div class="toggle-row"><span>✨ '+t('animations')+'</span><span class="tgl '+(p.motion?'on':'')+'" data-action="motion"></span></div></div>'+
+  '<div class="card set-card"><h3>✨ '+t('aiKeyTitle')+'</h3><div class="sc-sub">'+t('aiKeySub')+'</div>'+
+  '<div class="bar-row"><input class="f-in" id="ai-key-in" type="password" value="'+esc(state.geminiKey||'')+'" placeholder="'+t('aiKeyPh')+'"><button class="btn btn-primary btn-sm" data-action="save-ai-key">'+t('aiKeySave')+'</button></div></div></div><div>'+
   '<div class="card set-card"><h3>💾 '+t('storage')+'</h3><div class="sc-sub">'+t('storageSub')+'</div>'+
   '<div style="font-size:13.5px;font-weight:800">'+t('storageUsed',{k:kb})+'</div>'+
   '<div class="meter '+(assetsVolatile||coreVolatile||pct>80?'warn':'')+'"><i style="width:'+pct+'%"></i></div>'+
@@ -2411,7 +2757,7 @@ function viewChat(){if(!state.chat.length)state.chat.push({role:'ai',text:isAr()
   ?('أهلاً '+esc(state.user.name)+' 🌿 أرى مؤنك — '+state.pantry.length+' مكوّن، '+soonN()+' قارب على الانتهاء، و'+plannedN()+' وجبة في خطتك. اسألني ماذا تطبخ، أو عن الوصفات الصحية، أو كم سعرة، أو لأخطّط أسبوعك.')
   :('Hello '+esc(state.user.name)+' 🌿 I can see your pantry — '+state.pantry.length+' items, '+soonN()+' expiring soon, and '+plannedN()+' meals planned. Ask me what to cook, healthy dishes, calories, or to plan your week.'),
   actions:[{label:'⏳ '+t('c_exp'),q:'expiring'},{label:'🥗 '+t('c_healthy'),q:'healthy'},{label:'🗓️ '+t('c_plan'),q:'plan'}]});
-  var chips=[['⏳ '+t('c_exp'),'expiring'],['🍳 '+t('c_cook'),'cook'],['🥗 '+t('c_healthy'),'healthy'],['🔥 '+t('c_low'),'low400'],['🍰 '+t('c_sweet'),'sweet'],['👩‍🍳 '+t('c_chef'),'chef'],['🗓️ '+t('c_plan'),'plan'],['💡 '+t('c_store'),'store spinach']];
+  var chips=[['⏳ '+t('c_exp'),'expiring'],['🍳 '+t('c_cook'),'cook'],['🥗 '+t('c_healthy'),'healthy'],['🌱 '+t('co2Saved'),'co2 impact'],['🔥 '+t('c_low'),'low400'],['🍰 '+t('c_sweet'),'sweet'],['👩‍🍳 '+t('c_chef'),'chef'],['🗓️ '+t('c_plan'),'plan'],['💡 '+t('c_store'),'store spinach']];
   return '<div class="view"><div class="card chat-shell"><div class="chat-head"><span class="orb">✨</span><div><h3>'+t('chat')+'</h3><div class="s">'+t('chatSub')+'</div></div>'+
   '<button class="btn btn-ghost btn-sm" style="margin-inline-start:auto" data-action="chat-clear">'+t('clear')+'</button></div>'+
   '<div id="chat-log">'+chatLog()+'</div><div class="chat-chips">'+chips.map(function(c){return '<button class="chip" data-action="chat-chip" data-q="'+esc(c[1])+'">'+c[0]+'</button>';}).join('')+'</div>'+
@@ -2420,7 +2766,11 @@ function chatLog(){return state.chat.map(function(m){var av=m.role==='ai'?'✨':
   var st=m.role==='user'?'style="background:'+AV[state.user.hue||0]+'"':'';
   var ac=(m.actions&&m.actions.length)?'<div class="m-acts">'+m.actions.map(function(a){
     return a.q?'<button class="m-act" data-action="chat-chip" data-q="'+esc(a.q)+'">'+esc(a.label)+'</button>':'<button class="m-act" data-action="'+a.act+'"'+(a.id?' data-id="'+a.id+'"':'')+(a.view?' data-view="'+a.view+'"':'')+'>'+esc(a.label)+'</button>';}).join('')+'</div>':'';
-  return '<div class="msg '+m.role+'"><span class="m-av" '+st+'>'+av+'</span><div class="bub">'+m.text+ac+'</div></div>';}).join('')+
+  var meta='';
+  if(m.role==='ai'&&(m.badge||(m.trace&&m.trace.length))){
+    meta='<div class="ai-meta">'+(m.badge?'<span class="ai-badge">'+esc(m.badge)+'</span>':'')+(m.trace||[]).map(function(tr){return '<span class="ai-trace">'+esc(tr.tool)+'</span>';}).join('')+'</div>';
+  }
+  return '<div class="msg '+m.role+'"><span class="m-av" '+st+'>'+av+'</span><div class="bub">'+m.text+meta+ac+'</div></div>';}).join('')+
   (ui.busy?'<div class="msg ai"><span class="m-av">✨</span><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div></div>':'');}
 function refreshChat(){var e=$('#chat-log');if(e){e.innerHTML=chatLog();e.scrollTop=e.scrollHeight;}}
 var CW={healthy:'Healthy',صحي:'Healthy',emirati:'Emirati',khaleeji:'Emirati',إماراتي:'Emirati',machboos:'Emirati',levantine:'Levantine',شامي:'Levantine',kebab:'Levantine',كباب:'Levantine',fatteh:'Levantine',فتة:'Levantine',italian:'Italian',إيطالي:'Italian',pasta:'Italian',باستا:'Italian',lasagna:'Italian',لازانيا:'Italian',indian:'Indian',هندي:'Indian',curry:'Indian',dal:'Indian',biryani:'Indian',asian:'East Asian',آسيوي:'East Asian',mediterranean:'Mediterranean',متوسطي:'Mediterranean',mexican:'Mexican',مكسيكي:'Mexican',sweet:'Sweets',dessert:'Sweets',حلو:'Sweets',حلويات:'Sweets',cake:'Sweets',chocolate:'Sweets',شوكولاتة:'Sweets',tiramisu:'Sweets',kunafa:'Sweets'};
@@ -2488,11 +2838,72 @@ function reply(raw){var q=raw.toLowerCase(),A=isAr();
   if(has('hi','hello','مرحبا','أهلا','سلام'))return {text:(A?'أهلاً ':'Hello ')+esc(state.user.name)+' 👋',actions:[{label:'🍳 '+t('c_cook'),q:'cook'},{label:'🥗 '+t('c_healthy'),q:'healthy'},{label:'🍰 '+t('c_sweet'),q:'sweet'}]};
   return {text:A?'لم أفهم تماماً — لكنني بارع في هذه:':'I did not quite catch that — but I am good at these:',
     actions:[{label:'⏳ '+t('c_exp'),q:'expiring'},{label:'🥗 '+t('c_healthy'),q:'healthy'},{label:'🔥 '+t('c_low'),q:'low400'},{label:'🗓️ '+t('c_plan'),q:'plan'}]};}
+function applyAgentMutations(muts){
+  if(!Array.isArray(muts)||!muts.length)return;
+  var addedP=0,addedL=0,planned=0;
+  muts.forEach(function(m){
+    if(m.type==='add_pantry'&&Array.isArray(m.items)){
+      m.items.forEach(function(it){
+        state.pantry.unshift({id:uid(),name:it.name,key:it.key||gKey(it.name),emoji:it.emoji||emo(gKey(it.name)),qty:it.qty||1,unit:it.unit||'pcs',cat:it.cat||gCat(it.key||''),loc:it.loc||gLoc(it.key||''),added:dISO(0),expires:it.expires||dISO(7),price:0,src:'Sage AI',notes:'Added by AI Copilot'});
+        addedP++;
+      });
+    } else if(m.type==='add_list'&&Array.isArray(m.items)){
+      m.items.forEach(function(it){
+        state.list.push({id:uid(),name:it.name,key:it.key||gKey(it.name),emoji:it.emoji||emo(gKey(it.name)),qty:it.qty||1,unit:it.unit||'pcs',est:6,src:'Sage AI',checked:false});
+        addedL++;
+      });
+    } else if(m.type==='set_plan'&&m.dayKey&&m.slot&&m.recipeId){
+      if(!state.plan[m.dayKey])state.plan[m.dayKey]={};
+      state.plan[m.dayKey][m.slot]=m.recipeId;planned++;
+    }
+  });
+  if(addedP||addedL||planned){
+    save();renderNav();
+    if(addedP)toast(t('itemAdded',{n:addedP+' pantry items'}),{icon:'✨'});
+    if(addedL)toast(t('addedToList',{n:addedL}),{icon:'🛍️'});
+    if(planned)toast(t('dinnersPlanned'),{icon:'🗓️'});
+  }
+}
 function sendChat(tx){if(!tx.trim()||ui.busy)return;
-  state.chat.push({role:'user',text:esc(tx.trim())});ui.busy=true;refreshChat();SND.msg();save();
+  var clean=tx.trim();
+  state.chat.push({role:'user',text:esc(clean)});ui.busy=true;refreshChat();SND.msg();save();
   var i=$('#chat-in');if(i)i.value='';
-  setTimeout(function(){var r=reply(tx);state.chat.push({role:'ai',text:r.text,actions:r.actions||[]});ui.busy=false;
-    if(state.chat.length>50)state.chat=state.chat.slice(-50);refreshChat();SND.reply();save();},600+Math.random()*380);}
+  var headers={'Content-Type':'application/json'};
+  if(state.geminiKey)headers['x-gemini-key']=state.geminiKey;
+  var payload={
+    message:clean,
+    lang:state.lang,
+    previousInteractionId:ui.interactionId,
+    context:{
+      pantry:state.pantry,
+      cooked:state.cooked.map(function(c){return c.rid;}),
+      soonDays:soonD(),
+      receiptsCount:state.receipts.length,
+      externalRecipes:ui.globalResults||[]
+    }
+  };
+  if(typeof fetch!=='function'){
+    setTimeout(function(){var r=reply(clean);state.chat.push({role:'ai',text:r.text,actions:r.actions||[],badge:t('aiFallbackBadge')});ui.busy=false;refreshChat();SND.reply();save();},400);
+    return;
+  }
+  fetch('/api/agent',{method:'POST',headers:headers,body:JSON.stringify(payload)})
+    .then(function(resp){if(!resp.ok)throw new Error('HTTP '+resp.status);return resp.json();})
+    .then(function(res){
+      if(res.interactionId)ui.interactionId=res.interactionId;
+      applyAgentMutations(res.mutations);
+      var html=esc(res.reply||'').replace(/\n/g,'<br>');
+      var acts=[];
+      if((res.mutations||[]).some(function(m){return m.type==='add_pantry';}))acts.push({label:'🧺 '+t('pantry'),act:'nav',view:'pantry'});
+      if((res.mutations||[]).some(function(m){return m.type==='set_plan';}))acts.push({label:'🗓️ '+t('plan'),act:'nav',view:'plan'});
+      if((res.mutations||[]).some(function(m){return m.type==='add_list';}))acts.push({label:'🛍️ '+t('list'),act:'nav',view:'list'});
+      state.chat.push({role:'ai',text:html||reply(clean).text,actions:acts,trace:res.toolTrace||[],badge:res.mode==='gemini-4-hydrogen'?t('aiAgentBadge'):t('aiFallbackBadge')});
+      ui.busy=false;if(state.chat.length>50)state.chat=state.chat.slice(-50);refreshChat();SND.reply();save();
+    })
+    .catch(function(){
+      var r=reply(clean);
+      state.chat.push({role:'ai',text:r.text,actions:r.actions||[],badge:t('aiFallbackBadge')});
+      ui.busy=false;if(state.chat.length>50)state.chat=state.chat.slice(-50);refreshChat();SND.reply();save();
+    });}
 function gSearch(q){var b=$('#search-results');if(!q||q.length<2){b.classList.remove('on');b.innerHTML='';return;}
   var l=q.toLowerCase(),h='';
   allR().filter(function(r){return (r.name+' '+(r.nameAr||'')+' '+r.cuisine+' '+cuisL(r.cuisine)+' '+(r.diet||[]).join(' ')+' '+(r.benefit||'')+' '+(r.benefitAr||'')+(isHealthy(r)?' healthy صحي':'')).toLowerCase().indexOf(l)>-1;}).slice(0,4).forEach(function(r){
@@ -2503,8 +2914,9 @@ function gSearch(q){var b=$('#search-results');if(!q||q.length<2){b.classList.re
     h+='<div class="sr-item" data-action="jump" data-kind="item" data-id="'+p.id+'"><span class="th" style="display:grid;place-items:center;background:var(--paper-2);font-size:18px">'+p.emoji+'</span><span><span class="t">'+esc(itemName(p))+'</span><br><span class="s">'+daysLeft(p.expires)+' '+t('days')+'</span></span><span class="kind">'+t('pantry')+'</span></div>';});
   b.innerHTML=h||'<div class="sr-empty">'+t('noSearch')+'</div>';b.classList.add('on');}
 function render(){ui.cups.forEach(cancelAnimationFrame);ui.cups=[];renderNav();renderHead();renderBrand();
-  var map={today:viewToday,pantry:viewPantry,scan:viewScan,recipes:viewRecipes,chefs:viewChefs,plan:viewPlan,list:viewList,chat:viewChat,settings:viewSettings,menu:viewMenu};
+  var map={today:viewToday,pantry:viewPantry,scan:viewScan,recipes:viewRecipes,chefs:viewChefs,impact:viewImpact,plan:viewPlan,list:viewList,chat:viewChat,settings:viewSettings,menu:viewMenu};
   $('#main').innerHTML=(map[ui.view]||viewToday)();
+  if(ui.view==='scan'&&ui.camStream)setTimeout(attachCamStream,20);
   $$('#main [data-count]').forEach(function(el){var tg=parseFloat(el.getAttribute('data-count'))||0;
     if(noMotion()){el.textContent=String(tg);return;}var t0=performance.now();
     function step(ts){var p=Math.min(1,(ts-t0)/750);el.textContent=String(Math.round(tg*(1-Math.pow(1-p,3))));if(p<1)ui.cups.push(requestAnimationFrame(step));}
@@ -2553,7 +2965,7 @@ document.addEventListener('click',function(e){
   case 'auth-tab':setAuthTab(t2.getAttribute('data-tab'));SND.tap();break;
   case 'set-lang':setLang(t2.getAttribute('data-l'));break;
   case 'demo-login':state.user={name:isAr()?'مايا':'Maya',email:'maya@sage.app',household:t('yourKitchen'),hue:1};save();enterApp();SND.ok();break;
-  case 'nav':ui.view=t2.getAttribute('data-view');ui.sel=[];closeAll();render();window.scrollTo({top:0,behavior:noMotion()?'auto':'smooth'});SND.tap();break;
+  case 'nav':ui.view=t2.getAttribute('data-view');if(ui.view!=='scan')stopCamera();ui.sel=[];closeAll();render();window.scrollTo({top:0,behavior:noMotion()?'auto':'smooth'});SND.tap();break;
   case 'close-layers':closeAll();break;
   case 'toggle-theme':state.theme=state.theme==='light'?'dark':'light';applyTheme();refreshIcons();save();render();SND.tap();break;
   case 'set-theme':state.theme=t2.getAttribute('data-t');applyTheme();refreshIcons();save();render();SND.tap();break;
@@ -2607,7 +3019,22 @@ document.addEventListener('click',function(e){
   case 'modal-close':closeModal();break;
   case 'exp-step':if(mCtx){mCtx.exp=clamp(mCtx.exp+parseInt(t2.getAttribute('data-d')),0,730);$('#mi-exp').textContent=mCtx.exp;$('#mi-date').textContent=t('bestBefore')+' '+dISO(mCtx.exp);SND.tap();}break;
   case 'drawer-close':closeDrawer();break;
-  case 'scan-tab':ui.scanTab=t2.getAttribute('data-tab');ui.scanStage='idle';ui.scanTok++;render();break;
+  case 'scan-tab':stopCamera();ui.scanTab=t2.getAttribute('data-tab');ui.scanStage='idle';ui.scanTok++;render();break;
+  case 'cam-mode':ui.camMode=t2.getAttribute('data-m')||'fridge';ui.scanStage='idle';render();if(ui.camStream)setTimeout(attachCamStream,20);SND.tap();break;
+  case 'cam-start':startCamera();break;
+  case 'cam-stop':stopCamera();render();SND.tap();break;
+  case 'cam-capture':captureCameraFrame();break;
+  case 'cam-upload':$('#cam-file').click();break;
+  case 'bar-sample':lookupBarcode(t2.getAttribute('data-code'));break;
+  case 'bar-detect':detectBarcodeCamera();break;
+  case 'bar-add-item':{var bi=ui.barcodeRes&&ui.barcodeRes.item;if(bi){
+    state.pantry.unshift({id:uid(),name:bi.name,key:bi.key,emoji:bi.emoji,qty:bi.qty||1,unit:bi.unit||'pack',cat:bi.cat||'Pantry Staples',loc:bi.loc||'Pantry',added:dISO(0),expires:bi.expires||dISO(bi.shelfDays||60),price:12,src:'Open Food Facts',notes:(bi.brand?bi.brand+' · ':'')+'Barcode '+ui.barcodeRes.code});
+    save();render();SND.add();toast(t('itemAdded',{n:esc(bi.name)}),{icon:bi.emoji});}break;}
+  case 'meal-log':{var mr=ui.mealScanRes;if(mr){
+    state.cooked.unshift({id:uid(),rid:'h1',date:dISO(0),serv:mr.estimatedServings||1});
+    save();render();SND.cook();burstAt(t2,10);toast(t('mealLogged',{n:esc(mr.dishName),k:mr.kcalPerServing||0}),{icon:'🍽️'});}break;}
+  case 'global-save':saveGlobalRecipe(id);break;
+  case 'global-clear':ui.globalResults=[];ui.globalQ='';render();break;
   case 'scan-start':{var sr=RECEIPTS.filter(function(x){return x.id===id;})[0];if(sr)beginScan({store:sr.store,branch:sr.branch,emoji:sr.emoji,lines:sr.lines});break;}
   case 'er-upload':$('#ereceipt-file').click();break;
   case 'er-demo-link':{var stSel=$('#er-store'),refIn=$('#er-ref');
@@ -2662,6 +3089,8 @@ document.addEventListener('click',function(e){
   case 'cook-goto':if(ui.cook){stopTimer();ui.cook.step=parseInt(t2.getAttribute('data-k'));renderCook();SND.tap();}break;
   case 'cook-timer':cookTimer(parseInt(t2.getAttribute('data-sec')));break;
   case 'cook-ing':{var sd=$('#cm-side');if(sd)sd.classList.toggle('open');break;}
+  case 'cook-speak':speakCookStep();break;
+  case 'cook-listen':toggleCookVoice();break;
   case 'cook-finish':cookFinish(t2);break;
   case 'follow':toggleFollow(id,t2);break;
   case 'chef-cuis':ui.cf.cuisine=t2.getAttribute('data-c');render();break;
@@ -2695,7 +3124,8 @@ document.addEventListener('click',function(e){
   case 'pserv':state.prefs.servings=clamp(state.prefs.servings+parseInt(t2.getAttribute('data-d')),1,8);state.controls.servings=state.prefs.servings;$('#p-serv').textContent=state.prefs.servings;save();SND.tap();break;
   case 'motion':state.prefs.motion=!state.prefs.motion;applyTheme();save();render();SND.tap();break;
   case 'chat-chip':if(ui.view!=='chat'){ui.view='chat';render();}sendChat(t2.getAttribute('data-q'));break;
-  case 'chat-clear':state.chat=[];save();render();toast(t('chatCleared'),{icon:'✨'});break;
+  case 'chat-clear':state.chat=[];ui.interactionId=null;save();render();toast(t('chatCleared'),{icon:'✨'});break;
+  case 'save-ai-key':{var kIn=$('#ai-key-in');if(kIn){state.geminiKey=kIn.value.trim();save();SND.ok();toast(t('aiKeySaved'),{icon:'✨'});}break;}
   case 'chat-auto':autoPlan();state.chat.push({role:'ai',text:t('dinnersPlanned')+' ✨',actions:[{label:'🛍️ '+t('sendGap'),act:'chat-gap'},{label:'🗓️ '+t('plan'),act:'nav',view:'plan'}]});refreshChat();save();break;
   case 'chat-full':fillAll();state.chat.push({role:'ai',text:t('allPlanned',{k:state.prefs.kcalTarget}),actions:[{label:'🗓️ '+t('plan'),act:'nav',view:'plan'},{label:'🛍️ '+t('sendGap'),act:'chat-gap'}]});refreshChat();save();break;
   case 'chat-gap':planGap();state.chat.push({role:'ai',text:t('gapReady',{n:''})+' 🛍️',actions:[{label:'🛍️ '+t('list'),act:'nav',view:'list'}]});refreshChat();save();break;
@@ -2714,6 +3144,8 @@ document.addEventListener('submit',function(e){var f=e.target.closest('form[data
     beginScan({store:preset.store,branch:'Digital e-receipt',emoji:'🌿',green:true,ref:ref.slice(0,48),lines:parsed.length?parsed:preset.lines.slice()});break;}
   case 'list-add':{var n=$('#la-n').value.trim(),q=parseFloat($('#la-q').value)||1;
     if(n){var k=gKey(n);state.list.push({id:uid(),name:n,key:k,emoji:emo(k),qty:q,unit:'pcs',est:4,src:isAr()?'يدوي':'Manual',checked:false});save();render();SND.add();}break;}
+  case 'barcode':{var bi=$('#bar-in');if(bi)lookupBarcode(bi.value);break;}
+  case 'global-search':{var gi=$('#ext-q');if(gi)searchGlobalRecipes(gi.value);break;}
   case 'chat':sendChat($('#chat-in').value);break;}});
 document.addEventListener('input',function(e){var el=e.target;
   if(el.id==='global-search'){gSearch(el.value);return;}
@@ -2734,6 +3166,7 @@ document.addEventListener('change',function(e){var el=e.target;
   if(el.id==='photo-file'){handlePhoto(el.files[0]);el.value='';return;}
   if(el.id==='logo-file'){handleLogo(el.files[0],ui.logoSlot);el.value='';return;}
   if(el.id==='ereceipt-file'){handleEReceipt(el.files[0]);el.value='';return;}
+  if(el.id==='cam-file'){handleCameraFile(el.files[0]);el.value='';return;}
   if(el.classList.contains('ei-s')||el.id==='re-veg'||el.id==='re-df'||el.id==='re-hl'){refreshEdNutr();return;}
   var k=el.getAttribute('data-input');if(!k)return;
   switch(k){
@@ -2793,7 +3226,7 @@ document.addEventListener('drop',function(e){
     else{var src=ui.planDrag,rid=state.plan[dk(src.day)]&&state.plan[dk(src.day)][src.slot];
       if(rid){var dest=state.plan[key][p[1]];state.plan[key][p[1]]=rid;if(dest)state.plan[dk(src.day)][src.slot]=dest;else delete state.plan[dk(src.day)][src.slot];}}
     ui.planDrag=null;save();render();SND.add();}});
-applyTheme();refreshIcons();
+applyTheme();refreshIcons();hydrateDatasets();
 if(state.user)enterApp();else renderAuth();
 if(!storageOK)setTimeout(function(){toast(t('privateMode'),{icon:'⚠️'});},1200);
 })();

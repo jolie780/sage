@@ -1,0 +1,222 @@
+import { GoogleGenAI } from '@google/genai';
+import {
+  loadDatasets,
+  readJsonBody,
+  sendJson,
+  getGeminiApiKey,
+  matchKey,
+  isoFromOffset
+} from './_lib/dataset.js';
+
+const SCHEMAS = {
+  receipt: {
+    type: 'object',
+    properties: {
+      store: { type: 'string' },
+      currency: { type: 'string' },
+      total: { type: 'number' },
+      greenReceiptDetected: { type: 'boolean' },
+      items: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            name: { type: 'string' },
+            qty: { type: 'number' },
+            unit: { type: 'string' },
+            price: { type: 'number' },
+            shelfDaysEstimate: { type: 'number' }
+          },
+          required: ['name', 'qty', 'unit']
+        }
+      }
+    },
+    required: ['items']
+  },
+  fridge: {
+    type: 'object',
+    properties: {
+      summary: { type: 'string' },
+      items: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            name: { type: 'string' },
+            qty: { type: 'number' },
+            unit: { type: 'string' },
+            freshness: { type: 'string', enum: ['fresh', 'use-soon', 'ripe'] },
+            shelfDaysEstimate: { type: 'number' },
+            storageTip: { type: 'string' }
+          },
+          required: ['name', 'qty', 'unit']
+        }
+      }
+    },
+    required: ['items']
+  },
+  meal: {
+    type: 'object',
+    properties: {
+      dishName: { type: 'string' },
+      cuisine: { type: 'string' },
+      estimatedServings: { type: 'number' },
+      kcalPerServing: { type: 'number' },
+      proteinG: { type: 'number' },
+      carbsG: { type: 'number' },
+      fatG: { type: 'number' },
+      co2KgEstimate: { type: 'number' },
+      healthNote: { type: 'string' },
+      ingredients: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            name: { type: 'string' },
+            qty: { type: 'number' },
+            unit: { type: 'string' }
+          },
+          required: ['name']
+        }
+      }
+    },
+    required: ['dishName', 'ingredients']
+  }
+};
+
+function getPrompt(mode, lang) {
+  const isAr = lang === 'ar';
+  if (mode === 'fridge') {
+    return isAr
+      ? 'حلل صورة الثلاجة أو المكونات الغذائية بدقة واستخرج كل عنصر غذائي واضح بالكمية التقريبية والوحدة وحالة النضج والأيام المتبقية.'
+      : 'Analyze this fridge, pantry, or grocery photo accurately. Identify each visible food item with estimated qty, standard unit (pcs, g, ml, pack, bunch, can), freshness state (fresh, use-soon, ripe), and estimated remaining shelf days.';
+  }
+  if (mode === 'meal') {
+    return isAr
+      ? 'تعرف على الطبق في الصورة وقدّر المكونات والسعرات الحرارية والبروتين والكربوهيدرات والدهون والبصمة الكربونية مع نصيحة صحية قصيرة.'
+      : 'Identify this prepared dish, estimate nutrition per serving (kcal, proteinG, carbsG, fatG), estimated CO2e kg, concise health note, and visible ingredients. Do not use arrow characters.';
+  }
+  return isAr
+    ? 'استخرج أسطر الفاتورة الغذائية بدقة (اسم المتجر، العملة، الإجمالي، وهل هي فاتورة إلكترونية، وكل صنف غذائي بالكمية والوحدة والسعر).'
+    : 'Extract all grocery line items from this receipt (store name, currency, total, whether it appears to be an e-receipt, and each food item with qty, unit, price, and shelfDaysEstimate). Ignore store headers/tax lines.';
+}
+
+function enrichItem(raw, nutritionMap) {
+  const key = matchKey(raw.name);
+  const info = nutritionMap[key] || {};
+  const shelfDays = Number(raw.shelfDaysEstimate) > 0
+    ? Math.round(Number(raw.shelfDaysEstimate))
+    : (raw.freshness === 'use-soon' ? 2 : (info.shelfDays || 10));
+  return {
+    name: String(raw.name || 'Grocery item').trim(),
+    key,
+    emoji: info.emoji || '🛒',
+    qty: Number(raw.qty) > 0 ? Number(raw.qty) : 1,
+    unit: raw.unit || 'pcs',
+    price: Number(raw.price) > 0 ? Math.round(Number(raw.price) * 100) / 100 : undefined,
+    cat: info.cat || 'Pantry Staples',
+    loc: info.loc || 'Pantry',
+    shelfDays,
+    expires: isoFromOffset(shelfDays),
+    co2PerKg: info.co2PerKg || 1.5,
+    freshness: raw.freshness || 'fresh',
+    storageTip: raw.storageTip || info.tip || ''
+  };
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return sendJson(res, 405, { error: 'Method not allowed' });
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(req);
+  } catch (err) {
+    return sendJson(res, 400, { error: err.message });
+  }
+
+  const mode = ['receipt', 'fridge', 'meal'].includes(body.mode) ? body.mode : 'fridge';
+  const lang = body.lang === 'ar' ? 'ar' : 'en';
+  const rawImage = String(body.imageBase64 || '').trim();
+  if (!rawImage) {
+    return sendJson(res, 400, { ok: false, error: 'Missing imageBase64' });
+  }
+
+  const strippedBase64 = rawImage.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '');
+  const mimeType = body.mimeType && String(body.mimeType).startsWith('image/')
+    ? body.mimeType
+    : 'image/jpeg';
+
+  const apiKey = getGeminiApiKey(req, body);
+  if (!apiKey) {
+    return sendJson(res, 200, {
+      ok: false,
+      mode: 'gemini-key-missing',
+      scanMode: mode,
+      error: lang === 'ar'
+        ? 'أضف مفتاح Gemini API المجاني في الإعدادات أو في Vercel لتفعيل الرؤية الذكية بالكاميرا.'
+        : 'Add your free GEMINI_API_KEY in Settings or Vercel Environment Variables to enable live Gemini camera vision.',
+      items: []
+    });
+  }
+
+  try {
+    const ai = new GoogleGenAI({ apiKey });
+    const interaction = await ai.interactions.create({
+      model: 'gemini-4-hydrogen',
+      input: [
+        { type: 'text', text: getPrompt(mode, lang) },
+        { type: 'image', data: strippedBase64, mime_type: mimeType }
+      ],
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: SCHEMAS[mode]
+      }
+    });
+
+    const parsed = JSON.parse(interaction.output_text || '{}');
+    const { nutritionMap } = loadDatasets();
+
+    if (mode === 'meal') {
+      const ingredients = (parsed.ingredients || []).map((ing) => enrichItem({ ...ing, qty: ing.qty || 1, unit: ing.unit || 'pcs' }, nutritionMap));
+      return sendJson(res, 200, {
+        ok: true,
+        model: 'gemini-4-hydrogen',
+        scanMode: 'meal',
+        dishName: parsed.dishName || 'Analyzed Dish',
+        cuisine: parsed.cuisine || 'International',
+        estimatedServings: parsed.estimatedServings || 1,
+        kcalPerServing: Math.round(Number(parsed.kcalPerServing) || 0),
+        proteinG: Math.round(Number(parsed.proteinG) || 0),
+        carbsG: Math.round(Number(parsed.carbsG) || 0),
+        fatG: Math.round(Number(parsed.fatG) || 0),
+        co2KgEstimate: Math.round((Number(parsed.co2KgEstimate) || 1.2) * 100) / 100,
+        healthNote: parsed.healthNote || '',
+        items: ingredients
+      });
+    }
+
+    const items = (parsed.items || []).map((it) => enrichItem(it, nutritionMap));
+    return sendJson(res, 200, {
+      ok: true,
+      model: 'gemini-4-hydrogen',
+      scanMode: mode,
+      store: parsed.store || (mode === 'receipt' ? 'Scanned Receipt' : 'Camera Scan'),
+      currency: parsed.currency || 'AED',
+      total: Number(parsed.total) || 0,
+      greenReceiptDetected: Boolean(parsed.greenReceiptDetected),
+      summary: parsed.summary || '',
+      items
+    });
+  } catch (err) {
+    return sendJson(res, 200, {
+      ok: false,
+      mode: 'vision-error',
+      scanMode: mode,
+      error: err?.message || 'Camera vision request failed',
+      items: []
+    });
+  }
+}
