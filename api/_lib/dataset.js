@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applySecurityHeaders } from './security.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 let _cache = null;
@@ -76,20 +77,15 @@ export async function readJsonBody(req, maxBytes = 6 * 1024 * 1024) {
 }
 
 export function sendJson(res, status, payload) {
+  applySecurityHeaders(res, false);
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(payload));
 }
 
-export function getGeminiApiKey(req, body) {
-  const headerKey = req?.headers?.['x-gemini-key'];
-  const bodyKey = body?.apiKey;
-  const candidate = (typeof headerKey === 'string' && headerKey.trim())
-    || (typeof bodyKey === 'string' && bodyKey.trim())
-    || (typeof process.env.GEMINI_API_KEY === 'string' && process.env.GEMINI_API_KEY.trim())
-    || '';
-  return candidate;
+export function getGeminiApiKey() {
+  return (typeof process.env.GEMINI_API_KEY === 'string' && process.env.GEMINI_API_KEY.trim()) || '';
 }
 
 export function normalizeFoodText(text) {

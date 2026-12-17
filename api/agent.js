@@ -12,6 +12,7 @@ import {
   calcKitchenImpact,
   searchTheMealDB
 } from './_lib/dataset.js';
+import { guardApiRequest, sanitizeError } from './_lib/security.js';
 
 const AGENT_TOOLS = [
   {
@@ -404,26 +405,39 @@ async function runFallbackAgent({ message, lang, context }) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!guardApiRequest(req, res, {
+    methods: ['POST'],
+    bucket: 'agent',
+    maxPerMin: 20,
+    maxPerHour: 120,
+    requirePasscode: true
+  })) {
+    return;
   }
 
   let body;
   try {
-    body = await readJsonBody(req);
+    body = await readJsonBody(req, 128 * 1024);
   } catch (err) {
-    return sendJson(res, 400, { error: err.message });
+    return sendJson(res, 400, { error: sanitizeError(err, 'Invalid JSON body') });
   }
 
   const message = String(body.message || '').trim();
   if (!message) {
     return sendJson(res, 400, { error: 'Missing message' });
   }
+  if (message.length > 1500) {
+    return sendJson(res, 400, { error: 'Message exceeds 1500 character limit' });
+  }
 
   const lang = body.lang === 'ar' ? 'ar' : 'en';
-  const context = body.context || {};
+  const rawContext = body.context && typeof body.context === 'object' ? body.context : {};
+  const context = {
+    ...rawContext,
+    pantry: Array.isArray(rawContext.pantry) ? rawContext.pantry.slice(0, 80) : []
+  };
   const previousInteractionId = body.previousInteractionId || undefined;
-  const apiKey = getGeminiApiKey(req, body);
+  const apiKey = getGeminiApiKey();
 
   if (!apiKey) {
     const fallback = await runFallbackAgent({ message, lang, context });
@@ -477,7 +491,7 @@ export default async function handler(req, res) {
             };
             toolTrace.push({ tool: call.name, summary: `${meals.length} external recipes` });
           } catch (err) {
-            output = { error: err.message, recipes: [] };
+            output = { error: sanitizeError(err, 'External recipe lookup unavailable'), recipes: [] };
             toolTrace.push({ tool: call.name, summary: 'lookup unavailable' });
           }
         } else {
@@ -517,7 +531,7 @@ export default async function handler(req, res) {
     const fallback = await runFallbackAgent({ message, lang, context });
     return sendJson(res, 200, {
       ...fallback,
-      fallbackReason: err?.message || 'Gemini request failed'
+      fallbackReason: sanitizeError(err, 'AI service temporarily unavailable, running offline dataset mode')
     });
   }
 }

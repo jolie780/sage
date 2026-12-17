@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sage-mobile-v2';
+const CACHE_NAME = 'sage-mobile-v3';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',

@@ -8,6 +8,7 @@ import {
   isoFromOffset,
   defaultExpType
 } from './_lib/dataset.js';
+import { guardApiRequest, sanitizeError } from './_lib/security.js';
 
 const SCHEMAS = {
   receipt: {
@@ -145,16 +146,24 @@ function enrichItem(raw, nutritionMap, mode) {
   };
 }
 
+const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!guardApiRequest(req, res, {
+    methods: ['POST'],
+    bucket: 'vision',
+    maxPerMin: 12,
+    maxPerHour: 60,
+    requirePasscode: true
+  })) {
+    return;
   }
 
   let body;
   try {
-    body = await readJsonBody(req);
+    body = await readJsonBody(req, 4 * 1024 * 1024);
   } catch (err) {
-    return sendJson(res, 400, { error: err.message });
+    return sendJson(res, 400, { ok: false, error: sanitizeError(err, 'Invalid request payload') });
   }
 
   const mode = ['receipt', 'fridge', 'meal', 'expiry'].includes(body.mode) ? body.mode : 'fridge';
@@ -164,20 +173,34 @@ export default async function handler(req, res) {
     return sendJson(res, 400, { ok: false, error: 'Missing imageBase64' });
   }
 
-  const strippedBase64 = rawImage.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '');
-  const mimeType = body.mimeType && String(body.mimeType).startsWith('image/')
-    ? body.mimeType
-    : 'image/jpeg';
+  let declaredMime = typeof body.mimeType === 'string' ? body.mimeType.trim().toLowerCase() : '';
+  const dataUrlMatch = rawImage.match(/^data:([^;]+);base64,/i);
+  if (dataUrlMatch) {
+    const urlMime = dataUrlMatch[1].trim().toLowerCase();
+    if (!ALLOWED_IMAGE_MIMES.has(urlMime)) {
+      return sendJson(res, 400, { ok: false, error: 'Unsupported image format. Only JPEG, PNG, and WebP are allowed.' });
+    }
+    if (!declaredMime) declaredMime = urlMime;
+  }
+  if (declaredMime && !ALLOWED_IMAGE_MIMES.has(declaredMime)) {
+    return sendJson(res, 400, { ok: false, error: 'Unsupported image format. Only JPEG, PNG, and WebP are allowed.' });
+  }
 
-  const apiKey = getGeminiApiKey(req, body);
+  const strippedBase64 = rawImage.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/i, '');
+  if (!strippedBase64 || strippedBase64.length > 4 * 1024 * 1024) {
+    return sendJson(res, 400, { ok: false, error: 'Invalid or oversized image data.' });
+  }
+  const mimeType = declaredMime || 'image/jpeg';
+
+  const apiKey = getGeminiApiKey();
   if (!apiKey) {
     return sendJson(res, 200, {
       ok: false,
       mode: 'gemini-key-missing',
       scanMode: mode,
       error: lang === 'ar'
-        ? 'أضف مفتاح Gemini API المجاني في الإعدادات أو في Vercel لتفعيل الرؤية الذكية بالكاميرا.'
-        : 'Add your free GEMINI_API_KEY in Settings or Vercel Environment Variables to enable live Gemini camera vision.',
+        ? 'مفتاح GEMINI_API_KEY غير مضبوط على الخادم. أضفه في متغيرات البيئة في Vercel لتفعيل الرؤية الذكية بالكاميرا.'
+        : 'GEMINI_API_KEY is not configured on the server. Set it in Vercel Environment Variables to enable live Gemini camera vision.',
       items: []
     });
   }
@@ -250,7 +273,7 @@ export default async function handler(req, res) {
       ok: false,
       mode: 'vision-error',
       scanMode: mode,
-      error: err?.message || 'Camera vision request failed',
+      error: sanitizeError(err, 'Camera vision request failed'),
       items: []
     });
   }

@@ -8,6 +8,7 @@ import {
   gramsOf,
   calcRecipeNutrition
 } from './_lib/dataset.js';
+import { guardApiRequest, sanitizeError } from './_lib/security.js';
 
 const NUTRITION_SCHEMA = {
   type: 'object',
@@ -112,30 +113,31 @@ async function lookupOpenFoodFacts(name) {
 }
 
 export default async function handler(req, res) {
-  if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
+  if (!guardApiRequest(req, res, {
+    methods: ['POST'],
+    bucket: 'nutrition',
+    maxPerMin: 25,
+    maxPerHour: 150,
+    requirePasscode: true
+  })) {
     return;
-  }
-  if (req.method !== 'POST') {
-    return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
   }
 
   let body;
   try {
-    body = await readJsonBody(req);
+    body = await readJsonBody(req, 64 * 1024);
   } catch (err) {
-    return sendJson(res, 400, { ok: false, error: err.message });
+    return sendJson(res, 400, { ok: false, error: sanitizeError(err, 'Invalid JSON body') });
   }
 
-  const rawIng = Array.isArray(body.ingredients) ? body.ingredients : [];
+  const rawIng = Array.isArray(body.ingredients) ? body.ingredients.slice(0, 30) : [];
   const servings = Math.max(1, Number(body.servings) || 1);
   const { nutritionMap, aliases } = loadDatasets();
 
   const items = rawIng.map((item, idx) => {
-    const n = String(item?.n || item?.name || '').trim();
+    const n = String(item?.n || item?.name || '').trim().slice(0, 120);
     const q = Math.max(0, Number(item?.q ?? item?.qty) || 0);
-    const u = String(item?.u || item?.unit || 'g').trim() || 'g';
+    const u = String(item?.u || item?.unit || 'g').trim().slice(0, 32) || 'g';
     const preKey = item?.k && nutritionMap[item.k] ? item.k : null;
     const key = resolveIngredientKey(n, aliases, nutritionMap) || preKey;
     return { index: idx, n, name: n, q, u, k: key || item?.k || '' };
@@ -145,7 +147,7 @@ export default async function handler(req, res) {
   const aiResolved = {};
 
   if (unresolved.length) {
-    const apiKey = getGeminiApiKey(req, body);
+    const apiKey = getGeminiApiKey();
     if (apiKey) {
       try {
         Object.assign(aiResolved, await resolveViaGemini(apiKey, unresolved));

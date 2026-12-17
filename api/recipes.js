@@ -6,14 +6,21 @@ import {
   calcRecipeCO2,
   searchTheMealDB
 } from './_lib/dataset.js';
+import { guardApiRequest, sanitizeError } from './_lib/security.js';
 
 export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!guardApiRequest(req, res, {
+    methods: ['GET'],
+    bucket: 'recipes',
+    maxPerMin: 40,
+    maxPerHour: 240,
+    requirePasscode: false
+  })) {
+    return;
   }
 
   const query = getQuery(req);
-  const q = String(query.get('q') || '').trim();
+  const q = String(query.get('q') || '').trim().slice(0, 100);
   const qLow = q.toLowerCase();
   const source = String(query.get('source') || 'all');
   const healthyOnly = query.get('healthy') === '1' || query.get('healthy') === 'true';
@@ -48,7 +55,7 @@ export default async function handler(req, res) {
         external = external.filter((r) => (r.nutr?.kcal || 999) <= 550);
       }
     } catch (err) {
-      externalError = err.message;
+      externalError = sanitizeError(err, 'External recipe search unavailable');
     }
   }
 

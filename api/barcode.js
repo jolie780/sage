@@ -8,6 +8,7 @@ import {
   defaultExpType,
   parseGS1Barcode
 } from './_lib/dataset.js';
+import { guardApiRequest, sanitizeError } from './_lib/security.js';
 
 function inferKeyFromProduct(product) {
   const tags = Array.isArray(product.categories_tags) ? product.categories_tags.join(' ') : '';
@@ -16,12 +17,21 @@ function inferKeyFromProduct(product) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    return sendJson(res, 405, { error: 'Method not allowed' });
+  if (!guardApiRequest(req, res, {
+    methods: ['GET'],
+    bucket: 'barcode',
+    maxPerMin: 40,
+    maxPerHour: 240,
+    requirePasscode: false
+  })) {
+    return;
   }
 
   const query = getQuery(req);
   const rawCode = String(query.get('code') || '').trim();
+  if (rawCode.length > 120) {
+    return sendJson(res, 400, { ok: false, error: 'Barcode query exceeds maximum length.' });
+  }
   const gs1 = parseGS1Barcode(rawCode);
   const code = (gs1?.ean || rawCode.replace(/\D/g, '')).trim();
 
@@ -39,7 +49,7 @@ export default async function handler(req, res) {
     });
 
     if (!resp.ok) {
-      return sendJson(res, 200, { ok: false, code, gs1: gs1 || undefined, error: `Open Food Facts HTTP ${resp.status}` });
+      return sendJson(res, 200, { ok: false, code, gs1: gs1 || undefined, error: 'Open Food Facts lookup temporarily unavailable' });
     }
 
     const data = await resp.json();
@@ -101,7 +111,7 @@ export default async function handler(req, res) {
       ok: false,
       code,
       gs1: gs1 || undefined,
-      error: `Open Food Facts lookup failed: ${err.message}`
+      error: sanitizeError(err, 'Open Food Facts lookup failed')
     });
   }
 }

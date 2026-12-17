@@ -9,6 +9,8 @@ import visionHandler from './api/vision.js';
 import barcodeHandler from './api/barcode.js';
 import recipesHandler from './api/recipes.js';
 import nutritionHandler from './api/nutrition.js';
+import healthHandler from './api/health.js';
+import { applySecurityHeaders, sanitizeError } from './api/_lib/security.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -49,46 +51,73 @@ const API_ROUTES = {
   '/api/vision': visionHandler,
   '/api/barcode': barcodeHandler,
   '/api/recipes': recipesHandler,
-  '/api/nutrition': nutritionHandler
+  '/api/nutrition': nutritionHandler,
+  '/api/health': healthHandler
 };
+
+const ALLOWED_ROOT_FILES = new Set(['index.html', 'manifest.webmanifest', 'sw.js']);
+const ALLOWED_PREFIXES = ['data/', 'icons/', 'images/', 'vendor/'];
+
+function isAllowedStaticPath(relPath) {
+  if (!relPath || relPath.includes('\0')) return false;
+  const parts = relPath.split('/');
+  if (parts.some((seg) => !seg || seg === '.' || seg === '..' || seg.startsWith('.'))) {
+    return false;
+  }
+  if (ALLOWED_ROOT_FILES.has(relPath)) return true;
+  return ALLOWED_PREFIXES.some((prefix) => relPath.startsWith(prefix));
+}
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', 'http://localhost');
-  const pathname = decodeURIComponent(url.pathname);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    applySecurityHeaders(res, false);
+    res.statusCode = 400;
+    res.end('Bad request');
+    return;
+  }
 
   if (API_ROUTES[pathname]) {
     try {
       await API_ROUTES[pathname](req, res);
     } catch (err) {
+      applySecurityHeaders(res, false);
       res.statusCode = 500;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.end(JSON.stringify({ error: err?.message || 'Internal server error' }));
+      res.setHeader('Cache-Control', 'no-store');
+      res.end(JSON.stringify({ error: sanitizeError(err, 'Internal server error') }));
     }
     return;
   }
 
-  let targetRel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-  let filePath = path.resolve(__dirname, targetRel);
+  const targetRel = (pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '')).replace(/\\/g, '/');
+  if (!isAllowedStaticPath(targetRel)) {
+    applySecurityHeaders(res, false);
+    res.statusCode = 404;
+    res.end('Not found');
+    return;
+  }
 
-  // Guard against path traversal outside project root
-  if (!filePath.startsWith(__dirname + path.sep) && filePath !== path.join(__dirname, 'index.html')) {
+  const filePath = path.resolve(__dirname, targetRel);
+  if (!filePath.startsWith(__dirname + path.sep)) {
+    applySecurityHeaders(res, false);
     res.statusCode = 403;
     res.end('Forbidden');
     return;
   }
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    // Support cleanUrls fallback to index.html for unknown app paths without extensions
-    if (!path.extname(filePath)) {
-      filePath = path.join(__dirname, 'index.html');
-    } else {
-      res.statusCode = 404;
-      res.end('Not found');
-      return;
-    }
+    applySecurityHeaders(res, false);
+    res.statusCode = 404;
+    res.end('Not found');
+    return;
   }
 
   const ext = path.extname(filePath).toLowerCase();
+  applySecurityHeaders(res, ext === '.html');
   res.statusCode = 200;
   res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
   if (pathname === '/sw.js') {
